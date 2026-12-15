@@ -1,0 +1,290 @@
+{
+  "document_type": "sec138_complaint",
+  "version": "1.4.0",
+  "jurisdiction": "India",
+  "notes": [
+    "This rubric covers the complaint. The demand notice itself is checked by LN-NI-001 in legal_notice.json.",
+    "Sections 142, 143A and 145 of the Negotiable Instruments Act, 1881 still refer to the Code of Criminal Procedure, 1973, which the BNSS repealed from 1 July 2024. For complaints filed after that date, confirm the applicable procedural code against the current position of the relevant High Court.",
+    "Verification status 'confirmed' records a check of the cited text in an earlier audit session, from official or reproduced sources. The official India Code, Gazette and RBI texts could not be accessed in the 15 December 2026 audit session, so 'confirmed' is provisional until checked against an official source. See LAW23_AUDIT_REPORT.md."
+  ],
+  "rubric": [
+    {
+      "id": "S138-001",
+      "category": "parties",
+      "description": "Identify the complainant and accused by their legal names and relevant addresses. Establish that the complaint is made in writing by the payee or holder in due course.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(a)",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check that the parties are clearly identifiable and that the complaint is in writing and brought by the payee or holder in due course. Treat names and addresses as drafting particulars, while treating complainant eligibility and written complaint as statutory requirements."
+    },
+    {
+      "id": "S138-002",
+      "category": "cheque_details",
+      "description": "Identify the dishonoured cheque using its number, date, amount, drawer and drawee bank details.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check that cheque particulars are stated and consistent throughout the complaint and supporting documents."
+    },
+    {
+      "id": "S138-003",
+      "category": "legally_enforceable_debt",
+      "description": "Plead the existence of a legally enforceable debt or other liability for which the cheque was issued.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138, Explanation",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check that the complaint explains the underlying transaction and alleges a legally enforceable debt or liability. Do not treat the existence of a debt as conclusively established merely because it is pleaded."
+    },
+    {
+      "id": "S138-004",
+      "category": "cheque_presentation",
+      "description": "Plead facts establishing that the cheque was presented within six months from the date it was drawn or within its period of validity, whichever is earlier.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (a)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Compare the cheque date, presentation date and applicable validity period. Flag presentation beyond the earlier of six months from the drawing date or the cheque's applicable validity period. Whether a bank presentation limit (see S138-012) shortens the applicable validity period is unresolved: flag for advocate review rather than applying it automatically."
+    },
+    {
+      "id": "S138-005",
+      "category": "statutory_notice",
+      "description": "Plead that a written demand notice was issued to the drawer within thirty days of receiving information about cheque dishonour.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (b)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check the date the complainant received dishonour information, the demand notice date and whether the notice was issued within thirty days. Also verify that the notice demanded payment of the cheque amount."
+    },
+    {
+      "id": "S138-006",
+      "category": "statutory_notice",
+      "description": "Plead that the drawer failed to pay the cheque amount within fifteen days after receiving the statutory demand notice.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (c)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check the notice receipt date, expiry of the fifteen-day payment period and complaint chronology. The cause of action arises only after failure to pay within this period."
+    },
+    {
+      "id": "S138-007",
+      "category": "limitation",
+      "description": "Plead facts establishing that the written complaint was filed within one month of the date on which the cause of action arose under clause (c) of the proviso to Section 138. Where it was filed later, plead sufficient cause for the delay under the proviso to Section 142(1)(b).",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint; delayed complaints require consideration of the statutory condonation provision.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(b) and its proviso",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Calculate the cause-of-action date from expiry of the fifteen-day payment period and assess the one-month filing period using applicable rules of computation. If filed late, check whether sufficient cause is pleaded and a request for condonation is made. An explanation alone does not automatically condone the delay; the court must be satisfied that sufficient cause exists."
+    },
+    {
+      "id": "S138-008",
+      "category": "jurisdiction",
+      "description": "Identify the facts establishing territorial jurisdiction under Section 142(2).",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(2)",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Where the cheque is delivered for collection through an account, identify the branch where the payee or holder in due course maintains the account. Where presented otherwise through an account, identify the drawee bank branch where the drawer maintains the account. Under the Explanation to Section 142(2), for the purposes of clause (a), a cheque delivered for collection at any branch of the payee's or holder's bank is deemed to have been delivered to the branch where the payee or holder maintains the account."
+    },
+    {
+      "id": "S138-009",
+      "category": "evidence",
+      "description": "Where a bank return memo or slip is relied upon, identify the document and its relevant dishonour particulars.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "Where the complaint relies on a bank return memo or slip as evidence of dishonour.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "146",
+        "url": "https://indiacode.gov.in/handle/123456789/535893"
+      },
+      "verification_status": "to_verify",
+      "validation_guidance": "Check whether the bank memo or slip bears the official mark denoting dishonour and whether its particulars match the cheque and the pleaded facts. Section 146 NI Act, as reproduced in secondary sources, directs the Court to presume dishonour from a bank's slip or memo bearing that mark. The statutory text, as reproduced, does not list cheque number, date or amount as conditions. Abdul Rahim v. Suku S, Crl. A. No. 553 of 2014 (Kerala High Court, Ernakulam, 2 June 2025, A. Badharudeen J.), read as reported, holds that the slip must state the cheque number, date and amount before the presumption operates, and that dishonour may still be proved by other evidence. This is a single-judge decision. It is persuasive only: it is not binding on other High Courts or the Supreme Court, and it is judicial interpretation, not statutory wording. Judgment text was located in a PDF reproduction; verify at an official source before citing. Do not treat attachment in a particular format as a universal statutory condition."
+    },
+    {
+      "id": "S138-010",
+      "category": "evidence",
+      "description": "Where complainant evidence is proposed by affidavit, identify the affidavit and the statutory basis for giving evidence in that form.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "Where the complainant elects to give evidence by affidavit under Section 145.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "145(1) and (2)",
+        "url": "https://indiacode.gov.in/handle/123456789/535892"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check that the affidavit identifies the complainant. Section 145(1) permits the complainant's evidence to be given by affidavit, subject to all just exceptions; do not flag the absence of an affidavit as automatically invalidating every complaint. Under Section 145(2) the court may, and on the application of the prosecution or the accused shall, summon and examine the person giving evidence on affidavit. The scope of cross-examination under Section 145(2) is contested across High Courts; flag for advocate review. See S138-017 for consistency checks."
+    },
+    {
+      "id": "S138-011",
+      "category": "dishonour_reason",
+      "description": "Plead that the cheque was returned unpaid for a reason covered by Section 138, namely insufficient funds in the account or an amount exceeding the arrangement made with the bank.",
+      "severity": "critical",
+      "requirement_level": "mandatory",
+      "applies_when": "Every Section 138 complaint.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Identify the precise dishonour reason stated in the bank return memo and compare it with the statutory grounds. Do not automatically treat every possible reason for cheque return as satisfying Section 138. Other dishonour reasons require separate legal assessment."
+    },
+    {
+      "id": "S138-012",
+      "category": "cheque_validity",
+      "description": "Flag for human review whether the cheque was presented within the presentment period the Reserve Bank of India has directed for banks (reported as three months for cheques dated on or after 1 April 2012). This is a separate RBI direction, not the statutory presentation test in Section 138 proviso (a), and the cited paragraph does not conclusively establish the period.",
+      "severity": "critical",
+      "requirement_level": "conditional",
+      "applies_when": "Cheques bearing a date on or after 1 April 2012.",
+      "statutory_source": {
+        "kind": "rbi_circular",
+        "act": "Reserve Bank of India direction under Section 35A of the Banking Regulation Act, 1949",
+        "section": "RBI/2011-12/251 (DBOD.AML BC.No.47/14.01.001/2011-12), 4 November 2011, presentment period; paragraph 2 as retrieved states an intention to reduce the presentment period and does not state the number of months; operative text not yet confirmed from an official copy. A search-result reproduction from rbi.org.in (accessed 15 December 2026) shows that the direction is addressed to banks, reduces the presentment period to three months for instruments dated on or after 1 April 2012, and does not itself state the statutory test in s.138 proviso (a); the reproduction was not read in full",
+        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805"
+      },
+      "verification_status": "to_verify",
+      "validation_guidance": "Statutory test: Section 138 proviso (a) requires presentation within six months of the date the cheque was drawn or within its period of validity, whichever is earlier (see S138-004). The RBI presentment direction is separate. It binds banks, does not amend Section 138, and is not conclusively established by the cited paragraph. This rule must flag the point for human review. It must not declare a cheque invalid on the basis of the unverified RBI claim alone. Whether a bank presentation limit affects the 'period of its validity' under the earlier-of test in Section 138 proviso (a) is unresolved: flag for advocate review and do not describe it as a settled statutory defect. The cited paragraph, as retrieved, does not state the three-month figure, so the operative paragraph and effective date must be confirmed in the official circular before the figure is cited. The 2011 circular's Section 35A basis is not yet confirmed from an official source. RBI is reported to have consolidated its circulars in November 2025, with the presentment provision reported in para 67 of the RBI (Commercial Banks - Know Your Customer) Directions, 2025; neither is verified. Confirm the current source before citing."
+    },
+    {
+      "id": "S138-013",
+      "category": "company_liability",
+      "description": "Where the drawer is a company, firm or other association covered by Section 141, plead the entity's involvement and the statutory basis for proceeding against the relevant persons.",
+      "severity": "critical",
+      "requirement_level": "conditional",
+      "applies_when": "Where the drawer or person committing the alleged Section 138 offence is a company, firm or other association covered by Section 141.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "141",
+        "url": "https://indiacode.gov.in/handle/123456789/535887"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check that the entity is identified and that the complaint pleads the applicable statutory basis for the liability of each person proceeded against, with specific facts for each person. Under Section 141(1), examine whether the person was in charge of and responsible to the entity for the conduct of its business at the time the offence was committed. Under Section 141(2), examine the separate basis of consent, connivance or neglect where applicable. Note the provisos to Section 141(1): a person is not liable on proving lack of knowledge or all due diligence, and directors nominated by reason of government or government-controlled financial corporation office are not liable to prosecution. Do not automatically treat every director, partner or officer as liable merely because of their designation."
+    },
+    {
+      "id": "S138-014",
+      "category": "interim_compensation",
+      "description": "Where the complainant seeks interim compensation, state the request and keep it within the statutory ceiling.",
+      "severity": "minor",
+      "requirement_level": "conditional",
+      "applies_when": "Where the complaint or an accompanying application seeks interim compensation under Section 143A.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "143A",
+        "url": "https://indiacode.gov.in/handle/123456789/538062"
+      },
+      "verification_status": "provisional",
+      "validation_guidance": "Check that the amount sought does not exceed twenty per cent of the cheque amount. The court may order it where the accused pleads not guilty in a summary trial or summons case, or on framing of charge in any other case. It is payable within sixty days of the order, extendable by up to thirty days on sufficient cause. The court 'may' order it: do not present it as automatic."
+    },
+    {
+      "id": "S138-015",
+      "category": "procedure",
+      "description": "Check whether the complainant must be examined on oath when cognizance is taken, or whether affidavit evidence is relied on instead.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "Where the complaint is governed by the BNSS.",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "223(1)",
+        "url": "https://indiacode.gov.in/handle/123456789/546323"
+      },
+      "verification_status": "to_verify",
+      "validation_guidance": "This is a procedural check, not a required pleading. Section 223(1) BNSS requires the Magistrate, while taking cognizance of an offence on complaint, to examine the complainant and witnesses present on oath, subject to its provisos. Two points are unresolved: (a) how examination on oath under Section 223(1) operates alongside affidavit evidence under Section 145 NI Act; and (b) the sequence of examination and notice to the accused under the first proviso. High Courts have read the first proviso as requiring the complainant to be examined before notice is issued. Paragraph 36-E of 2025 INSC 1158, as summarised in this audit, states there shall be no requirement to issue summons to the accused before cognizance under Section 223 in Section 138 cases. Neither reading is settled. Reconcile by advocate review before flagging or omitting a pre-cognizance step. Check the most recent High Court authority, including decisions reported in 2026, before relying."
+    },
+    {
+      "id": "S138-016",
+      "category": "synopsis",
+      "description": "Include the synopsis in the format prescribed by the Supreme Court (paragraph 36-D), placed at the top of the file before the complaint.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39. Check the applicable High Court and District Court directions.",
+      "statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-D (Direction D)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf"
+      },
+      "verification_status": "to_verify",
+      "validation_guidance": "Check the synopsis against the headings reported for paragraph 36-D: heading 'Complaint under Section 138 of the Negotiable Instruments Act, 1881'; I. Particulars of the parties (complainant; accused); II. Cheque details (cheque number, date, amount, drawn on bank and branch, account number); III. Dishonour (date of presentation; date of return or dishonour memo; branch; reason for dishonour); IV. Statutory notice (date; mode of service; dispatch date and tracking number; proof of delivery; whether served; if not, reasons; any reply to the demand notice); V. Cause of action (date of accrual; jurisdiction invoked under Section 142(2); whether any other Section 138 complaint between the parties is pending); VI. Relief sought (summoning and trial under Section 138; whether interim compensation under Section 143A is sought); VII. Filed through (complainant or authorised representative). These headings come from a summarised reading of the judgment; verify them against the official PDF. Check that the synopsis matches the complaint. Do not treat a missing item as a ground for rejection: the judgment as summarised states no rejection consequence. Check any High Court practice direction."
+    },
+    {
+      "id": "S138-017",
+      "category": "evidence",
+      "description": "Ensure that any complainant affidavit corresponds to the pleaded facts and the documents relied upon.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Where the complainant gives evidence by affidavit.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Compare the affidavit with the complaint and supporting documents. Flag material facts that are missing, inconsistent dates or amounts, and documents referred to but not produced."
+    },
+    {
+      "id": "S138-018",
+      "category": "service_particulars",
+      "description": "Provide the accused's e-mail address, mobile number and/or WhatsApp or messaging application details at the time of filing, supported by an affidavit verifying that they pertain to the accused (paragraph 36-A).",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39.",
+      "statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-A (Direction A)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf"
+      },
+      "verification_status": "to_verify",
+      "validation_guidance": "Check that the accused's contact particulars are given at the time of filing and that an affidavit verifies that they pertain to the accused. Never invent or guess contact details; where they are unavailable, flag for advocate review. Paragraph 36-B requires the complainant to file an affidavit of service before the court. The judgment as summarised does not state when that affidavit must be filed relative to summons. Do not state that an omission leads to rejection; the judgment as summarised does not say so. Verify against the official PDF."
+    }
+  ]
+}

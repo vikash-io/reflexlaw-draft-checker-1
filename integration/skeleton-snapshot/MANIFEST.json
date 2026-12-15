@@ -1,0 +1,76 @@
+{
+  "description": "Read-only reference snapshot of Deva's skeleton JSON files, used only for automated comparison. Not modified. Not an upstream change.",
+  "source_repository": "https://github.com/DEVA266/drafting-documents",
+  "branch": "main",
+  "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+  "licence_status": "UNKNOWN: no LICENSE file in the repository. Reproduced for comparison only; confirm permission before any redistribution. Delete this folder if permission is refused.",
+  "date_inspected": "2026-12-15",
+  "files": [
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
+      "upstream_path": "skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
+      "sha256": "eda39d46dae2c6750d108b561174c32f584bdc92617bb53688ce8881ffd34072",
+      "bytes": 6099
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
+      "upstream_path": "skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
+      "sha256": "9b43e974116c888ad4f4f0bdd5e581f8c309211f1e5da188f4cec34c23abdf83",
+      "bytes": 8770
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
+      "upstream_path": "skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
+      "sha256": "6921e295260c8c0eed41f29798c675591699989f7e0d3bba5f033d6f57b2e6c2",
+      "bytes": 5850
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
+      "upstream_path": "skeletons/legal-notice/defamation/legal_notice_defamation.json",
+      "sha256": "6c56e332f0c40ab9610a51d5d6636e11b3d82a66fc076e6512235f9796fa09d7",
+      "bytes": 5904
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
+      "upstream_path": "skeletons/legal-notice/legal_notice_general.json",
+      "sha256": "65e7f33723fcbe1d2e172ecb0166e80a2a92a1c5f49f05ff943c1a1fd90d00ea",
+      "bytes": 21785
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
+      "upstream_path": "skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
+      "sha256": "79ad51f633f1ab0731342e5f28f66e838e5c4f6a8b2fe7e95134422f5ca815ec",
+      "bytes": 6056
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
+      "upstream_path": "skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
+      "sha256": "46e4b56e245678675d4d0deb6028bd2ec189e112a6123cb918582720efa626bc",
+      "bytes": 6397
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
+      "upstream_path": "skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
+      "sha256": "e50f2f1bf73dc121d7398f67d4ca6cac5f9b1ffb36b009fb5585bb3ddfb4116d",
+      "bytes": 6634
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json",
+      "upstream_path": "skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json",
+      "sha256": "dce416c3afc0dca4b803630235885ae45cbaa8ebd6ea5beb90bd85c535c0afee",
+      "bytes": 7775
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json",
+      "upstream_path": "skeletons/regular-bail-application/regular_bail_application.json",
+      "sha256": "9fe920212b17d31c4b351a7c07a1d88ba6f0ba308c70711c27d843eb1261c6f2",
+      "bytes": 12954
+    },
+    {
+      "path": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json",
+      "upstream_path": "skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json",
+      "sha256": "ea1d1b2ea57288e4ea30c2ecd2bebf04ecfad8601f2281bed2f9c5b909fb5156",
+      "bytes": 17085
+    }
+  ]
+}

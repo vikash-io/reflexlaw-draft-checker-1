@@ -1,0 +1,248 @@
+{
+  "description": "Provenance for files in Deva's repository that this project references. Files are referenced by path, not copied. Deva's repository was not modified. Skeleton files are needed for the comparison in SKELETON_COMPARISON_REPORT.md.",
+  "last_updated": "2026-12-15",
+  "count": 23,
+  "files": [
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/defamation/legal_notice_defamation.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/legal_notice_general.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "general_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json",
+      "document_type": "legal_notice",
+      "skeleton_role": "specialised_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/regular-bail-application/regular_bail_application.json",
+      "document_type": "regular_bail_application",
+      "skeleton_role": "primary_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json",
+      "document_type": "sec_138_ni_act_complaint",
+      "skeleton_role": "primary_skeleton",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/cheque-bounce/ln_cb_02_vakiltech.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/cheque-bounce/ln_cb_03_lawcentral.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/general-notice/ln_gn_03_legalrepublic.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/property-dispute/ln_pd_02_lawcentral.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/salary-non-payment/ln_sn_02_lawcentral.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/PDF-sources/tenant-eviction/ln_te_02_lawcentral.pdf",
+      "document_type": "pdf_sample",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-json/legal-notice.json",
+      "document_type": "source_catalogue",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-json/regular-bail-application.json",
+      "document_type": "source_catalogue",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "document_type": "source_catalogue",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-plain/legal-notice.md",
+      "document_type": "plain_text_source_document",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-plain/regular-bail-application.md",
+      "document_type": "plain_text_source_document",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    },
+    {
+      "repository_url": "https://github.com/DEVA266/drafting-documents",
+      "branch": "main",
+      "commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
+      "relative_path": "corpus/sources-plain/sec-138-ni-act-complaint.md",
+      "document_type": "plain_text_source_document",
+      "date_inspected": "2026-12-15",
+      "copied_or_referenced": "referenced_only",
+      "licence_or_permission_status": "Unknown. No LICENSE file was present in the repository at this commit (checked from the repository file listing). Permission to redistribute is not confirmed. Referenced only; not copied."
+    }
+  ]
+}

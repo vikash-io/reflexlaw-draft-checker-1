@@ -1,0 +1,961 @@
+{
+  "description": "Traceability map: Rubric Rule -> Source ID -> Official Source -> Section/Paragraph -> Verification Record. Derived from the rubric statutory_source fields and the rule text. The rubric JSON is not changed. The source ID fields are proposed, not part of the rubric schema.",
+  "last_updated": "2026-12-15",
+  "verification_record_location": "references/source-verification-log.md and the verification_status fields in references/*.json",
+  "rule_count": 62,
+  "rules": [
+    {
+      "rule_id": "BAIL-001",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-002",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-003",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478, 480 and 483",
+        "url": "https://indiacode.gov.in/handle/123456789/496550"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S478",
+        "STAT-BNSS-2023-S480",
+        "STAT-BNSS-2023-S483"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-004",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-005",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-006",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(1), proviso imposing the Public Prosecutor hearing requirement (ordinal not verified)",
+        "url": "https://indiacode.gov.in/handle/123456789/546565"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S480"
+      ],
+      "textual_source_ids": [
+        "SEC-BAIL-001"
+      ]
+    },
+    {
+      "rule_id": "BAIL-007",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(1), first proviso",
+        "url": "https://indiacode.gov.in/handle/123456789/546566"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S483"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-008",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-009",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-010",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(3), 483(1)(a)",
+        "url": "https://indiacode.gov.in/handle/123456789/496550"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S480",
+        "STAT-BNSS-2023-S483"
+      ],
+      "textual_source_ids": [
+        "CASE-SC-2026-NARAYAN-UNVERIFIED",
+        "SEC-BAIL-011"
+      ]
+    },
+    {
+      "rule_id": "BAIL-011",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "484(1) and (2)",
+        "url": "https://indiacode.gov.in/handle/123456789/546567"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S484"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-012",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "485",
+        "url": "https://indiacode.gov.in/handle/123456789/546568"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S485"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-013",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-014",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478 and 480",
+        "url": "https://indiacode.gov.in/handle/123456789/496550"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S478",
+        "STAT-BNSS-2023-S480"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-015",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(1)(i) and (ii), and provisos",
+        "url": "https://indiacode.gov.in/handle/123456789/546565"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S480"
+      ],
+      "textual_source_ids": [
+        "SEC-BAIL-001",
+        "SEC-BAIL-002"
+      ]
+    },
+    {
+      "rule_id": "BAIL-016",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "531(2)(a)",
+        "url": "https://indiacode.gov.in/handle/123456789/546613"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S531"
+      ],
+      "textual_source_ids": [
+        "SEC-BAIL-006",
+        "SEC-BAIL-007",
+        "SEC-BAIL-008",
+        "SEC-BAIL-009",
+        "STAT-CRPC-1973"
+      ]
+    },
+    {
+      "rule_id": "BAIL-017",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(1), second proviso",
+        "url": "https://indiacode.gov.in/handle/123456789/546566"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S483"
+      ],
+      "textual_source_ids": [
+        "STAT-BNS-2023-S65-S70-2",
+        "SEC-BAIL-005"
+      ]
+    },
+    {
+      "rule_id": "BAIL-018",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(2)",
+        "url": "https://indiacode.gov.in/handle/123456789/546566"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S483"
+      ],
+      "textual_source_ids": [
+        "STAT-BNS-2023-S65-S70-2",
+        "SEC-BAIL-005"
+      ]
+    },
+    {
+      "rule_id": "BAIL-019",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "479",
+        "url": "https://indiacode.gov.in/handle/123456789/546564"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S479"
+      ],
+      "textual_source_ids": [
+        "SEC-BAIL-004",
+        "SEC-BAIL-012"
+      ]
+    },
+    {
+      "rule_id": "BAIL-020",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478",
+        "url": "https://indiacode.gov.in/handle/123456789/546563"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S478"
+      ],
+      "textual_source_ids": [
+        "SEC-BAIL-002",
+        "SEC-BAIL-003"
+      ]
+    },
+    {
+      "rule_id": "LN-CPC-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(1)",
+        "url": "https://indiacode.gov.in/handle/123456789/527445"
+      },
+      "primary_source_ids": [
+        "STAT-CPC-1908-S80"
+      ],
+      "textual_source_ids": [
+        "SEC-LN-009"
+      ]
+    },
+    {
+      "rule_id": "LN-CPC-002",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(1)",
+        "url": "https://indiacode.gov.in/handle/123456789/527445"
+      },
+      "primary_source_ids": [
+        "STAT-CPC-1908-S80"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-CPC-003",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(2)",
+        "url": "https://indiacode.gov.in/handle/123456789/527445"
+      },
+      "primary_source_ids": [
+        "STAT-CPC-1908-S80"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-CTX-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Transfer of Property Act, 1882",
+        "section": "106",
+        "url": "https://indiacode.gov.in/handle/123456789/535285"
+      },
+      "primary_source_ids": [
+        "STAT-TPA-1882-S106"
+      ],
+      "textual_source_ids": [
+        "SEC-LN-010",
+        "SEC-LN-011"
+      ]
+    },
+    {
+      "rule_id": "LN-CTX-002",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Insolvency and Bankruptcy Code, 2016",
+        "section": "8, read with rule 5 of the Insolvency and Bankruptcy (Application to Adjudicating Authority) Rules, 2016",
+        "url": "https://indiacode.gov.in/handle/123456789/544088"
+      },
+      "primary_source_ids": [
+        "STAT-IBC-2016-S8",
+        "STAT-IBC-RULES-2016-R5"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-CTX-003",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+        "section": "15, read with 2(b), 2(n) and 16",
+        "url": "https://indiacode.gov.in/handle/123456789/547287"
+      },
+      "primary_source_ids": [
+        "STAT-MSMED-2006-S2-S15-S16"
+      ],
+      "textual_source_ids": [
+        "STAT-MSMED-AMEND-2026",
+        "NOTIF-MSMED-SO-5575E",
+        "SEC-LN-001",
+        "SEC-LN-002",
+        "SEC-LN-003",
+        "SEC-LN-004",
+        "SEC-LN-005",
+        "SEC-LN-006",
+        "SEC-LN-007",
+        "SEC-LN-008"
+      ]
+    },
+    {
+      "rule_id": "LN-CTX-004",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Arbitration and Conciliation Act, 1996",
+        "section": "21",
+        "url": "https://indiacode.gov.in/handle/123456789/520627"
+      },
+      "primary_source_ids": [
+        "STAT-AC-1996-S21"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-FMT-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-FMT-002",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-002",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-003",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-004",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-005",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-006",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-007",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-008",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-GEN-009",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": [
+        "STAT-LIMITATION-1963"
+      ]
+    },
+    {
+      "rule_id": "LN-NI-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138, proviso (b) and (c)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-PAY-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-PAY-002",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-PAY-003",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Interest Act, 1978",
+        "section": "3, including 3(3)(a)",
+        "url": "https://indiacode.gov.in/handle/123456789/526600"
+      },
+      "primary_source_ids": [
+        "STAT-INTEREST-1978-S3"
+      ],
+      "textual_source_ids": [
+        "STAT-CONTRACT-1872-S73-S74"
+      ]
+    },
+    {
+      "rule_id": "LN-PAY-004",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-SERVICE-001",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-001",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(a)",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S142"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-002",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-003",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138, Explanation",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-004",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (a)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": [
+        "RBI-DIR-2011-251"
+      ]
+    },
+    {
+      "rule_id": "S138-005",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (b)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-006",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (c)",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-007",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(b) and its proviso",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S142"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-008",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(2)",
+        "url": "https://indiacode.gov.in/handle/123456789/535888"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S142"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-009",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "146",
+        "url": "https://indiacode.gov.in/handle/123456789/535893"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S146"
+      ],
+      "textual_source_ids": [
+        "CASE-HC-KER-2025-ABDUL-RAHIM",
+        "SEC-138-005"
+      ]
+    },
+    {
+      "rule_id": "S138-010",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "145(1) and (2)",
+        "url": "https://indiacode.gov.in/handle/123456789/535892"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S145"
+      ],
+      "textual_source_ids": [
+        "SEC-138-001",
+        "SEC-138-002"
+      ]
+    },
+    {
+      "rule_id": "S138-011",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "mandatory",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138",
+        "url": "https://indiacode.gov.in/handle/123456789/535883"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S138"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-012",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "rbi_circular",
+        "act": "Reserve Bank of India direction under Section 35A of the Banking Regulation Act, 1949",
+        "section": "RBI/2011-12/251 (DBOD.AML BC.No.47/14.01.001/2011-12), 4 November 2011, presentment period; paragraph 2 as retrieved states an intention to reduce the presentment period and does not state the number of months; operative text not yet confirmed",
+        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805"
+      },
+      "primary_source_ids": [
+        "RBI-DIR-2011-251"
+      ],
+      "textual_source_ids": [
+        "STAT-BR-1949-S35A",
+        "RBI-KYC-DIR-2025-REPORTED"
+      ]
+    },
+    {
+      "rule_id": "S138-013",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "141",
+        "url": "https://indiacode.gov.in/handle/123456789/535887"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S141"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-014",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "provisional",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "143A",
+        "url": "https://indiacode.gov.in/handle/123456789/538062"
+      },
+      "primary_source_ids": [
+        "STAT-NI-1881-S143A"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-015",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "223(1)",
+        "url": "https://indiacode.gov.in/handle/123456789/546323"
+      },
+      "primary_source_ids": [
+        "STAT-BNSS-2023-S223"
+      ],
+      "textual_source_ids": [
+        "CASE-SC-2025-SANJABIJ-TARI",
+        "SEC-138-003",
+        "SEC-138-004",
+        "CASE-HC-DEL-2026-S223-UNVERIFIED"
+      ]
+    },
+    {
+      "rule_id": "S138-016",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-D (Direction D)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf"
+      },
+      "primary_source_ids": [
+        "CASE-SC-2025-SANJABIJ-TARI"
+      ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-017",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-018",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-A (Direction A)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf"
+      },
+      "primary_source_ids": [
+        "CASE-SC-2025-SANJABIJ-TARI"
+      ],
+      "textual_source_ids": []
+    }
+  ]
+}

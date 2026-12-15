@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reflexlaw Drafting Rubric",
+  "type": "object",
+  "required": [
+    "document_type",
+    "version",
+    "jurisdiction",
+    "rubric"
+  ],
+  "properties": {
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "legal_notice",
+        "sec138_complaint",
+        "regular_bail"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "const": "India"
+    },
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "severity",
+          "requirement_level",
+          "applies_when",
+          "statutory_source",
+          "validation_guidance",
+          "verification_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)+$"
+          },
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "requirement_level": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "conditional",
+              "optional",
+              "convention"
+            ]
+          },
+          "applies_when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statutory_source": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "act",
+              "section",
+              "url"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "statute",
+                  "rule",
+                  "regulation",
+                  "rbi_circular",
+                  "judgment"
+                ]
+              },
+              "act": {
+                "type": "string",
+                "minLength": 1
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            },
+            "additionalProperties": false
+          },
+          "validation_guidance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "basis": {
+            "description": "Why no single statutory source applies. Required for mandatory or conditional rules whose statutory_source is null.",
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_status": {
+            "description": "confirmed: the cited text was checked against the official primary source and recorded in the verification log. provisional: checked only against a reproduced or secondary text, or not checked against a primary source. to_verify: something the rule relies on is unchecked or unsettled. recommendation: drafting practice, no single statutory source.",
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "provisional",
+              "to_verify",
+              "recommendation"
+            ]
+          },
+          "notice_subtype": {
+            "description": "legal_notice only. Limits a rule to one kind of notice. Omit if the rule is not limited to one of these kinds.",
+            "type": "string",
+            "enum": [
+              "general",
+              "payment_recovery",
+              "statutory_s80",
+              "sec138_demand"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "requirement_level": {
+              "enum": [
+                "mandatory",
+                "conditional"
+              ]
+            }
+          },
+          "required": [
+            "requirement_level"
+          ]
+        },
+        "then": {
+          "anyOf": [
+            {
+              "properties": {
+                "statutory_source": {
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "required": [
+                "basis"
+              ]
+            }
+          ]
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "description": "Scope or procedural notes that apply to every rule in the file.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

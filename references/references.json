@@ -1,0 +1,1393 @@
+{
+  "description": "Central index of every source used by LAW-23. One entry per source ID. Full details are in the detail_file named for each entry. Shared statutes are recorded once here and once in references/statutory-sources.json.",
+  "last_updated": "2026-12-15",
+  "verification_status_legend": {
+    "not_accessed": "Source not opened. Access was blocked or the source was not attempted.",
+    "homepage_only": "Only the site homepage loaded. No provision or judgment was checked.",
+    "summary_only": "Read only as a model-generated summary of the fetched page, not verbatim text.",
+    "reproduction_only": "Read from a third-party reproduction, not the official text.",
+    "secondary_only": "Described only in secondary commentary or news coverage.",
+    "identified_only": "Named in audit notes; no source was located or read.",
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+  },
+  "counts": {
+    "total": 102,
+    "primary": 46,
+    "secondary": 28,
+    "sample": 28
+  },
+  "sources": [
+    {
+      "id": "STAT-CPC-1908-S80",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Code of Civil Procedure, 1908 — 80(1), 80(2), 80(3)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CPC-001",
+        "LN-CPC-002",
+        "LN-CPC-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "STAT-INTEREST-1978-S3",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Interest Act, 1978 — 3(1)(b), 3(3)(a)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-PAY-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S138",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 138 (Explanation; provisos (a), (b), (c))",
+      "document_types": [
+        "LN",
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-NI-001",
+        "S138-003",
+        "S138-004",
+        "S138-005",
+        "S138-006",
+        "S138-011"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S141",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 141(1), 141(2) and provisos",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-013"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S142",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 142(1)(a), 142(1)(b) and proviso, 142(2) and Explanation",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-001",
+        "S138-007",
+        "S138-008"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S143A",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 143A",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-014"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S145",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 145(1), 145(2)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-010"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-NI-1881-S146",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 146",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-009"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-NI-1881-S118-S139",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 118, 139",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-NI-1881-S143",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 143 (summary trial)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BR-1949-S35A",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Banking Regulation Act, 1949 — 35A",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-012"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "RBI-DIR-2011-251",
+      "source_type": "primary",
+      "category": "rbi_direction",
+      "title": "RBI direction under s.35A Banking Regulation Act, 1949 (presentment period) — Paragraph 2 as retrieved (states an intention to reduce the presentment period; no number of months stated)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-012"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only",
+      "notes": "Search-result reproduction from rbi.org.in (accessed 15 December 2026) shows the direction addressed to banks: presentment period reduced to three months for instruments dated on or after 1 April 2012 (Banking Regulation Act 1949 s.35A). Not read in full; not an official full-text read. Not the statutory test in NI Act s.138 proviso (a)."
+    },
+    {
+      "id": "RBI-KYC-DIR-2025-REPORTED",
+      "source_type": "primary",
+      "category": "rbi_direction",
+      "title": "RBI (Commercial Banks - Know Your Customer) Directions, 2025 — Para 67 (as reported)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-012"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNSS-2023-S223",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 223(1) and first proviso",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-015"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNSS-2023-S395",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 395 (compensation; formerly s.357 CrPC as stated in skeleton)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-TPA-1882-S106",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Transfer of Property Act, 1882 — 106(1), 106(3), 106(4)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-001"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-TPA-1882-S111",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Transfer of Property Act, 1882 — 111",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-IBC-2016-S8",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Insolvency and Bankruptcy Code, 2016 — 8",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-002"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-IBC-RULES-2016-R5",
+      "source_type": "primary",
+      "category": "rule",
+      "title": "Insolvency and Bankruptcy (Application to Adjudicating Authority) Rules, 2016 — Rule 5 (and Forms 3 and 4 as cited in rubric)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-002"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-MSMED-2006-S2-S15-S16",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Micro, Small and Medium Enterprises Development Act, 2006 — 2(b), 2(n), 15, 16",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-MSMED-AMEND-2026",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 — Sections 2 to 7, 11 to 17 as reported (s.6 reported as amending an interest provision; s.7 inserts s.15A)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "NOTIF-MSMED-SO-5575E",
+      "source_type": "primary",
+      "category": "notification",
+      "title": "MSMED (Amendment) Act, 2026: commencement notification — Commencement provisions",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-AC-1996-S21",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Arbitration and Conciliation Act, 1996 — 21",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-004"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNSS-2023-S478",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 478 (bailable offences; Explanation; 478(2))",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-003",
+        "BAIL-014",
+        "BAIL-020"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNSS-2023-S479",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 479 (one-half and one-third thresholds; exceptions)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNSS-2023-S480",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 480(1) (including (i), (ii) and provisos), 480(3)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-003",
+        "BAIL-006",
+        "BAIL-010",
+        "BAIL-014",
+        "BAIL-015"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNSS-2023-S483",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 483(1) (including 483(1)(a), first and second provisos), 483(2)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-003",
+        "BAIL-007",
+        "BAIL-010",
+        "BAIL-017",
+        "BAIL-018"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNSS-2023-S484",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 484(1), 484(2)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-011"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNSS-2023-S485",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 485",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-012"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNSS-2023-S486",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 486 (surety declaration, as stated in skeleton)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNSS-2023-S531",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — 531(2)(a) (savings); 531(3) not relied on",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "STAT-BNS-2023-S65-S70-2",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nyaya Sanhita, 2023 — 65, 70(2)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-017",
+        "BAIL-018"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-BNS-2023-S356",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Bharatiya Nyaya Sanhita, 2023 — 356 (defamation)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-CONTRACT-1872-S73-S74",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Indian Contract Act, 1872 — 73, 74 (and 37, 39 as in skeleton)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-PAY-003"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-LIMITATION-1963",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Limitation Act, 1963 — Not specified (rubric refers to the applicable provision)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-GEN-009"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-CRPC-1973",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Code of Criminal Procedure, 1973 — Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
+      "document_types": [
+        "BAIL",
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-CPC-1908-O37",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Code of Civil Procedure, 1908 — Order XXXVII (summary suits, as referenced in skeletons)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-CPA-2019",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Consumer Protection Act, 2019 — Not specified (consumer complaint skeleton)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-CODE-WAGES-2019-S17",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Code on Wages, 2019 — 17 (as cited in salary skeleton)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-IR-CODE-2020",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Industrial Relations Code, 2020 — Not specified (salary skeleton, 'where applicable')",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "STAT-SRA-1963",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Specific Relief Act, 1963 — Not specified (property and breach skeletons)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "not_accessed"
+    },
+    {
+      "id": "CASE-SC-2025-SANJABIJ-TARI",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Sanjabij Tari v. Kishore S. Borcar",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-015",
+        "S138-016",
+        "S138-018"
+      ],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "summary_only"
+    },
+    {
+      "id": "CASE-HC-KER-2025-ABDUL-RAHIM",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Abdul Rahim v. Suku S",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-009"
+      ],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "reproduction_only"
+    },
+    {
+      "id": "CASE-SC-2026-NARAYAN-UNVERIFIED",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Narayan v. State of Madhya Pradesh (name as reported in secondary coverage; not verified)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "CASE-HC-ALL-2026-INFORMANT-UNVERIFIED",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Unnamed Allahabad High Court order on informant absence under s.483(2) BNSS",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "CASE-HC-DEL-2026-S223-UNVERIFIED",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Unnamed Delhi High Court decision on a reference concerning s.223 BNSS",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-015"
+      ],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-001",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Taxguru: commentary on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-002",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "TeamLease RegTech: commentary on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-003",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Jurishour: commentary on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-004",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Corpseed: commentary on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-005",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Taxaj: commentary on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-006",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "PIB factsheet on MSMED amendments (as identified in search)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-007",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Indialegallive: report on the MSMED (Amendment) Act, 2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-LN-008",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Bar & Bench: report stating assent and commencement on 13.08.2026",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-003"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-LN-009",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Advocatekhoj: law-report summary of CPC s.80(3)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CPC-001"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-LN-010",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Indian Kanoon: reproduction of Transfer of Property Act s.106 (Act 3 of 2003)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-001"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-LN-011",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Secondary summaries of TPA s.106 notice periods (six months; fifteen days)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [
+        "LN-CTX-001"
+      ],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-138-001",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "incometaxindia.gov.in: reproduction of NI Act s.145(2)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-010"
+      ],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-138-002",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Quotations of NI Act s.145(2) in High Court and Supreme Court material",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-010"
+      ],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-138-003",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Indian Kanoon: reproduction of BNSS s.223(1)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-015"
+      ],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-138-004",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Supreme Court quotation of BNSS s.223(1) dated 9 May 2025",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-015"
+      ],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-138-005",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Secondary reproduction of NI Act s.146 presumption",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-009"
+      ],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-BAIL-001",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "writinglaw: BNSS s.480(1) proviso text",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-006",
+        "BAIL-015"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-002",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "apnilaw: BNSS s.480(1) proviso and s.478 Explanation / 478(2)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-015",
+        "BAIL-020"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-003",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "lexibal: BNSS s.478 Explanation (one-week indigence presumption)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-020"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-004",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Indian Kanoon: BNSS s.479 text",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-005",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Indian Kanoon: BNSS s.483(2) informant text and s.483 fifteen-day notice text",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-017",
+        "BAIL-018"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-006",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "incometaxindia.gov.in: BNSS s.531(1), (2)(a), (3)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-007",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "leadindia: BNSS s.531 commentary",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-008",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Bombay High Court secondary report on BNSS s.531 (unnamed)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-BAIL-009",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Rajasthan High Court secondary report on BNSS s.531 (unnamed)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-BAIL-010",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "LiveLaw: report on an Allahabad High Court order on informant absence (June 2026)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "secondary_only"
+    },
+    {
+      "id": "SEC-BAIL-011",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Secondary coverage of the April 2026 Supreme Court order on s.480(3) scope",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-010"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SEC-BAIL-012",
+      "source_type": "secondary",
+      "category": "secondary_commentary",
+      "title": "Multiple secondary sources on BNSS s.479 thresholds",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "identified_only"
+    },
+    {
+      "id": "SMP-LN-CB-01",
+      "source_type": "sample",
+      "category": "cheque_bounce",
+      "title": "Advocates Club — Cheque Bounce Legal Demand Notice",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-CB-02",
+      "source_type": "sample",
+      "category": "cheque_bounce",
+      "title": "Vakiltech — Legal Notice Format India (2026)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-CB-03",
+      "source_type": "sample",
+      "category": "cheque_bounce",
+      "title": "LawCentral — Free Legal Notice Generator Online India",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-CB-04",
+      "source_type": "sample",
+      "category": "cheque_bounce",
+      "title": "GetNyay — Cheque Bounce Notice (Section 138 Format & Guide)",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-TE-01",
+      "source_type": "sample",
+      "category": "tenant_eviction",
+      "title": "Scribd — Notice of Ejectment of Tenant",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-TE-02",
+      "source_type": "sample",
+      "category": "tenant_eviction",
+      "title": "Law General / LawCentral — Eviction/Vacation of Premises Notice",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-TE-03",
+      "source_type": "sample",
+      "category": "tenant_eviction",
+      "title": "Vakiltech — Tenant Eviction Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-MR-01",
+      "source_type": "sample",
+      "category": "money_recovery",
+      "title": "Vakiltech — Money Recovery Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-MR-02",
+      "source_type": "sample",
+      "category": "money_recovery",
+      "title": "Scribd — Legal Notice for Breach of Contract / Money Recovery",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-PD-01",
+      "source_type": "sample",
+      "category": "property_dispute",
+      "title": "Scribd — Legal Notice for Land Encroachment",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-PD-02",
+      "source_type": "sample",
+      "category": "property_dispute",
+      "title": "LawCentral — Cease and Desist from Unlawful Interference in Property Rights",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-SN-01",
+      "source_type": "sample",
+      "category": "salary_non_payment",
+      "title": "Vakiltech — Unpaid Salary Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-SN-02",
+      "source_type": "sample",
+      "category": "salary_non_payment",
+      "title": "LawCentral — Recovery of Outstanding Salary and Employment Dues",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-DF-01",
+      "source_type": "sample",
+      "category": "defamation",
+      "title": "Vakiltech — Defamation Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-GN-01",
+      "source_type": "sample",
+      "category": "general_notice",
+      "title": "Vakiltech — Consumer Complaint Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-GN-02",
+      "source_type": "sample",
+      "category": "general_notice",
+      "title": "Vakiltech — Breach of Contract Legal Notice Format",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-LN-GN-03",
+      "source_type": "sample",
+      "category": "general_notice",
+      "title": "LegalRepublic.in — General Legal Notice Template",
+      "document_types": [
+        "LN"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/legal-notice.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-01",
+      "source_type": "sample",
+      "category": "practitioner_pro_forma",
+      "title": "Pro-Forma Complaint under Section 142 r/w Section 138 NI Act (Partnership Firm)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-02",
+      "source_type": "sample",
+      "category": "practitioner_template",
+      "title": "Section 138 & 142 NI Act Complaint (Company & Vicarious Liability u/s 141)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-03",
+      "source_type": "sample",
+      "category": "practitioner_template",
+      "title": "Section 138 NI Act Complaint with Section 143A Interim Compensation Prayer",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-04",
+      "source_type": "sample",
+      "category": "court_filing_upload",
+      "title": "Complete Section 138 Court Filing Bundle (Friendly Loan – Rs. 12.5 Lakh)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-05",
+      "source_type": "sample",
+      "category": "court_filing_upload",
+      "title": "CMM Tis Hazari Section 138 NI Act Filing Pack with Pre-Summoning Evidence",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-138-06",
+      "source_type": "sample",
+      "category": "court_filing_upload",
+      "title": "CMM Saket Court Bank Loan Dishonour Complaint (Sec. 138 & 142 NI Act)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/sec-138-ni-act-complaint.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-BAIL-01",
+      "source_type": "sample",
+      "category": "practitioner_template",
+      "title": "Regular Bail Application under Section 480 / 483 BNSS (Magistrate & Sessions)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-BAIL-02",
+      "source_type": "sample",
+      "category": "official_portal_form",
+      "title": "Official Court Bail Bond & Surety Affidavit (Form No. 45)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-BAIL-03",
+      "source_type": "sample",
+      "category": "law_school_proforma",
+      "title": "Court Registry Bail Application Particulars & Metadata Pro-Forma",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-BAIL-04",
+      "source_type": "sample",
+      "category": "practitioner_draft",
+      "title": "Sessions Court Regular Bail Petition (Section 439 CrPC / 483 BNSS Equivalent)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "not_applicable"
+    },
+    {
+      "id": "SMP-BAIL-05",
+      "source_type": "sample",
+      "category": "practitioner_template",
+      "title": "Magistrate Court Regular Bail Application (Section 437 CrPC / 480 BNSS Equivalent)",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [],
+      "detail_file": "corpus/sources-json/regular-bail-application.json",
+      "verification_status": "not_applicable"
+    }
+  ]
+}
