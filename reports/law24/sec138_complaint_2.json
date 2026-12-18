@@ -1,0 +1,634 @@
+{
+  "document_type": "sec138_complaint",
+  "rubric_version": "1.6.0",
+  "overall_score": 70.59,
+  "scoring": {
+    "possible": 34,
+    "deducted": 10,
+    "weights": {
+      "critical": 3,
+      "major": 2,
+      "minor": 1
+    },
+    "scored_rules": 13,
+    "total_rules": 22
+  },
+  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "fidelity": "skipped_no_facts",
+  "rules": [
+    {
+      "rubric_id": "S138-001",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Identify the complainant and accused by their legal names and relevant addresses. Establish that the complaint is made in writing by the payee or holder in due course.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 66,
+          "end": 77,
+          "text": "Complainant",
+          "line": 3,
+          "location": "text"
+        },
+        {
+          "start": 91,
+          "end": 98,
+          "text": "Accused",
+          "line": 4,
+          "location": "text"
+        },
+        {
+          "start": 131,
+          "end": 136,
+          "text": "payee",
+          "line": 5,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-002",
+      "severity": "major",
+      "status": "present",
+      "requirement": "convention",
+      "description": "Identify the dishonoured cheque using its number, date, amount, drawer and drawee bank details.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 146,
+          "end": 163,
+          "text": "cheque no. 887710",
+          "line": 5,
+          "location": "text"
+        },
+        {
+          "start": 274,
+          "end": 278,
+          "text": "bank",
+          "line": 9,
+          "location": "text"
+        },
+        {
+          "start": 211,
+          "end": 214,
+          "text": "INR",
+          "line": 6,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-003",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead the existence of a legally enforceable debt or other liability for which the cheque was issued.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 190,
+          "end": 194,
+          "text": "debt",
+          "line": 5,
+          "location": "text"
+        },
+        {
+          "start": 178,
+          "end": 189,
+          "text": "enforceable",
+          "line": 5,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-004",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead facts establishing that the cheque was presented within six months from the date it was drawn or within its period of validity, whichever is earlier.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 246,
+          "end": 255,
+          "text": "Presented",
+          "line": 8,
+          "location": "text"
+        },
+        {
+          "start": 146,
+          "end": 152,
+          "text": "cheque",
+          "line": 5,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-005",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead that a written demand notice was issued to the drawer within thirty days of receiving information about cheque dishonour.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 329,
+          "end": 335,
+          "text": "notice",
+          "line": 10,
+          "location": "text"
+        },
+        {
+          "start": 322,
+          "end": 328,
+          "text": "Demand",
+          "line": 10,
+          "location": "text"
+        },
+        {
+          "start": 249,
+          "end": 253,
+          "text": "sent",
+          "line": 8,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-006",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead that the drawer failed to pay the cheque amount within fifteen days after receiving the statutory demand notice.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 379,
+          "end": 389,
+          "text": "No payment",
+          "line": 12,
+          "location": "text"
+        },
+        {
+          "start": 397,
+          "end": 409,
+          "text": "fifteen days",
+          "line": 12,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-007",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead facts establishing that the written complaint was filed within one month of the date on which the cause of action arose under clause (c) of the proviso to Section 138. Where it was filed later, plead sufficient cause for the delay under the proviso to Section 142(1)(b).",
+      "applies_when": "Every Section 138 complaint; delayed complaints require consideration of the statutory condonation provision.",
+      "evidence": [
+        {
+          "start": 452,
+          "end": 457,
+          "text": "filed",
+          "line": 14,
+          "location": "text"
+        },
+        {
+          "start": 411,
+          "end": 426,
+          "text": "Cause of action",
+          "line": 13,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 3
+    },
+    {
+      "rubric_id": "S138-008",
+      "severity": "critical",
+      "status": "missing",
+      "requirement": "mandatory",
+      "description": "Identify the facts establishing territorial jurisdiction under Section 142(2).",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [],
+      "scored": true,
+      "review_required": false,
+      "deduction": 3
+    },
+    {
+      "rubric_id": "S138-009",
+      "severity": "major",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Where a bank return memo or slip is relied upon, identify the document and its relevant dishonour particulars.",
+      "applies_when": "Where the complaint relies on a bank return memo or slip as evidence of dishonour.",
+      "evidence": [
+        {
+          "start": 274,
+          "end": 278,
+          "text": "bank",
+          "line": 9,
+          "location": "text"
+        },
+        {
+          "start": 279,
+          "end": 287,
+          "text": "returned",
+          "line": 9,
+          "location": "text"
+        }
+      ],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-010",
+      "severity": "major",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Where complainant evidence is proposed by affidavit, identify the affidavit and the statutory basis for giving evidence in that form.",
+      "applies_when": "Where the complainant elects to give evidence by affidavit under Section 145.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-011",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead that the cheque was returned unpaid for a reason covered by Section 138, namely insufficient funds in the account or an amount exceeding the arrangement made with the bank.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 302,
+          "end": 320,
+          "text": "insufficient funds",
+          "line": 9,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-012",
+      "severity": "critical",
+      "status": "present",
+      "requirement": "conditional",
+      "description": "Check the RBI three-month presentment limit for covered banks and flag late or uncertain presentation for review.",
+      "applies_when": "Cheques dated on or after 1 April 2012 under the cited direction to scheduled commercial banks excluding RRBs and to local area banks. Check current directions for the relevant institution and date.",
+      "evidence": [
+        {
+          "start": 146,
+          "end": 152,
+          "text": "cheque",
+          "line": 5,
+          "location": "text"
+        },
+        {
+          "start": 246,
+          "end": 255,
+          "text": "Presented",
+          "line": 8,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": true,
+      "deduction": 3
+    },
+    {
+      "rubric_id": "S138-013",
+      "severity": "critical",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Where the drawer is a company, firm or other association covered by Section 141, plead the entity's involvement and the statutory basis for proceeding against the relevant persons.",
+      "applies_when": "Where the drawer or person committing the alleged Section 138 offence is a company, firm or other association covered by Section 141.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-014",
+      "severity": "minor",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Where the complainant seeks interim compensation, state the request and keep it within the statutory ceiling.",
+      "applies_when": "Where the complaint or an accompanying application seeks interim compensation under Section 143A.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-015",
+      "severity": "major",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Check whether the complainant must be examined on oath when cognizance is taken, or whether affidavit evidence is relied on instead.",
+      "applies_when": "Where the complaint is governed by the BNSS.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-016",
+      "severity": "major",
+      "status": "missing",
+      "requirement": "conditional",
+      "description": "Include the synopsis in the format prescribed by the Supreme Court (paragraph 36-D), placed at the top of the file before the complaint.",
+      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39. Check the applicable High Court and District Court directions.",
+      "evidence": [
+        {
+          "start": 411,
+          "end": 426,
+          "text": "Cause of action",
+          "line": 13,
+          "location": "text"
+        },
+        {
+          "start": 472,
+          "end": 478,
+          "text": "Prayer",
+          "line": 15,
+          "location": "text"
+        }
+      ],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-017",
+      "severity": "major",
+      "status": "applicability_unknown",
+      "requirement": "convention",
+      "description": "Ensure that any complainant affidavit corresponds to the pleaded facts and the documents relied upon.",
+      "applies_when": "Where the complainant gives evidence by affidavit.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-018",
+      "severity": "major",
+      "status": "missing",
+      "requirement": "conditional",
+      "description": "Provide the accused's e-mail address, mobile number and/or WhatsApp or messaging application details at the time of filing, supported by an affidavit verifying that they pertain to the accused (paragraph 36-A).",
+      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-019",
+      "severity": "major",
+      "status": "present",
+      "requirement": "convention",
+      "description": "Include the court, cause title, party roles and document heading in that order.",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "evidence": [
+        {
+          "start": 7,
+          "end": 12,
+          "text": "COURT",
+          "line": 1,
+          "location": "text"
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "text": "Complaint",
+          "line": 2,
+          "location": "text"
+        },
+        {
+          "start": 66,
+          "end": 77,
+          "text": "Complainant",
+          "line": 3,
+          "location": "text"
+        },
+        {
+          "start": 91,
+          "end": 98,
+          "text": "Accused",
+          "line": 4,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-020",
+      "severity": "major",
+      "status": "present",
+      "requirement": "convention",
+      "description": "State the relief sought in a distinct closing prayer.",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "evidence": [
+        {
+          "start": 472,
+          "end": 478,
+          "text": "Prayer",
+          "line": 15,
+          "location": "text"
+        },
+        {
+          "start": 480,
+          "end": 486,
+          "text": "Summon",
+          "line": 15,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0
+    },
+    {
+      "rubric_id": "S138-021",
+      "severity": "minor",
+      "status": "missing",
+      "requirement": "convention",
+      "description": "Provide place, date, signature and the capacity of the person signing.",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "evidence": [
+        {
+          "start": 229,
+          "end": 233,
+          "text": "date",
+          "line": 7,
+          "location": "text"
+        },
+        {
+          "start": 500,
+          "end": 509,
+          "text": "Signature",
+          "line": 16,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 1
+    },
+    {
+      "rubric_id": "S138-022",
+      "severity": "major",
+      "status": "applicability_unknown",
+      "requirement": "conditional",
+      "description": "Include the applicable verification or supporting affidavit and identify the declarant.",
+      "applies_when": "A court rule, prescribed form or direction requires verification or affidavit support.",
+      "evidence": [],
+      "scored": false,
+      "review_required": true,
+      "deduction": 0
+    }
+  ],
+  "citations": [
+    {
+      "section": "138",
+      "act": "NI",
+      "status": "matched",
+      "source_id": "STAT-NI-1881-S138",
+      "verification": "official_excerpt",
+      "start": 47,
+      "end": 65,
+      "text": "Section 138 NI Act",
+      "line": 2,
+      "location": "text"
+    }
+  ],
+  "findings": [
+    {
+      "rubric_id": "S138-008",
+      "severity": "critical",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Identify the facts establishing territorial jurisdiction under Section 142(2).",
+      "span": {
+        "start": 518,
+        "end": 518,
+        "text": "",
+        "line": 16,
+        "location": "text",
+        "role": "insertion_anchor"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "S138-016",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Include the synopsis in the format prescribed by the Supreme Court (paragraph 36-D), placed at the top of the file before the complaint.",
+      "span": {
+        "start": 518,
+        "end": 518,
+        "text": "",
+        "line": 16,
+        "location": "text",
+        "role": "insertion_anchor"
+      },
+      "review_only": true
+    },
+    {
+      "rubric_id": "S138-018",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Provide the accused's e-mail address, mobile number and/or WhatsApp or messaging application details at the time of filing, supported by an affidavit verifying that they pertain to the accused (paragraph 36-A).",
+      "span": {
+        "start": 518,
+        "end": 518,
+        "text": "",
+        "line": 16,
+        "location": "text",
+        "role": "insertion_anchor"
+      },
+      "review_only": true
+    },
+    {
+      "rubric_id": "S138-021",
+      "severity": "minor",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Provide place, date, signature and the capacity of the person signing.",
+      "span": {
+        "start": 518,
+        "end": 518,
+        "text": "",
+        "line": 16,
+        "location": "text",
+        "role": "insertion_anchor"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "S138-012",
+      "severity": "critical",
+      "category": "consistency",
+      "kind": "presentment_review",
+      "message": "Beyond three calendar months. Verify bank and instrument validity.",
+      "span": {
+        "start": 259,
+        "end": 269,
+        "text": "12/05/2026",
+        "line": 8,
+        "location": "text"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "S138-007",
+      "severity": "critical",
+      "category": "consistency",
+      "kind": "late_filing",
+      "message": "Review filing beyond one month from accrual, holidays and any condonation.",
+      "span": {
+        "start": 461,
+        "end": 471,
+        "text": "20/08/2026",
+        "line": 14,
+        "location": "text"
+      },
+      "review_only": false
+    }
+  ],
+  "ingestion_warnings": [],
+  "partial_extraction": false
+}

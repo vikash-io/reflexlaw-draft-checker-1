@@ -1,0 +1,8 @@
+LEGAL NOTICE
+From: Dev Sample
+To: Nila Example
+Subject: Unpaid fees
+Facts: Invoice no. INV-74 was issued on 31/02/2026.
+Under Section 999 of the Negotiable Instruments Act, the invoice is unpaid.
+To: Ritu Example
+Signature: Dev Sample

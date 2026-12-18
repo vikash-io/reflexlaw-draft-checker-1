@@ -1,8 +1,24 @@
-# ReflexLaw: LAW-23 Drafting Rubrics
+# ReflexLaw draft checker and drafting rubrics
+
+## LAW-24 quick start
+
+Use Python 3.10 or newer. Run these commands from the repository root.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+check --type legal_notice --draft tests/drafts/legal_notice_1.txt --facts tests/drafts/notice_facts.txt
+python -m unittest discover -s tests
+```
+
+The [checker guide](checker/README.md) explains the evidence, score and limits. See the [acceptance results](reports/LAW24.md) for six fictional drafts and their reports.
+
+## LAW-23 drafting rubrics
 
 ## What this project does
 
-LAW-23 defines machine-readable drafting rubrics for three Indian legal documents produced by the ReflexLaw drafting platform: a **Legal Notice**, a **Section 138 Negotiable Instruments Act complaint**, and a **Regular Bail Application**. Each rubric lists the requirements a draft should meet, with a unique ID, severity, requirement level, applicability condition, statutory basis and verification status. A future checker will apply the rubrics to a draft.
+LAW-23 defines machine-readable drafting rubrics for three Indian legal documents produced by the ReflexLaw drafting platform: a **Legal Notice**, a **Section 138 Negotiable Instruments Act complaint**, and a **Regular Bail Application**. Each rubric lists the requirements a draft should meet, with a unique ID, severity, requirement level, applicability condition, statutory basis and verification status. The local CLI uses these rubrics for draft screening.
 
 ## Why machine-readable rubrics
 
@@ -20,7 +36,7 @@ This ZIP contains the folders below. Anything not listed here is not in the ZIP.
 rubrics/          three rubric files (71 rules: legal_notice 25, sec138_complaint 22, regular_bail 24)
 schemas/          rubric.schema.json (JSON Schema, Draft 2020-12)
 tests/            validators and tests (see below)
-checker/          reserved for the draft checker (not yet implemented)
+checker/          LAW-24 checker and CLI guide
 integration/      skeleton mapping, compatibility report, MANIFEST.json and exclusion note
                   (the 11 skeleton JSON files are NOT included; see "Skeleton integration")
 references/       source registry, bibliography, verification log, rule-to-source map
@@ -77,5 +93,5 @@ Every source has a unique ID (for example `STAT-NI-1881-S138`, `CASE-SC-2025-SAN
 - Rules have been reclassified from `confirmed` to `provisional`. Review this before relying on the statuses.
 - The 11 skeleton JSON files are excluded because Deva's repository has no licence file. Permission to redistribute them has not been obtained. The local copy in the working project should be deleted if permission is refused.
 - The skeleton findings are pending upstream changes that only Deva can make.
-- The checker is not implemented.
+- LAW-24 provides heuristic screening. A high score cannot certify a draft.
 - Advocate review has not taken place.

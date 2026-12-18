@@ -1,0 +1,9 @@
+From: Mira Example
+To: Nilan Example
+Invoice no. INV-432
+Agreement date: 01/02/2026
+Principal: INR 50,000
+Payments received: INR 10,000
+Outstanding balance: INR 40,000
+Date: 10/03/2026
+Under the agreement dated 01/02/2026, invoice no. INV-432 was issued.

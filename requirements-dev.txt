@@ -1,3 +1,7 @@
 # Development dependencies for LAW-23 validation.
 # jsonschema 4.x is required for Draft 2020-12 support (the system Python on the audit device has 3.2, which fails).
 jsonschema==4.26.0
+
+# LAW-24
+-e .
+reportlab>=4,<5
