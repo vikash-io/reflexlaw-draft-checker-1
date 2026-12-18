@@ -1,10 +1,10 @@
 {
   "document_type": "legal_notice",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "jurisdiction": "India",
   "notes": [
     "A Section 138 demand notice is checked by LN-NI-001, not by the LN-PAY rules. The later complaint is checked by sec138_complaint.json.",
-    "Verification status 'confirmed' records a check of the cited text in an earlier audit session, from official or reproduced sources. The official India Code, Gazette and RBI texts could not be accessed in the 15 December 2026 audit session, so 'confirmed' is provisional until checked against an official source. See LAW23_AUDIT_REPORT.md."
+    "Use ordered_sections as a drafting convention. Allow equivalent layouts and check local filing requirements. Conditional sections depend on the linked rule. See reports/LAW23_REVIEW.md for source checks and limitations."
   ],
   "rubric": [
     {
@@ -83,7 +83,7 @@
       "applies_when": "General drafting practice for notices that are issued and served.",
       "statutory_source": null,
       "verification_status": "recommendation",
-      "validation_guidance": "Check for a notice date, sender identification and appropriate signature or authentication. Where an advocate issues the notice, check the advocate's identification and representation details as appropriate. Do not treat a particular letterhead, advocate enrolment number or signature format as a universal statutory requirement."
+      "validation_guidance": "Check for a notice date, sender identification and appropriate signature or authentication. Where an advocate issues the notice, check the advocate's identification and representation details as appropriate. Do not treat a particular letterhead, advocate enrolment number or signature format as a universal statutory requirement. Check the place of issue where expected by the applicable format."
     },
     {
       "id": "LN-GEN-008",
@@ -247,7 +247,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138, proviso (b) and (c)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
       "validation_guidance": "Check that the written demand is made by the payee or holder in due course for payment of the said cheque amount and is issued within thirty days of receiving information from the bank about dishonour. Check the statutory fifteen-day period for payment from receipt of the notice. Verify the cheque particulars, dishonour information, dates, drawer identity and amount against the supplied records. Do not treat an ordinary payment-recovery notice as automatically satisfying Section 138. Flag any uncertainty about service, receipt, statutory timelines or the legal sufficiency of the demand for legal review."
@@ -327,6 +327,69 @@
       },
       "verification_status": "provisional",
       "validation_guidance": "Check that the notice identifies the dispute and the arbitration agreement and requests reference to arbitration. Unless the parties agree otherwise, proceedings commence on the date the respondent receives the request, so check the receipt date. Check the agreement for its own notice or appointment procedure."
+    },
+    {
+      "id": "LN-FMT-003",
+      "category": "opening",
+      "description": "Identify the notice and give a subject summarising the transaction or grievance.",
+      "severity": "minor",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check the subject against the facts. Allow equivalent opening text."
+    }
+  ],
+  "ordered_sections": [
+    {
+      "section": "heading",
+      "rule_id": "LN-FMT-003",
+      "required_by_template": true
+    },
+    {
+      "section": "date_and_dispatch",
+      "rule_id": "LN-FMT-001",
+      "required_by_template": true
+    },
+    {
+      "section": "parties",
+      "rule_id": "LN-GEN-001",
+      "required_by_template": true
+    },
+    {
+      "section": "facts",
+      "rule_id": "LN-GEN-002",
+      "required_by_template": true
+    },
+    {
+      "section": "legal_basis",
+      "rule_id": "LN-GEN-004",
+      "required_by_template": true
+    },
+    {
+      "section": "demand",
+      "rule_id": "LN-GEN-003",
+      "required_by_template": true
+    },
+    {
+      "section": "compliance_period",
+      "rule_id": "LN-GEN-006",
+      "required_by_template": false
+    },
+    {
+      "section": "consequences",
+      "rule_id": "LN-GEN-005",
+      "required_by_template": true
+    },
+    {
+      "section": "authentication",
+      "rule_id": "LN-GEN-007",
+      "required_by_template": true
+    },
+    {
+      "section": "verification",
+      "rule_id": "LN-GEN-008",
+      "required_by_template": false
     }
   ]
 }

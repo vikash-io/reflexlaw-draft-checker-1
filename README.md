@@ -8,16 +8,16 @@ LAW-23 defines machine-readable drafting rubrics for three Indian legal document
 
 Drafting requirements change with statutes, commencement dates and case law. Storing them as validated data, with a source for each rule and an explicit verification status, keeps every legal claim traceable and lets the tests catch structural errors. It also separates what can be checked by the system from what needs a lawyer's review.
 
-## Status (15 December 2026)
+## Review update, 18 December 2026
 
-Technical validation passes. **Legal verification is not complete.** Official primary sources (India Code, Gazette, Supreme Court and High Court texts) could not be accessed, so no rule is marked `confirmed`. This is an academic internship deliverable, not a production legal certification. See `reports/LAW23_FINAL_SUBMISSION_REPORT.md`.
+See the [LAW-23 review](reports/LAW23_REVIEW.md) for changes since the original submission, primary text checks and outstanding questions. Each rubric now includes an ordered_sections array. The template describes expected drafting order. Confirm conditional requirements against the case and relevant filing rules.
 
 ## Structure
 
 This ZIP contains the folders below. Anything not listed here is not in the ZIP.
 
 ```
-rubrics/          three rubric files (62 rules: legal_notice 24, sec138_complaint 18, regular_bail 20)
+rubrics/          three rubric files (71 rules: legal_notice 25, sec138_complaint 22, regular_bail 24)
 schemas/          rubric.schema.json (JSON Schema, Draft 2020-12)
 tests/            validators and tests (see below)
 checker/          reserved for the draft checker (not yet implemented)
@@ -36,7 +36,7 @@ Dated backups (`audit_backups/`) are kept in the working project only. They are 
 
 Each rubric is a JSON object with `document_type`, `version`, `jurisdiction` and a `rubric` array. Each rule has: `id`, `category`, `description`, `severity` (critical, major, minor), `requirement_level` (mandatory, conditional, optional, convention), `applies_when`, `statutory_source` (act, section, URL) or `basis`, `validation_guidance`, and `verification_status`.
 
-Verification statuses: `confirmed` (checked against the official primary source; none yet), `provisional` (checked only against reproduced or secondary text), `to_verify` (unchecked or unsettled; advocate review needed), `recommendation` (drafting practice with no single statutory source).
+Verification statuses: `confirmed` (checked against the official primary source; none yet), `provisional` (some evidence checked, legal review pending), `to_verify` (unchecked or unsettled; advocate review needed), `recommendation` (drafting practice with no single statutory source).
 
 ## Setup and validation
 
@@ -69,11 +69,11 @@ A skeleton `required` field does not make content legally compulsory.
 
 ## How sources are tracked
 
-Every source has a unique ID (for example `STAT-NI-1881-S138`, `CASE-SC-2025-SANJABIJ-TARI`, `RBI-DIR-2011-251`). `references/references.json` is the central registry. `references/rule-source-map.json` links each rule to its source IDs. Each source has a status (`not_accessed`, `homepage_only`, `summary_only`, `reproduction_only`, `secondary_only`, `identified_only`, `not_applicable`). No source is marked verified unless its official text was opened and checked. Access attempts are logged in `references/source-verification-log.md`.
+Every source has a unique ID (for example `STAT-NI-1881-S138`, `CASE-SC-2025-SANJABIJ-TARI`, `RBI-DIR-2011-251`). `references/references.json` is the central registry. `references/rule-source-map.json` links each rule to its source IDs. Each source has a status (`official_excerpt`, `not_accessed`, `homepage_only`, `summary_only`, `reproduction_only`, `secondary_only`, `identified_only`, `not_applicable`). No source is marked verified unless its official text was opened and checked. Access attempts are logged in `references/source-verification-log.md`.
 
 ## Current limitations
 
-- No official primary source has been read in full. Most legal citations rest on reproductions or summaries.
+- Seven entries have targeted official text checks. The remaining entries include secondary reports and material requiring review.
 - Rules have been reclassified from `confirmed` to `provisional`. Review this before relying on the statuses.
 - The 11 skeleton JSON files are excluded because Deva's repository has no licence file. Permission to redistribute them has not been obtained. The local copy in the working project should be deleted if permission is refused.
 - The skeleton findings are pending upstream changes that only Deva can make.

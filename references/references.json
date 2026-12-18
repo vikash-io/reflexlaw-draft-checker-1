@@ -1,6 +1,6 @@
 {
   "description": "Central index of every source used by LAW-23. One entry per source ID. Full details are in the detail_file named for each entry. Shared statutes are recorded once here and once in references/statutory-sources.json.",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-18",
   "verification_status_legend": {
     "not_accessed": "Source not opened. Access was blocked or the source was not attempted.",
     "homepage_only": "Only the site homepage loaded. No provision or judgment was checked.",
@@ -8,7 +8,8 @@
     "reproduction_only": "Read from a third-party reproduction, not the official text.",
     "secondary_only": "Described only in secondary commentary or news coverage.",
     "identified_only": "Named in audit notes; no source was located or read.",
-    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
+    "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
   "counts": {
     "total": 102,
@@ -65,7 +66,7 @@
         "S138-011"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S141",
@@ -95,7 +96,7 @@
         "S138-008"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S143A",
@@ -189,7 +190,7 @@
         "S138-012"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "notes": "Search-result reproduction from rbi.org.in (accessed 15 December 2026) shows the direction addressed to banks: presentment period reduced to three months for instruments dated on or after 1 April 2012 (Banking Regulation Act 1949 s.35A). Not read in full; not an official full-text read. Not the statutory test in NI Act s.138 proviso (a)."
     },
     {
@@ -388,7 +389,7 @@
         "BAIL-015"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S483",
@@ -406,7 +407,7 @@
         "BAIL-018"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S484",
@@ -460,7 +461,7 @@
         "BAIL-016"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNS-2023-S65-S70-2",
@@ -530,7 +531,7 @@
         "BAIL-016"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-CPC-1908-O37",

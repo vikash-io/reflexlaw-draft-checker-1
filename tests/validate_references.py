@@ -59,12 +59,20 @@ for block, key in [(statute, "sources"), (cases, "cases")]:
             if s["id"] not in known:
                 errors.append(f"{key}: {s['id']} not in references.json")
 
-# 3. Rule map: 62 unique rules; referenced source IDs exist
+# 3. Rule map: 71 unique rules; referenced source IDs exist
 if rmap:
     rule_ids = [r["rule_id"] for r in rmap["rules"]]
-    if len(rule_ids) != 62 or len(set(rule_ids)) != 62:
-        errors.append(f"rule-source-map: expected 62 unique rules, found {len(rule_ids)} ({len(set(rule_ids))} unique)")
+    if len(rule_ids) != 71 or len(set(rule_ids)) != 71:
+        errors.append(f"rule-source-map: expected 71 unique rules, found {len(rule_ids)} ({len(set(rule_ids))} unique)")
+    current = {r["id"]: r for name in ("legal_notice", "sec138_complaint", "regular_bail")
+               for r in (load(f"rubrics/{name}.json") or {}).get("rubric", [])}
+    if set(rule_ids) != set(current) or rmap["rule_count"] != len(current):
+        errors.append("rule-source-map: IDs or count differ from rubrics")
     for r in rmap["rules"]:
+        rule = current.get(r["rule_id"], {})
+        if (r["rubric_statutory_source"] != rule.get("statutory_source") or
+                r["rubric_label_copied_for_reference"] != rule.get("verification_status")):
+            errors.append(f"stale source mapping for {r['rule_id']}")
         for sid in r.get("primary_source_ids", []) + r.get("textual_source_ids", []):
             if sid not in known:
                 errors.append(f"rule-source-map: {r['rule_id']} cites unknown source {sid}")
@@ -97,7 +105,9 @@ def ids_of(base):
             out += [r["id"] for r in json.load(f)["rubric"]]
     return sorted(out)
 if os.path.isdir(BACKUP):
-    if ids_of(BACKUP) != ids_of(ROOT):
+    additions = {"LN-FMT-003", "S138-019", "S138-020", "S138-021", "S138-022",
+                 "BAIL-021", "BAIL-022", "BAIL-023", "BAIL-024"}
+    if sorted(ids_of(BACKUP) + list(additions)) != ids_of(ROOT):
         errors.append("rule IDs differ from baseline backup")
 
 # 6. Internal relative links in Markdown resolve

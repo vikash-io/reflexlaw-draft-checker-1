@@ -1,3 +1,5 @@
+> Historical record of the December 15 submission. See the [December 18 revision](../reports/LAW23_REVIEW.md) for current counts and source checks.
+
 # LAW-23 submission checklist
 
 - [x] Backup of all project files before changes (`audit_backups/pre-master-2026-12-15_1427`, checksums verified; kept in the working project, not in the submission ZIP).

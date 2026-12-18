@@ -1,3 +1,5 @@
+> Historical record of the December 15 submission. See the [December 18 revision](../reports/LAW23_REVIEW.md) for current counts and source checks.
+
 # Skeleton compatibility report
 
 **Scope:** comparison of the LAW-23 rubrics with Deva's skeleton JSON files at commit `0c38b5267c070174eee2f6d07dac52c14ef78b1f` (branch `main`, inspected 15 December 2026).

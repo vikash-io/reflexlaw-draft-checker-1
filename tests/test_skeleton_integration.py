@@ -28,7 +28,7 @@ SKIP_MSG = "skeleton snapshot excluded from submission (licence unknown); check 
 class RealDataTests(unittest.TestCase):
     def test_every_rule_mapped_exactly_once(self):
         self.assertEqual(ic.check_rule_ids(MAPPING, RULE_IDS), [])
-        self.assertEqual(len(MAPPING["mappings"]), 62)
+        self.assertEqual(len(MAPPING["mappings"]), 71)
 
     def test_covered_sections_exist_in_index(self):
         self.assertEqual(ic.check_sections_exist(MAPPING, INDEX), [])

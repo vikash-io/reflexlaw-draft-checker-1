@@ -50,10 +50,10 @@ class RubricFileTests(unittest.TestCase):
         for name, doc in RUBRICS.items():
             self.assertEqual(doc["document_type"], name)
 
-    def test_rule_ids_unique_and_total_is_62(self):
+    def test_rule_ids_unique_and_total_is_71(self):
         ids = [r["id"] for r in ALL_RULES]
-        self.assertEqual(len(ids), 62)
-        self.assertEqual(len(set(ids)), 62)
+        self.assertEqual(len(ids), 71)
+        self.assertEqual(len(set(ids)), 71)
 
     def test_rule_ids_follow_pattern(self):
         for r in ALL_RULES:
@@ -90,8 +90,7 @@ class RubricFileTests(unittest.TestCase):
                 self.assertTrue(entry["primary_source_ids"], f"{r['id']} has no primary source ID")
 
     def test_no_rule_is_confirmed_without_official_access(self):
-        # Policy in this project: no primary source has been read officially.
-        # The verification log records only reproduction or summary access.
+        # Selected passages were reviewed. No complete rule has final sign-off.
         confirmed = [r["id"] for r in ALL_RULES if r["verification_status"] == "confirmed"]
         self.assertEqual(confirmed, [], "confirmed requires an official source record")
 

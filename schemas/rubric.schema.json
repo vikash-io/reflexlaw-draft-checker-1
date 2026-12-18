@@ -6,7 +6,8 @@
     "document_type",
     "version",
     "jurisdiction",
-    "rubric"
+    "rubric",
+    "ordered_sections"
   ],
   "properties": {
     "document_type": {
@@ -176,6 +177,34 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "ordered_sections": {
+      "type": "array",
+      "description": "Default drafting sequence. Template requirements allow equivalent wording or layout. Apply each linked rule only within its scope.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "rule_id",
+          "required_by_template"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "section": {
+            "type": "string",
+            "pattern": "^[a-z][a-z_]+$"
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)+$"
+          },
+          "required_by_template": {
+            "type": "boolean"
+          }
+        }
       }
     }
   },

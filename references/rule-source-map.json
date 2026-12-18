@@ -1,8 +1,8 @@
 {
   "description": "Traceability map: Rubric Rule -> Source ID -> Official Source -> Section/Paragraph -> Verification Record. Derived from the rubric statutory_source fields and the rule text. The rubric JSON is not changed. The source ID fields are proposed, not part of the rubric schema.",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-18",
   "verification_record_location": "references/source-verification-log.md and the verification_status fields in references/*.json",
-  "rule_count": 62,
+  "rule_count": 71,
   "rules": [
     {
       "rule_id": "BAIL-001",
@@ -68,12 +68,12 @@
       "rubric_file": "rubrics/regular_bail.json",
       "document_type": "regular_bail",
       "requirement_level": "conditional",
-      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_label_copied_for_reference": "provisional",
       "rubric_statutory_source": {
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
-        "section": "480(1), proviso imposing the Public Prosecutor hearing requirement (ordinal not verified)",
-        "url": "https://indiacode.gov.in/handle/123456789/546565"
+        "section": "480(1), fourth proviso",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "primary_source_ids": [
         "STAT-BNSS-2023-S480"
@@ -87,12 +87,12 @@
       "rubric_file": "rubrics/regular_bail.json",
       "document_type": "regular_bail",
       "requirement_level": "conditional",
-      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_label_copied_for_reference": "provisional",
       "rubric_statutory_source": {
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), first proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "primary_source_ids": [
         "STAT-BNSS-2023-S483"
@@ -124,12 +124,12 @@
       "rubric_file": "rubrics/regular_bail.json",
       "document_type": "regular_bail",
       "requirement_level": "conditional",
-      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_label_copied_for_reference": "provisional",
       "rubric_statutory_source": {
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "480(3), 483(1)(a)",
-        "url": "https://indiacode.gov.in/handle/123456789/496550"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "primary_source_ids": [
         "STAT-BNSS-2023-S480",
@@ -232,17 +232,17 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "531(2)(a)",
-        "url": "https://indiacode.gov.in/handle/123456789/546613"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"
       },
       "primary_source_ids": [
-        "STAT-BNSS-2023-S531"
+        "STAT-BNSS-2023-S531",
+        "STAT-CRPC-1973"
       ],
       "textual_source_ids": [
         "SEC-BAIL-006",
         "SEC-BAIL-007",
         "SEC-BAIL-008",
-        "SEC-BAIL-009",
-        "STAT-CRPC-1973"
+        "SEC-BAIL-009"
       ]
     },
     {
@@ -255,7 +255,7 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), second proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "primary_source_ids": [
         "STAT-BNSS-2023-S483"
@@ -275,7 +275,7 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(2)",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "primary_source_ids": [
         "STAT-BNSS-2023-S483"
@@ -583,7 +583,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138, proviso (b) and (c)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S138"
@@ -703,7 +703,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (a)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S138"
@@ -722,7 +722,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (b)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S138"
@@ -739,7 +739,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (c)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S138"
@@ -756,7 +756,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "142(1)(b) and its proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/535888"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S142"
@@ -773,7 +773,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "142(2)",
-        "url": "https://indiacode.gov.in/handle/123456789/535888"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "primary_source_ids": [
         "STAT-NI-1881-S142"
@@ -842,12 +842,12 @@
       "rubric_file": "rubrics/sec138_complaint.json",
       "document_type": "sec138_complaint",
       "requirement_level": "conditional",
-      "rubric_label_copied_for_reference": "to_verify",
+      "rubric_label_copied_for_reference": "provisional",
       "rubric_statutory_source": {
         "kind": "rbi_circular",
         "act": "Reserve Bank of India direction under Section 35A of the Banking Regulation Act, 1949",
-        "section": "RBI/2011-12/251 (DBOD.AML BC.No.47/14.01.001/2011-12), 4 November 2011, presentment period; paragraph 2 as retrieved states an intention to reduce the presentment period and does not state the number of months; operative text not yet confirmed",
-        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805"
+        "section": "RBI/2011-12/251, 4 November 2011, operative direction under Section 35A",
+        "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf"
       },
       "primary_source_ids": [
         "RBI-DIR-2011-251"
@@ -955,6 +955,96 @@
       "primary_source_ids": [
         "CASE-SC-2025-SANJABIJ-TARI"
       ],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "LN-FMT-003",
+      "rubric_file": "rubrics/legal_notice.json",
+      "document_type": "legal_notice",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-019",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-020",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-021",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "S138-022",
+      "rubric_file": "rubrics/sec138_complaint.json",
+      "document_type": "sec138_complaint",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-021",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-022",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-023",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "convention",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
+      "textual_source_ids": []
+    },
+    {
+      "rule_id": "BAIL-024",
+      "rubric_file": "rubrics/regular_bail.json",
+      "document_type": "regular_bail",
+      "requirement_level": "conditional",
+      "rubric_label_copied_for_reference": "recommendation",
+      "rubric_statutory_source": null,
+      "primary_source_ids": [],
       "textual_source_ids": []
     }
   ]

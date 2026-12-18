@@ -4,6 +4,10 @@ Records each attempt to access a source and what came back. A source is marked v
 
 **Reviewer:** not assigned. Advocate review is required before any source is relied on.
 
+## Official excerpts checked on 18 December 2026
+
+The [review record](../reports/LAW23_REVIEW.md) lists the provisions and official links checked for seven entries. The status `official_excerpt` records access to specific passages only. The Supreme Court PDF for the synopsis and contact directions could not be opened during this review.
+
 ## Access attempts (15 December 2026)
 
 | Source | Attempt | Result | Resulting status |

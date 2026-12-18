@@ -1,10 +1,10 @@
 {
   "document_type": "regular_bail",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "jurisdiction": "India",
   "notes": [
     "This rubric covers regular bail only. It excludes anticipatory bail (Section 482 BNSS) and default bail (Section 187(3) BNSS), which are different applications.",
-    "Verification status 'confirmed' records a check of the cited text in an earlier audit session, from official or reproduced sources. The official India Code, Gazette and RBI texts could not be accessed in the 15 December 2026 audit session, so 'confirmed' is provisional until checked against an official source. See LAW23_AUDIT_REPORT.md."
+    "Use ordered_sections as a drafting convention. Allow equivalent layouts and check local filing requirements. Conditional sections depend on the linked rule. See reports/LAW23_REVIEW.md for source checks and limitations."
   ],
   "rubric": [
     {
@@ -43,7 +43,7 @@
         "url": "https://indiacode.gov.in/handle/123456789/496550"
       },
       "verification_status": "provisional",
-      "validation_guidance": "Check whether Section 478 applies to a bailable offence, Section 480 to a non-bailable offence before a court other than the High Court or Court of Session, or Section 483 to an application before the High Court or Court of Session. See BAIL-016 for matters pending before 1 July 2024."
+      "validation_guidance": "Determine the procedural code under BAIL-016 first. If BNSS governs, check Section 478 for bailable offences, Section 480 for non-bailable offences before a lower court and Section 483 for the special powers of the High Court or Court of Session. Check special statutes separately."
     },
     {
       "id": "BAIL-004",
@@ -77,10 +77,10 @@
       "statutory_source": {
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
-        "section": "480(1), proviso imposing the Public Prosecutor hearing requirement (ordinal not verified)",
-        "url": "https://indiacode.gov.in/handle/123456789/546565"
+        "section": "480(1), fourth proviso",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
-      "verification_status": "to_verify",
+      "verification_status": "provisional",
       "validation_guidance": "Check whether the offence attracts the statutory hearing requirement and whether the Public Prosecutor was given an opportunity of hearing. Treat this as a procedural requirement, not a universal pleading clause. Do not apply it indiscriminately to every bail application."
     },
     {
@@ -94,10 +94,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), first proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Check whether the application falls within the statutory notice requirement. Account for the exception where the court records in writing that giving notice is not practicable. Verify the proviso numbering and the exception against the official BNSS text: the notice requirement is presented as the first proviso in secondary reproductions, which has not been checked in official form. Treat notice as a procedural requirement rather than requiring a particular pleading sentence."
+      "verification_status": "provisional",
+      "validation_guidance": "Check for notice to the Public Prosecutor before grant, or written reasons from the court explaining why notice is impracticable. Review the procedural record. A missing recital in the application alone does not establish noncompliance."
     },
     {
       "id": "BAIL-008",
@@ -132,10 +132,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "480(3), 483(1)(a)",
-        "url": "https://indiacode.gov.in/handle/123456789/496550"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Check whether the offence falls within Section 480(3). The reported Supreme Court reading (April 2026) is that the conditions apply where the offence carries imprisonment which may extend to seven years or more, or is an offence under BNS Chapter VI, VII or XVII. Reports describe the threshold as 'up to seven years' in places; the statutory wording ('seven years or more') means an offence punishable with exactly seven years is covered. Verify this scope against the official text and the reported order before reliance. The citation of that order is not verified and is not cited here. Where Section 480(3) applies, the court shall impose the conditions set out in it when granting bail under Section 480(1); verify clauses (a) to (c) against the official text, which has not been read in primary form. Under Section 483(1)(a) the High Court or Court of Session may impose conditions for those purposes; verify that provision too. Check that proposed undertakings are consistent with the applicant's instructions and case circumstances."
+      "verification_status": "provisional",
+      "validation_guidance": "Check for a maximum term of at least seven years, an offence under BNS Chapter VI, VII or XVII, or abetment, conspiracy or attempt involving a covered offence. For release under BNSS 480(1) in these cases, check the conditions under 480(3) concerning attendance, avoiding similar offences, avoiding inducements, threats or promises to deter disclosure, and preserving evidence. Under 483(1)(a) the High Court or Court of Session has discretion to impose conditions for these purposes. Distinguish proposed undertakings from court orders. Verify any proposed undertaking against instructions."
     },
     {
       "id": "BAIL-011",
@@ -223,10 +223,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "531(2)(a)",
-        "url": "https://indiacode.gov.in/handle/123456789/546613"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"
       },
       "verification_status": "to_verify",
-      "validation_guidance": "Check whether an investigation, inquiry, trial, appeal or application was pending immediately before 1 July 2024, and whether the savings provision in Section 531(2)(a) BNSS applies to it. Section 531(3) is not relied on: as reproduced in secondary sources it concerns application periods that had expired before commencement, not the choice of code for a bail application. Do not determine the governing code solely from the FIR date or the date of the bail application. Reported High Court decisions have differed on which code governs a bail application filed on or after 1 July 2024 in a case registered earlier. No Supreme Court ruling settling the point was located in this audit. Classify as advocate review: do not state a single rule, and check the current position of the relevant High Court."
+      "validation_guidance": "Identify any investigation, inquiry, trial, appeal or application pending immediately before BNSS commencement and apply Section 531(2)(a) to that proceeding. For a fresh bail application in an older matter, verify controlling precedent. Neither the FIR date nor filing date alone resolves the issue. Where the CrPC is saved, check Section 436 for bailable offences, Section 437 for non-bailable matters before lower courts and Section 439 for High Court or Sessions powers. Confirm amendments and any special statute before selecting the route."
     },
     {
       "id": "BAIL-017",
@@ -239,10 +239,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), second proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "verification_status": "to_verify",
-      "validation_guidance": "Check whether the offence falls within the specified BNS provisions and whether the special Public Prosecutor notice requirement applies. The High Court or Court of Session must give the notice within fifteen days from the date of receipt of the notice of the bail application; do not paraphrase this as fifteen days from receipt of the application. Numbering: secondary reproductions present this notice as a further proviso, consistent with a second proviso; verify against the official text. Distinguish whether notice was required and served from whether the written application mentions it. Do not apply this requirement to unrelated offences."
+      "validation_guidance": "Check whether the offence falls within the specified BNS provisions and whether the special Public Prosecutor notice requirement applies. The High Court or Court of Session must give the notice within fifteen days from the date of receipt of the notice of the bail application; do not paraphrase this as fifteen days from receipt of the application. Treat service as a procedural issue and check the record."
     },
     {
       "id": "BAIL-018",
@@ -255,7 +255,7 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(2)",
-        "url": "https://indiacode.gov.in/handle/123456789/546566"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
       },
       "verification_status": "provisional",
       "validation_guidance": "Treat this as a hearing-stage procedural check, not as a requirement that the written bail application contain a particular clause. The statutory presence requirement under Section 483(2) is separate from the unresolved question noted below. Check whether the informant or a person authorised by the informant is present at the hearing when the statutory provision applies. Do not apply this requirement to every bail application. Courts have considered whether a hearing may proceed where the informant was notified and chose not to appear. That question is not settled in this rubric and needs advocate review."
@@ -291,6 +291,118 @@
       },
       "verification_status": "provisional",
       "validation_guidance": "Check the classification first (BAIL-014). A person accused of a bailable offence who is prepared to give bail shall be released. An indigent person who cannot furnish surety must be discharged on executing a bond, and inability to give bail bond within a week of arrest is sufficient ground to presume indigence. Under Section 478(2) the court may refuse bail to a person who earlier failed to comply with bond conditions on time and place of attendance in the same case."
+    },
+    {
+      "id": "BAIL-021",
+      "category": "cause_title",
+      "description": "Include the court, cause title, party roles and document heading in that order.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Match names and roles against the body. Permit a pending case number on a fresh filing."
+    },
+    {
+      "id": "BAIL-022",
+      "category": "prayer",
+      "description": "State the relief sought in a distinct closing prayer.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Identify the applicant and case for which regular bail is sought."
+    },
+    {
+      "id": "BAIL-023",
+      "category": "execution",
+      "description": "Provide place, date, signature and the capacity of the person signing.",
+      "severity": "minor",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign."
+    },
+    {
+      "id": "BAIL-024",
+      "category": "verification",
+      "description": "Include the applicable verification or supporting affidavit and identify the declarant.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "A court rule, prescribed form or direction requires verification or affidavit support.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect.",
+      "basis": "Local filing practice or a case-specific direction. Confirm the governing form before flagging an omission."
+    }
+  ],
+  "ordered_sections": [
+    {
+      "section": "cause_title",
+      "rule_id": "BAIL-021",
+      "required_by_template": true
+    },
+    {
+      "section": "case_details",
+      "rule_id": "BAIL-001",
+      "required_by_template": true
+    },
+    {
+      "section": "provision",
+      "rule_id": "BAIL-003",
+      "required_by_template": true
+    },
+    {
+      "section": "custody",
+      "rule_id": "BAIL-002",
+      "required_by_template": true
+    },
+    {
+      "section": "antecedents",
+      "rule_id": "BAIL-009",
+      "required_by_template": true
+    },
+    {
+      "section": "prior_bail",
+      "rule_id": "BAIL-013",
+      "required_by_template": true
+    },
+    {
+      "section": "allegations",
+      "rule_id": "BAIL-004",
+      "required_by_template": true
+    },
+    {
+      "section": "grounds",
+      "rule_id": "BAIL-005",
+      "required_by_template": true
+    },
+    {
+      "section": "undertakings",
+      "rule_id": "BAIL-010",
+      "required_by_template": false
+    },
+    {
+      "section": "bond_and_sureties",
+      "rule_id": "BAIL-012",
+      "required_by_template": false
+    },
+    {
+      "section": "prayer",
+      "rule_id": "BAIL-022",
+      "required_by_template": true
+    },
+    {
+      "section": "execution",
+      "rule_id": "BAIL-023",
+      "required_by_template": true
+    },
+    {
+      "section": "verification",
+      "rule_id": "BAIL-024",
+      "required_by_template": false
     }
   ]
 }

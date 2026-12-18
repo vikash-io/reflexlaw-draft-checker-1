@@ -20,24 +20,24 @@
     }
   },
   "summary": {
-    "rules_mapped": 62,
+    "rules_mapped": 71,
     "compatibility_counts": {
-      "compatible": 28,
+      "compatible": 32,
       "conflict_mandatory_vs_conditional": 8,
       "missing_rule_coverage_in_skeleton": 6,
-      "partial": 14,
+      "partial": 19,
       "missing_variant": 6
     },
     "observed_coverage_counts": {
-      "present": 27,
+      "present": 31,
       "conflict": 7,
       "not_required": 1,
       "absent": 12,
-      "partial": 15
+      "partial": 20
     },
     "required_sections_total": 128,
-    "required_sections_covered": 95,
-    "required_sections_exceptions": 33,
+    "required_sections_covered": 110,
+    "required_sections_exceptions": 18,
     "skeleton_assertions": 12,
     "upstream_changes_requested": 33
   },
@@ -1118,7 +1118,7 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "provisional",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -1127,7 +1127,7 @@
       ],
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "Same text as S138-004: 3-month validity averment. The RBI direction (RBI/2011-12/251) is addressed to banks and reduces the presentment period to three months for instruments dated on or after 1 April 2012 (search-result reproduction, not read in full). The skeleton does not separate the bank direction from the statutory test.",
+      "evidence": "Same text as S138-004: 3-month validity averment. The RBI direction (RBI/2011-12/251) is addressed to banks and reduces the presentment period to three months for instruments dated on or after 1 April 2012. The skeleton does not separate the bank direction from the statutory test.",
       "required_upstream_change": "Upstream: separate the bank direction from the statutory test. Advocate review required before any deadline is stated as a requirement.",
       "human_review_required": true,
       "source_ids": [
@@ -1386,7 +1386,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "provisional",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1410,7 +1410,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "provisional",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1420,7 +1420,7 @@
       "observed_coverage": "partial",
       "compatibility_status": "partial",
       "evidence": "The Public Prosecutor note is in paragraph 3, without a specific s.483(1) first-proviso branch.",
-      "required_upstream_change": "Add a s.483(1) first-proviso branch with the recorded-reasons exception (numbering not verified).",
+      "required_upstream_change": "Add a s.483(1) first-proviso branch with the recorded-reasons exception.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S483"
@@ -1476,7 +1476,7 @@
       "document_type": "regular_bail",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "provisional",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1486,7 +1486,7 @@
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
       "evidence": "Paragraph 4 requires the s.480(3) undertakings in every application ('Expressly plead all statutory conditions mandated under Section 480(3)'). BAIL-010 is conditional on the offence falling within s.480(3).",
-      "required_upstream_change": "Make paragraph 4 conditional on the s.480(3) offence classification (text unverified). Human review.",
+      "required_upstream_change": "Make paragraph 4 conditional on the s.480(3) offence classification. Human review.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S480",
@@ -1646,7 +1646,7 @@
       "observed_coverage": "absent",
       "compatibility_status": "missing_variant",
       "evidence": "No skeleton has a BNS s.65 or s.70(2) variant or a special Public Prosecutor notice branch.",
-      "required_upstream_change": "Add a special-offence variant with the second-proviso notice (numbering not verified).",
+      "required_upstream_change": "Add a special-offence variant with the second-proviso notice.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S483",
@@ -1727,14 +1727,219 @@
       ],
       "local_status": "completed_local_mapping",
       "upstream_status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "LN-FMT-003",
+      "document_type": "legal_notice",
+      "rule_severity": "minor",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#header_title",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#subject_line",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#subject_line"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Mapped by section name. Check the subject against the facts. Allow equivalent opening text.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "S138-019",
+      "document_type": "sec138_complaint",
+      "rule_severity": "major",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#court_and_case_header",
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#memo_of_parties",
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#complaint_heading_and_opening"
+      ],
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "Mapped by section name. Match names and roles against the body. Permit a pending case number on a fresh filing.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "S138-020",
+      "document_type": "sec138_complaint",
+      "rule_severity": "major",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#prayer"
+      ],
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "Mapped by section name. State the requested action on the complaint. Separate any optional interim compensation request.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "S138-021",
+      "document_type": "sec138_complaint",
+      "rule_severity": "minor",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#signature_and_counsel_block"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Mapped by section name. Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "S138-022",
+      "document_type": "sec138_complaint",
+      "rule_severity": "major",
+      "rule_requirement_level": "conditional",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#verification_affidavit"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Mapped by section name. Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect. Distinguish a filing verification from evidence under S138-010 and contact verification under S138-018.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "BAIL-021",
+      "document_type": "regular_bail",
+      "rule_severity": "major",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#court_and_case_header",
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#memo_of_parties_and_fir_particulars",
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#application_heading_and_opening"
+      ],
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "Mapped by section name. Match names and roles against the body. Permit a pending case number on a fresh filing.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "BAIL-022",
+      "document_type": "regular_bail",
+      "rule_severity": "major",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#prayer"
+      ],
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "Mapped by section name. Identify the applicant and case for which regular bail is sought.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "BAIL-023",
+      "document_type": "regular_bail",
+      "rule_severity": "minor",
+      "rule_requirement_level": "convention",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#signature_and_counsel_block"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Mapped by section name. Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
+    },
+    {
+      "rule_id": "BAIL-024",
+      "document_type": "regular_bail",
+      "rule_severity": "major",
+      "rule_requirement_level": "conditional",
+      "rule_verification_status": "recommendation",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#verification_or_affidavit"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Mapped by section name. Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect.",
+      "required_upstream_change": null,
+      "human_review_required": true,
+      "source_ids": [],
+      "local_status": "completed_local_mapping",
+      "upstream_status": "no_upstream_change_requested"
     }
   ],
   "required_section_exceptions": [
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
     {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#salutation_and_instruction_opening",
       "category": "formal_element_no_rule",
@@ -1746,17 +1951,7 @@
       "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
     },
     {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#subject_line",
       "category": "formal_element_no_rule",
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
@@ -1769,11 +1964,6 @@
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_3_prior_complaint_unresolved",
       "category": "substantive_uncovered",
       "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
     {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#salutation_and_instruction_opening",
@@ -1789,16 +1979,6 @@
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_3_reputational_harm",
       "category": "substantive_uncovered",
       "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#header_title",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
     {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#salutation",
@@ -1821,11 +2001,6 @@
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
     {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#salutation_and_instruction_opening",
       "category": "formal_element_no_rule",
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
@@ -1836,17 +2011,7 @@
       "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
     },
     {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#subject_line",
       "category": "formal_element_no_rule",
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
@@ -1856,32 +2021,7 @@
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
     {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#subject_line",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#prayer",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#signature_and_counsel_block",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#verification_or_affidavit",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#complaint_heading_and_opening",
       "category": "formal_element_no_rule",
       "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     },
@@ -1889,11 +2029,6 @@
       "section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_9_presumptions_and_non_duplication",
       "category": "substantive_uncovered",
       "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#signature_and_counsel_block",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
     }
   ],
   "skeleton_assertions": [
@@ -2165,13 +2300,13 @@
     {
       "rule_id": "BAIL-007",
       "document_type": "regular_bail",
-      "change_requested": "Add a s.483(1) first-proviso branch with the recorded-reasons exception (numbering not verified).",
+      "change_requested": "Add a s.483(1) first-proviso branch with the recorded-reasons exception.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "BAIL-010",
       "document_type": "regular_bail",
-      "change_requested": "Make paragraph 4 conditional on the s.480(3) offence classification (text unverified). Human review.",
+      "change_requested": "Make paragraph 4 conditional on the s.480(3) offence classification. Human review.",
       "status": "pending_upstream_change"
     },
     {
@@ -2201,7 +2336,7 @@
     {
       "rule_id": "BAIL-017",
       "document_type": "regular_bail",
-      "change_requested": "Add a special-offence variant with the second-proviso notice (numbering not verified).",
+      "change_requested": "Add a special-offence variant with the second-proviso notice.",
       "status": "pending_upstream_change"
     },
     {
@@ -2367,7 +2502,7 @@
     "paths_note": "skeleton_files paths point to the local snapshot location, which is absent from the submission package; use the upstream_path in MANIFEST.json to find the same file in Deva's repository."
   },
   "change_classification": {
-    "completed_local_work": "Mapping of all 62 rules, observed-coverage assessment, compatibility status, human-review flags, skeleton assertion classification, section index, validation tests.",
+    "completed_local_work": "Mapping of all 71 rules, observed-coverage assessment, compatibility status, human-review flags, skeleton assertion classification, section index, validation tests.",
     "pending_upstream_changes": "Requested changes to Deva's skeleton files. None has been made, approved, or implemented by Deva. Listed in upstream_changes_requested with status pending_upstream_change.",
     "not_done": "No change has been made to Deva's repository. No rubric rule has been changed to match a skeleton."
   }

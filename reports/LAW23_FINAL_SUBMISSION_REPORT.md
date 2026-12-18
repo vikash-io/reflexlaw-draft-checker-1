@@ -1,3 +1,5 @@
+> Historical record of the December 15 submission. See the [December 18 revision](../reports/LAW23_REVIEW.md) for current counts and source checks.
+
 # LAW-23 final submission report
 
 Date: 15 December 2026. Project: `reflexlaw-draft-checker`. Deva's repository inspected at branch `main`, commit `0c38b5267c070174eee2f6d07dac52c14ef78b1f` (verified unchanged at the start of this pass).

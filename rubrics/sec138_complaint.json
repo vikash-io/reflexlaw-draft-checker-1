@@ -1,11 +1,11 @@
 {
   "document_type": "sec138_complaint",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "jurisdiction": "India",
   "notes": [
     "This rubric covers the complaint. The demand notice itself is checked by LN-NI-001 in legal_notice.json.",
     "Sections 142, 143A and 145 of the Negotiable Instruments Act, 1881 still refer to the Code of Criminal Procedure, 1973, which the BNSS repealed from 1 July 2024. For complaints filed after that date, confirm the applicable procedural code against the current position of the relevant High Court.",
-    "Verification status 'confirmed' records a check of the cited text in an earlier audit session, from official or reproduced sources. The official India Code, Gazette and RBI texts could not be accessed in the 15 December 2026 audit session, so 'confirmed' is provisional until checked against an official source. See LAW23_AUDIT_REPORT.md."
+    "Use ordered_sections as a drafting convention. Allow equivalent layouts and check local filing requirements. Conditional sections depend on the linked rule. See reports/LAW23_REVIEW.md for source checks and limitations."
   ],
   "rubric": [
     {
@@ -62,7 +62,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (a)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
       "validation_guidance": "Compare the cheque date, presentation date and applicable validity period. Flag presentation beyond the earlier of six months from the drawing date or the cheque's applicable validity period. Whether a bank presentation limit (see S138-012) shortens the applicable validity period is unresolved: flag for advocate review rather than applying it automatically."
@@ -78,10 +78,10 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (b)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
-      "validation_guidance": "Check the date the complainant received dishonour information, the demand notice date and whether the notice was issued within thirty days. Also verify that the notice demanded payment of the cheque amount."
+      "validation_guidance": "Compare the date the payee or holder in due course received bank information about dishonour with evidence of giving the written demand to the drawer within thirty days. Require a demand for the cheque amount. Do not substitute the memo date for receipt of bank information, or the printed notice date for proof of dispatch. Flag missing or disputed dates for review."
     },
     {
       "id": "S138-006",
@@ -94,7 +94,7 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138 proviso (c)",
-        "url": "https://indiacode.gov.in/handle/123456789/535883"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
       "validation_guidance": "Check the notice receipt date, expiry of the fifteen-day payment period and complaint chronology. The cause of action arises only after failure to pay within this period."
@@ -110,10 +110,10 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "142(1)(b) and its proviso",
-        "url": "https://indiacode.gov.in/handle/123456789/535888"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
-      "validation_guidance": "Calculate the cause-of-action date from expiry of the fifteen-day payment period and assess the one-month filing period using applicable rules of computation. If filed late, check whether sufficient cause is pleaded and a request for condonation is made. An explanation alone does not automatically condone the delay; the court must be satisfied that sufficient cause exists."
+      "validation_guidance": "Calculate the cause-of-action date from expiry of the fifteen-day payment period and assess the one-month filing period using applicable rules of computation. If filed late, check whether sufficient cause is pleaded and a request for condonation is made. An explanation alone does not automatically condone the delay; the court must be satisfied that sufficient cause exists. Flag premature filing separately. Use one calendar month, never a fixed thirty-day substitute."
     },
     {
       "id": "S138-008",
@@ -126,10 +126,10 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "142(2)",
-        "url": "https://indiacode.gov.in/handle/123456789/535888"
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
       },
       "verification_status": "provisional",
-      "validation_guidance": "Where the cheque is delivered for collection through an account, identify the branch where the payee or holder in due course maintains the account. Where presented otherwise through an account, identify the drawee bank branch where the drawer maintains the account. Under the Explanation to Section 142(2), for the purposes of clause (a), a cheque delivered for collection at any branch of the payee's or holder's bank is deemed to have been delivered to the branch where the payee or holder maintains the account."
+      "validation_guidance": "Where the cheque is delivered for collection through an account, identify the branch where the payee or holder in due course maintains the account. For direct presentation for payment outside the account collection route, identify the drawee bank branch where the drawer maintains the account. Under the Explanation to Section 142(2), for the purposes of clause (a), a cheque delivered for collection at any branch of the payee's or holder's bank is deemed to have been delivered to the branch where the payee or holder maintains the account."
     },
     {
       "id": "S138-009",
@@ -182,18 +182,18 @@
     {
       "id": "S138-012",
       "category": "cheque_validity",
-      "description": "Flag for human review whether the cheque was presented within the presentment period the Reserve Bank of India has directed for banks (reported as three months for cheques dated on or after 1 April 2012). This is a separate RBI direction, not the statutory presentation test in Section 138 proviso (a), and the cited paragraph does not conclusively establish the period.",
+      "description": "Check the RBI three-month presentment limit for covered banks and flag late or uncertain presentation for review.",
       "severity": "critical",
       "requirement_level": "conditional",
-      "applies_when": "Cheques bearing a date on or after 1 April 2012.",
+      "applies_when": "Cheques dated on or after 1 April 2012 under the cited direction to scheduled commercial banks excluding RRBs and to local area banks. Check current directions for the relevant institution and date.",
       "statutory_source": {
         "kind": "rbi_circular",
         "act": "Reserve Bank of India direction under Section 35A of the Banking Regulation Act, 1949",
-        "section": "RBI/2011-12/251 (DBOD.AML BC.No.47/14.01.001/2011-12), 4 November 2011, presentment period; paragraph 2 as retrieved states an intention to reduce the presentment period and does not state the number of months; operative text not yet confirmed from an official copy. A search-result reproduction from rbi.org.in (accessed 15 December 2026) shows that the direction is addressed to banks, reduces the presentment period to three months for instruments dated on or after 1 April 2012, and does not itself state the statutory test in s.138 proviso (a); the reproduction was not read in full",
-        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805"
+        "section": "RBI/2011-12/251, 4 November 2011, operative direction under Section 35A",
+        "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Statutory test: Section 138 proviso (a) requires presentation within six months of the date the cheque was drawn or within its period of validity, whichever is earlier (see S138-004). The RBI presentment direction is separate. It binds banks, does not amend Section 138, and is not conclusively established by the cited paragraph. This rule must flag the point for human review. It must not declare a cheque invalid on the basis of the unverified RBI claim alone. Whether a bank presentation limit affects the 'period of its validity' under the earlier-of test in Section 138 proviso (a) is unresolved: flag for advocate review and do not describe it as a settled statutory defect. The cited paragraph, as retrieved, does not state the three-month figure, so the operative paragraph and effective date must be confirmed in the official circular before the figure is cited. The 2011 circular's Section 35A basis is not yet confirmed from an official source. RBI is reported to have consolidated its circulars in November 2025, with the presentment provision reported in para 67 of the RBI (Commercial Banks - Know Your Customer) Directions, 2025; neither is verified. Confirm the current source before citing."
+      "verification_status": "provisional",
+      "validation_guidance": "Compare presentation with three calendar months from the instrument date. Record any uncertainty about the applicable bank direction. Assess the statutory earlier-of test separately under S138-004. A review warning alone does not establish criminal liability or invalidate a complaint."
     },
     {
       "id": "S138-013",
@@ -285,6 +285,133 @@
       },
       "verification_status": "to_verify",
       "validation_guidance": "Check that the accused's contact particulars are given at the time of filing and that an affidavit verifies that they pertain to the accused. Never invent or guess contact details; where they are unavailable, flag for advocate review. Paragraph 36-B requires the complainant to file an affidavit of service before the court. The judgment as summarised does not state when that affidavit must be filed relative to summons. Do not state that an omission leads to rejection; the judgment as summarised does not say so. Verify against the official PDF."
+    },
+    {
+      "id": "S138-019",
+      "category": "cause_title",
+      "description": "Include the court, cause title, party roles and document heading in that order.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Match names and roles against the body. Permit a pending case number on a fresh filing."
+    },
+    {
+      "id": "S138-020",
+      "category": "prayer",
+      "description": "State the relief sought in a distinct closing prayer.",
+      "severity": "major",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "State the requested action on the complaint. Separate any optional interim compensation request."
+    },
+    {
+      "id": "S138-021",
+      "category": "execution",
+      "description": "Provide place, date, signature and the capacity of the person signing.",
+      "severity": "minor",
+      "requirement_level": "convention",
+      "applies_when": "Review every draft against the applicable format and local practice.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign."
+    },
+    {
+      "id": "S138-022",
+      "category": "verification",
+      "description": "Include the applicable verification or supporting affidavit and identify the declarant.",
+      "severity": "major",
+      "requirement_level": "conditional",
+      "applies_when": "A court rule, prescribed form or direction requires verification or affidavit support.",
+      "statutory_source": null,
+      "verification_status": "recommendation",
+      "validation_guidance": "Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect. Distinguish a filing verification from evidence under S138-010 and contact verification under S138-018.",
+      "basis": "Local filing practice or a case-specific direction. Confirm the governing form before flagging an omission."
+    }
+  ],
+  "ordered_sections": [
+    {
+      "section": "synopsis",
+      "rule_id": "S138-016",
+      "required_by_template": false
+    },
+    {
+      "section": "cause_title",
+      "rule_id": "S138-019",
+      "required_by_template": true
+    },
+    {
+      "section": "parties",
+      "rule_id": "S138-001",
+      "required_by_template": true
+    },
+    {
+      "section": "debt",
+      "rule_id": "S138-003",
+      "required_by_template": true
+    },
+    {
+      "section": "cheque",
+      "rule_id": "S138-002",
+      "required_by_template": true
+    },
+    {
+      "section": "presentation",
+      "rule_id": "S138-004",
+      "required_by_template": true
+    },
+    {
+      "section": "dishonour",
+      "rule_id": "S138-011",
+      "required_by_template": true
+    },
+    {
+      "section": "demand",
+      "rule_id": "S138-005",
+      "required_by_template": true
+    },
+    {
+      "section": "nonpayment",
+      "rule_id": "S138-006",
+      "required_by_template": true
+    },
+    {
+      "section": "entity_liability",
+      "rule_id": "S138-013",
+      "required_by_template": false
+    },
+    {
+      "section": "jurisdiction",
+      "rule_id": "S138-008",
+      "required_by_template": true
+    },
+    {
+      "section": "limitation",
+      "rule_id": "S138-007",
+      "required_by_template": true
+    },
+    {
+      "section": "prayer",
+      "rule_id": "S138-020",
+      "required_by_template": true
+    },
+    {
+      "section": "execution",
+      "rule_id": "S138-021",
+      "required_by_template": true
+    },
+    {
+      "section": "verification",
+      "rule_id": "S138-022",
+      "required_by_template": false
+    },
+    {
+      "section": "contact_affidavit",
+      "rule_id": "S138-018",
+      "required_by_template": false
     }
   ]
 }

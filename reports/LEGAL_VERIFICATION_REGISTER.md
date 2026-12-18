@@ -1,3 +1,5 @@
+> Historical record of the December 15 submission. See the [December 18 revision](../reports/LAW23_REVIEW.md) for current counts and source checks.
+
 > **Restructuring note (15 December 2026):** files now live in the repository layout described in `README.md`. Rubric files and rule IDs are unchanged. Deva's skeletons are referenced by path (see `skeletons/PROVENANCE.json`), not copied. Source IDs are in `references/references.json`. No verification status was changed by the restructuring, and no source is marked verified.
 
 # LAW-23 Legal Verification Register
