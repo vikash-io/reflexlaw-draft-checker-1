@@ -4,21 +4,36 @@
   "partial_extraction": false,
   "document_type": "sec138_complaint",
   "rubric_version": "1.6.0",
-  "overall_score": 69.7,
+  "overall_score": 53.85,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
-    "possible": 33.0,
-    "deducted": 10.0,
+    "possible": 40,
+    "deducted": 12,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
-    "scored_rules": 14,
+    "scored_rules": 16,
+    "automated_score": 70.0,
+    "coverage_percent": 72.73,
+    "weighted_coverage_percent": 76.92,
+    "earned": 28,
+    "overall_possible": 52,
+    "unassessed_weight": 12,
+    "unresolved_rule_ids": [
+      "S138-010",
+      "S138-013",
+      "S138-014",
+      "S138-015",
+      "S138-017",
+      "S138-022"
+    ],
+    "excluded_rule_ids": [],
     "total_rules": 22
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "skipped_no_facts",
   "rules": [
     {
@@ -289,9 +304,10 @@
           "location": "text"
         }
       ],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "S138-010",
@@ -349,9 +365,10 @@
           "location": "text"
         }
       ],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-013",
@@ -407,8 +424,8 @@
       ],
       "scored": true,
       "review_required": true,
-      "deduction": 1.0,
-      "possible": 1.0
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "S138-017",
@@ -432,8 +449,8 @@
       "evidence": [],
       "scored": true,
       "review_required": true,
-      "deduction": 1.0,
-      "possible": 1.0
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "S138-019",

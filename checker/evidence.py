@@ -6,9 +6,11 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from decimal import Decimal
 
+from .numbers import written_amounts
+
 DATE = r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/. ](?:\d{1,2}|[a-zA-Z]{3,9})[-/. ]\d{4})\b"
 EVENTS = {
-    "bank_info": r"bank information received|(?:memo|dishonour information) received|received (?:the )?(?:bank )?(?:return )?memo",
+    "bank_info": r"(?:the )?bank (?:informed|notified|advised) (?:the )?(?:complainant|payee|holder|client|us) (?:of|about|that) (?:the )?(?:cheque (?:was )?)?dishonou?r(?:ed)?|(?:complainant|payee|holder) (?:was )?(?:informed|notified) (?:by (?:the )?bank )?of (?:the )?dishonou?r by (?:the )?bank|received (?:the )?(?:bank.s )?(?:intimation|information|notification) (?:of|about) (?:cheque )?dishonou?r(?: from (?:the )?bank)?|bank information received|(?:memo|dishonour information) received|received (?:the )?(?:bank )?(?:return )?memo",
     "service": r"notice (?:was )?(?:served|received|delivered)|service of notice|received (?:the )?notice",
     "notice": r"notice(?: (?:was )?(?:sent|issued|dispatched))?|dispatch",
     "presentation": r"presented|presentation|deposited",
@@ -58,8 +60,30 @@ def amounts(text):
             key = "paid"
         yield key, Decimal(m[1].replace(",", "")), m.span()
 
+    for value, span in written_amounts(text):
+        prefix = text[max(0, span[0] - 60) : span[0]]
+        # Preserve the numeric field's role in "Principal: ₹5,000 (Rupees ...)".
+        prefix = re.sub(
+            r"(?:(?:₹|INR\b|Rs\.?|rupees)\s*)?[\d,]+(?:\.\d+)?(?:/-)?\s*\(\s*$",
+            "",
+            prefix,
+            flags=re.IGNORECASE,
+        )
+        label = re.search(LABEL + r"[\s:=\-]*$", prefix, re.IGNORECASE)
+        key = label[1].lower() if label else "amount"
+        if key.startswith("outstanding"):
+            key = "balance"
+        if key.startswith("payment"):
+            key = "paid"
+        yield key, value, span
+
 
 def fields(text):
+    for m in re.finditer(
+        r"(?im)^[ \t]*(?:place(?: of (?:issue|filing))?|location|city)[ \t]*[:\-][ \t]*([^\n;]{1,100})",
+        text,
+    ):
+        yield "place", " ".join(m[1].strip(" .").casefold().split()), m.span(1)
     # Restrict prose names to explicit roles followed by title-cased words.
     prose = r"\b(?i:(applicant|accused|complainant|drawer|payee|petitioner|respondent))\s+(?:Mr\. |Ms\. |Mrs\. )?([A-Z][a-z]+(?: [A-Z][a-z]+){1,3})\b"
     for m in re.finditer(prose, text):
@@ -80,6 +104,24 @@ def fields(text):
             ),
             "date",
         )
+        if key == "date" and re.search(r"\bOn\s+$", prefix, re.IGNORECASE):
+            suffix = re.split(r"[.;\n]", text[m.end() : m.end() + 120])[0]
+            if re.search(
+                r"bank (?:informed|notified|advised).*dishonou?r", suffix, re.IGNORECASE
+            ):
+                key = "bank_info"
+            elif re.search(
+                r"(?:sent|dispatched|issued) (?:the |a )?(?:demand )?notice",
+                suffix,
+                re.IGNORECASE,
+            ):
+                key = "notice"
+            elif re.search(
+                r"(?:received|was served with) (?:the |a )?(?:demand )?notice",
+                suffix,
+                re.IGNORECASE,
+            ):
+                key = "service"
         yield key, parse_date(m[0]), m.span()
     yield from amounts(text)
 
@@ -100,7 +142,7 @@ def compare(report, facts):
         for key, value, _ in fields(facts):
             known[key].add(value)
     seen = defaultdict(dict)
-    for key, value, span in fields(text):
+    for key, value, span in sorted(fields(text), key=lambda item: item[2][0]):
         rid = report.link(key)
         if value is None:
             report.flag(rid, "invalid_date", span, "Invalid calendar date.")

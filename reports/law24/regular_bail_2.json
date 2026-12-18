@@ -4,21 +4,42 @@
   "partial_extraction": false,
   "document_type": "regular_bail",
   "rubric_version": "1.6.0",
-  "overall_score": 56.0,
+  "overall_score": 22.81,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 25,
-    "deducted": 11,
+    "deducted": 12,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 12,
+    "automated_score": 52.0,
+    "coverage_percent": 50.0,
+    "weighted_coverage_percent": 43.86,
+    "earned": 13,
+    "overall_possible": 57,
+    "unassessed_weight": 32,
+    "unresolved_rule_ids": [
+      "BAIL-006",
+      "BAIL-007",
+      "BAIL-010",
+      "BAIL-011",
+      "BAIL-012",
+      "BAIL-015",
+      "BAIL-016",
+      "BAIL-017",
+      "BAIL-018",
+      "BAIL-019",
+      "BAIL-020",
+      "BAIL-024"
+    ],
+    "excluded_rule_ids": [],
     "total_rules": 24
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "checked",
   "rules": [
     {
@@ -469,8 +490,8 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 1,
       "possible": 1
     },
     {
@@ -597,6 +618,21 @@
         "end": 294,
         "text": "Ana Sample",
         "line": 9,
+        "location": "text"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "BAIL-023",
+      "severity": "minor",
+      "category": "fidelity",
+      "kind": "unsupported_fact",
+      "message": "Check place against the supplied facts.",
+      "span": {
+        "start": 398,
+        "end": 410,
+        "text": "Example City",
+        "line": 12,
         "location": "text"
       },
       "review_only": false

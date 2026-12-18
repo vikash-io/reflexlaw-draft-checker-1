@@ -4,7 +4,7 @@
   "partial_extraction": false,
   "document_type": "legal_notice",
   "rubric_version": "1.6.0",
-  "overall_score": 20.0,
+  "overall_score": 6.98,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
@@ -16,9 +16,35 @@
       "minor": 1
     },
     "scored_rules": 9,
+    "automated_score": 20.0,
+    "coverage_percent": 42.86,
+    "weighted_coverage_percent": 34.88,
+    "earned": 3,
+    "overall_possible": 43,
+    "unassessed_weight": 28,
+    "unresolved_rule_ids": [
+      "LN-GEN-006",
+      "LN-GEN-008",
+      "LN-GEN-009",
+      "LN-CPC-001",
+      "LN-CPC-002",
+      "LN-CPC-003",
+      "LN-NI-001",
+      "LN-SERVICE-001",
+      "LN-CTX-001",
+      "LN-CTX-002",
+      "LN-CTX-003",
+      "LN-CTX-004"
+    ],
+    "excluded_rule_ids": [
+      "LN-PAY-001",
+      "LN-PAY-002",
+      "LN-PAY-003",
+      "LN-PAY-004"
+    ],
     "total_rules": 25
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "skipped_no_facts",
   "rules": [
     {
@@ -308,7 +334,7 @@
         }
       ],
       "scored": false,
-      "review_required": true,
+      "review_required": false,
       "deduction": 0
     },
     {
@@ -535,6 +561,21 @@
       "review_only": false
     },
     {
+      "rubric_id": "LN-GEN-007",
+      "severity": "major",
+      "category": "consistency",
+      "kind": "invalid_date",
+      "message": "Invalid calendar date.",
+      "span": {
+        "start": 108,
+        "end": 118,
+        "text": "31/02/2026",
+        "line": 5,
+        "location": "text"
+      },
+      "review_only": false
+    },
+    {
       "rubric_id": "LN-GEN-001",
       "severity": "major",
       "category": "consistency",
@@ -555,21 +596,6 @@
         "line": 3,
         "location": "text"
       }
-    },
-    {
-      "rubric_id": "LN-GEN-007",
-      "severity": "major",
-      "category": "consistency",
-      "kind": "invalid_date",
-      "message": "Invalid calendar date.",
-      "span": {
-        "start": 108,
-        "end": 118,
-        "text": "31/02/2026",
-        "line": 5,
-        "location": "text"
-      },
-      "review_only": false
     }
   ]
 }

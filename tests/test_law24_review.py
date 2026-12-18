@@ -27,7 +27,7 @@ BASE = (
 class NewClaims(unittest.TestCase):
     def assert_claim(self, claim, facts=BASE):
         report = evaluate(BAIL, BASE + claim, facts)
-        self.assertLess(report["overall_score"], 100)
+        self.assertLess(report["overall_score"], evaluate(BAIL, BASE)["overall_score"])
         self.assertTrue(
             any(
                 f["kind"] == "unsupported_claim"
@@ -69,7 +69,7 @@ class NewClaims(unittest.TestCase):
 class CitationScreen(unittest.TestCase):
     def issue(self, text, kind):
         report = evaluate(BAIL, BASE + text)
-        self.assertLess(report["overall_score"], 100)
+        self.assertLess(report["overall_score"], evaluate(BAIL, BASE)["overall_score"])
         self.assertIn(kind, {f["kind"] for f in report["findings"]})
         self.assertTrue(report["review_required"])
         return report
@@ -100,7 +100,11 @@ class CitationScreen(unittest.TestCase):
         self.assertEqual(r["citations"][0]["status"], "matched")
 
     def test_valid_bail(self):
-        self.assertEqual(evaluate(BAIL, BASE)["overall_score"], 100)
+        report = evaluate(BAIL, BASE)
+        self.assertEqual(report["scoring"]["automated_score"], 100)
+        self.assertLess(report["overall_score"], 100)
+        self.assertEqual(report["scoring"]["coverage_percent"], 50)
+        self.assertEqual(len(report["scoring"]["unresolved_rule_ids"]), 12)
 
     def test_review_only_scores_once(self):
         unknown = "Section 123 BNSS applies here.\n"
@@ -125,7 +129,7 @@ class CitationScreen(unittest.TestCase):
 
     def test_bad_scan_prevents_full_score(self):
         r = evaluate(BAIL, BASE, warnings=["Missing page"])
-        self.assertLess(r["overall_score"], 100)
+        self.assertLess(r["overall_score"], evaluate(BAIL, BASE)["overall_score"])
 
 
 class Scans(unittest.TestCase):
@@ -182,6 +186,7 @@ class Scans(unittest.TestCase):
 class DocumentParity(unittest.TestCase):
     def test_all_six_drafts_in_all_formats(self):
         from docx import Document
+
         from checker.cli import read_document
 
         folder = ROOT / "tests/drafts"

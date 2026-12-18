@@ -8,6 +8,7 @@ from pathlib import Path
 from .citations import check_citations
 from .evidence import compare
 from .rules import RULES
+from .validation import EXECUTION, validate_content
 
 WEIGHTS = {"critical": 3, "major": 2, "minor": 1}
 LINKS = {
@@ -66,6 +67,8 @@ class Report:
         self.results, self.findings, self.citations = {}, [], []
 
     def link(self, key):
+        if key == "place":
+            return EXECUTION[self.doc_type]
         if key in {
             "complainant",
             "accused",
@@ -219,40 +222,42 @@ class Report:
     def finish(self, has_facts, warnings):
         pending = {f["rubric_id"] for f in self.findings if f["review_only"]}
         failures = {f["rubric_id"] for f in self.findings if not f["review_only"]}
-        base = {
-            k
-            for k, v in self.results.items()
-            if v["status"] in {"missing", "present"}
-            and v["requirement"] != "conditional"
-        }
-        eligible = base | failures | pending
-        total = lost = 0
+        # Treat unknown applicability as unassessed weight. It earns no
+        # credit and is reported separately from actual deductions.
+        unknown = []
+        excluded = []
+        total = lost = unresolved = 0
         for rid, row in self.results.items():
-            row["scored"] = rid in eligible
+            weight = WEIGHTS[row["severity"]]
+            issue = rid in failures or rid in pending
+            row["scored"] = issue or row["status"] in {"present", "missing"}
             row["review_required"] = (
-                rid in pending
-                or rid in failures
-                or row["requirement"] == "conditional"
+                issue
                 or row["status"] == "applicability_unknown"
+                or (row["requirement"] == "conditional" and row["scored"])
             )
             row["deduction"] = (
-                WEIGHTS[row["severity"]]
-                if rid in failures
-                else (WEIGHTS[row["severity"]] / 2 if rid in pending else 0)
+                weight
+                if rid in failures or (row["scored"] and row["status"] != "present")
+                else (weight / 2 if rid in pending else 0)
             )
-            if row["scored"]:
-                # A newly triggered review must never improve a weak score.
-                row["possible"] = (
-                    WEIGHTS[row["severity"]]
-                    if rid in base or rid in failures
-                    else row["deduction"]
-                )
-                total += row["possible"]
-                lost += row["deduction"]
-        # Partial extraction is an explicit uncertainty, never a clean pass.
+            if not row["scored"]:
+                if row["status"] == "not_applicable":
+                    excluded.append(rid)
+                else:
+                    unknown.append(rid)
+                    unresolved += weight
+                continue
+            row["possible"] = weight
+            total += weight
+            lost += row["deduction"]
+        assessed = total
         if warnings:
             total += 0.5
             lost += 0.5
+        earned = total - lost
+        count = len(self.rules) - len(excluded)
+        scored = count - len(unknown)
         return {
             "review_required": bool(
                 warnings
@@ -263,17 +268,31 @@ class Report:
             "partial_extraction": bool(warnings),
             "document_type": self.doc_type,
             "rubric_version": self.doc["version"],
-            "overall_score": round(100 * (total - lost) / total, 2) if total else None,
+            "overall_score": round(100 * earned / (total + unresolved), 2)
+            if total + unresolved
+            else None,
             "scoring": {
                 "extraction_deduction": 0.5 if warnings else 0,
                 "review_weight_fraction": 0.5,
                 "possible": total,
                 "deducted": lost,
                 "weights": WEIGHTS,
-                "scored_rules": len(eligible),
+                "scored_rules": scored,
+                "automated_score": round(100 * earned / total, 2) if total else None,
+                "coverage_percent": round(100 * scored / count, 2) if count else None,
+                "weighted_coverage_percent": round(
+                    100 * assessed / (assessed + unresolved), 2
+                )
+                if assessed + unresolved
+                else None,
+                "earned": earned,
+                "overall_possible": total + unresolved,
+                "unassessed_weight": unresolved,
+                "unresolved_rule_ids": unknown,
+                "excluded_rule_ids": excluded,
                 "total_rules": len(self.rules),
             },
-            "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+            "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
             "fidelity": "checked" if has_facts else "skipped_no_facts",
             "rules": list(self.results.values()),
             "citations": self.citations,
@@ -284,6 +303,7 @@ class Report:
 def evaluate(kind, text, facts=None, locations=None, warnings=None):
     report = Report(kind, text, locations)
     report.completeness()
+    validate_content(report)
     check_citations(report, data("references", "statutory-sources.json")["sources"])
     compare(report, facts)
     return report.finish(facts is not None, warnings or [])

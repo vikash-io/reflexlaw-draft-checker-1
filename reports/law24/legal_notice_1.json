@@ -4,21 +4,41 @@
   "partial_extraction": false,
   "document_type": "legal_notice",
   "rubric_version": "1.6.0",
-  "overall_score": 86.36,
+  "overall_score": 37.25,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
-    "possible": 22.0,
-    "deducted": 3.0,
+    "possible": 25,
+    "deducted": 6,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
-    "scored_rules": 13,
+    "scored_rules": 14,
+    "automated_score": 76.0,
+    "coverage_percent": 56.0,
+    "weighted_coverage_percent": 49.02,
+    "earned": 19,
+    "overall_possible": 51,
+    "unassessed_weight": 26,
+    "unresolved_rule_ids": [
+      "LN-GEN-008",
+      "LN-GEN-009",
+      "LN-CPC-001",
+      "LN-CPC-002",
+      "LN-CPC-003",
+      "LN-PAY-003",
+      "LN-NI-001",
+      "LN-CTX-001",
+      "LN-CTX-002",
+      "LN-CTX-003",
+      "LN-CTX-004"
+    ],
+    "excluded_rule_ids": [],
     "total_rules": 25
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "checked",
   "rules": [
     {
@@ -149,9 +169,10 @@
           "location": "text"
         }
       ],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-007",
@@ -184,8 +205,8 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 2,
       "possible": 2
     },
     {
@@ -468,8 +489,8 @@
       "evidence": [],
       "scored": true,
       "review_required": true,
-      "deduction": 1.0,
-      "possible": 1.0
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-CTX-001",
@@ -585,6 +606,21 @@
         "end": 274,
         "text": "INR 45,000",
         "line": 9,
+        "location": "text"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "LN-GEN-007",
+      "severity": "major",
+      "category": "fidelity",
+      "kind": "unsupported_fact",
+      "message": "Check place against the supplied facts.",
+      "span": {
+        "start": 422,
+        "end": 426,
+        "text": "Pune",
+        "line": 13,
         "location": "text"
       },
       "review_only": false

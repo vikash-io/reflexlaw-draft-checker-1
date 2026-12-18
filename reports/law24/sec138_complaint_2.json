@@ -4,21 +4,37 @@
   "partial_extraction": false,
   "document_type": "sec138_complaint",
   "rubric_version": "1.6.0",
-  "overall_score": 66.67,
+  "overall_score": 46.15,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
-    "possible": 36.0,
-    "deducted": 12.0,
+    "possible": 38,
+    "deducted": 14,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 15,
+    "automated_score": 63.16,
+    "coverage_percent": 68.18,
+    "weighted_coverage_percent": 73.08,
+    "earned": 24,
+    "overall_possible": 52,
+    "unassessed_weight": 14,
+    "unresolved_rule_ids": [
+      "S138-009",
+      "S138-010",
+      "S138-013",
+      "S138-014",
+      "S138-015",
+      "S138-017",
+      "S138-022"
+    ],
+    "excluded_rule_ids": [],
     "total_rules": 22
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "skipped_no_facts",
   "rules": [
     {
@@ -400,8 +416,8 @@
       ],
       "scored": true,
       "review_required": true,
-      "deduction": 1.0,
-      "possible": 1.0
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "S138-017",
@@ -425,8 +441,8 @@
       "evidence": [],
       "scored": true,
       "review_required": true,
-      "deduction": 1.0,
-      "possible": 1.0
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "S138-019",

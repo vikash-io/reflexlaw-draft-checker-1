@@ -4,7 +4,7 @@
   "partial_extraction": false,
   "document_type": "regular_bail",
   "rubric_version": "1.6.0",
-  "overall_score": 84.0,
+  "overall_score": 36.84,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
@@ -16,9 +16,30 @@
       "minor": 1
     },
     "scored_rules": 12,
+    "automated_score": 84.0,
+    "coverage_percent": 50.0,
+    "weighted_coverage_percent": 43.86,
+    "earned": 21,
+    "overall_possible": 57,
+    "unassessed_weight": 32,
+    "unresolved_rule_ids": [
+      "BAIL-006",
+      "BAIL-007",
+      "BAIL-010",
+      "BAIL-011",
+      "BAIL-012",
+      "BAIL-015",
+      "BAIL-016",
+      "BAIL-017",
+      "BAIL-018",
+      "BAIL-019",
+      "BAIL-020",
+      "BAIL-024"
+    ],
+    "excluded_rule_ids": [],
     "total_rules": 24
   },
-  "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
+  "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "skipped_no_facts",
   "rules": [
     {

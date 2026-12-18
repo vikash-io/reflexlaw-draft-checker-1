@@ -2,6 +2,8 @@
 
 import re
 
+from .numbers import PHRASE, number
+
 ACTS = {
     "NI": r"N\.?\s*I\.?\s*Act|Negotiable Instruments Act",
     "BNSS": r"B\.?N\.?S\.?S\.?|Bharatiya Nagarik Suraksha Sanhita",
@@ -16,7 +18,7 @@ ACTS = {
     "INTEREST": r"Interest Act",
 }
 TOPICS = {
-    ("NI", "138"): r"cheque|dishonour|notice|debt|unpaid|complaint",
+    ("NI", "138"): r"cheque|dishonour|notice|debt|unpaid|complaint|payment",
     ("NI", "142"): r"jurisdiction|branch|court|limitation|cognizan|filing|complaint",
     ("NI", "141"): r"director|company|firm|partner",
     ("NI", "143A"): r"interim compensation",
@@ -92,6 +94,46 @@ def classify(code, num, part, row, context):
     if not topic or not re.search(topic, context, re.IGNORECASE):
         return "citation_review"
     return "matched"
+
+
+def wrong_period(clause):
+    """Check an asserted rule, not a recital of how many days actually elapsed."""
+    if not re.search(
+        r"\b(?:requires?|mandates?|allows?|must|shall|statutory|prescribes?|provides?|within|period|deadline)\b",
+        clause,
+        re.IGNORECASE,
+    ):
+        return None
+    for match in re.finditer(
+        rf"\b(\d{{1,4}}|{PHRASE})[ -]+(?:calendar )?days?\b", clause, re.IGNORECASE
+    ):
+        before = clause[: match.start()]
+        if re.search(r"(?:not|rather than|instead of)\s*$", before, re.IGNORECASE):
+            continue
+        events = list(
+            re.finditer(
+                r"\b(?:pay(?:ment)?|make payment|notice|dispatch|send|issue)\b",
+                before,
+                re.IGNORECASE,
+            )
+        )
+        if not events:
+            continue
+        payment = events[-1][0].lower() in {"pay", "payment", "make payment"}
+        expected = 15 if payment else 30
+        days = int(match[1]) if match[1].isdigit() else number(match[1])
+        if days is None or days == expected:
+            continue
+        if not re.search(
+            r"\b(?:requires?|mandates?|allows?|must|shall|statutory|prescribes?|provides?|period|deadline)\b",
+            clause,
+            re.IGNORECASE,
+        ):
+            # Actual dispatch or payment sooner than the limit is compatible.
+            if days < expected or not re.search(r"\bwithin\s*$", before, re.IGNORECASE):
+                continue
+        return expected, match.span()
+    return None
 
 
 def check_citations(report, sources):
@@ -181,6 +223,32 @@ def check_citations(report, sources):
                 clause = re.split(r"\.\s+|;", context[end:])[0]
                 local = context[left + 1 : match.start()] + " " + clause
                 status = classify(code, num, part[0], row, local)
+                period = None
+                if (code, num) == ("NI", "138") and status in {
+                    "matched",
+                    "citation_review",
+                }:
+                    sentence = context[left + 1 : end + len(clause)]
+                    period = wrong_period(sentence)
+                    if period:
+                        status = "incorrect_statutory_period"
+                        expected, limits = period
+                        rid = (
+                            report.id_for("S138-005" if expected == 30 else "S138-006")
+                            if report.doc_type != "regular_bail"
+                            else report.link("citation")
+                        )
+                        start_of_sentence = line.start() + left + 1
+                        report.flag(
+                            rid,
+                            status,
+                            tuple(start_of_sentence + x for x in limits),
+                            "Check the 30-day written demand window from receipt of bank information."
+                            if expected == 30
+                            else "Check the 15-day payment window from notice receipt.",
+                            category="citations",
+                            related=(start, stop),
+                        )
                 report.citations.append(
                     dict(
                         section=part[0],
@@ -191,7 +259,7 @@ def check_citations(report, sources):
                         **report.span((start, stop)),
                     )
                 )
-                if status != "matched":
+                if status != "matched" and not period:
                     report.flag(
                         rid,
                         status,
