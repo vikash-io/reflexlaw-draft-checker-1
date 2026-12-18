@@ -1,8 +1,13 @@
 {
+  "review_required": true,
+  "ingestion_warnings": [],
+  "partial_extraction": false,
   "document_type": "regular_bail",
   "rubric_version": "1.6.0",
   "overall_score": 56.0,
   "scoring": {
+    "extraction_deduction": 0,
+    "review_weight_fraction": 0.5,
     "possible": 25,
     "deducted": 11,
     "weights": {
@@ -55,7 +60,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-002",
@@ -88,8 +94,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-003",
@@ -100,8 +107,9 @@
       "applies_when": "Every regular bail application; the applicable provision depends on the court, offence classification and procedural law governing the case.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 3
+      "review_required": true,
+      "deduction": 3,
+      "possible": 3
     },
     {
       "rubric_id": "BAIL-004",
@@ -127,8 +135,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-005",
@@ -148,7 +157,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-006",
@@ -199,7 +209,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-009",
@@ -219,7 +230,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-010",
@@ -266,8 +278,9 @@
       "applies_when": "Where the applicant has previously sought bail in the same matter.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-014",
@@ -287,7 +300,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "BAIL-015",
@@ -408,7 +422,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-022",
@@ -419,8 +434,9 @@
       "applies_when": "Review every draft against the applicable format and local practice.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-023",
@@ -454,7 +470,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     },
     {
       "rubric_id": "BAIL-024",
@@ -537,7 +554,7 @@
       "severity": "critical",
       "category": "citations",
       "kind": "citation_mismatch",
-      "message": "Review section 138 and the proposition it supports. Local registry and context checks are limited.",
+      "message": "Section 138 appears unrelated to the proposition.",
       "span": {
         "start": 118,
         "end": 136,
@@ -589,7 +606,7 @@
       "severity": "major",
       "category": "fidelity",
       "kind": "unsupported_claim",
-      "message": "No single matching source statement. Verify this claim or paraphrase.",
+      "message": "No matching statement in source facts. Check additions, role changes, negation or paraphrasing.",
       "span": {
         "start": 295,
         "end": 337,
@@ -599,7 +616,5 @@
       },
       "review_only": false
     }
-  ],
-  "ingestion_warnings": [],
-  "partial_extraction": false
+  ]
 }

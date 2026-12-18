@@ -1,8 +1,13 @@
 {
+  "review_required": true,
+  "ingestion_warnings": [],
+  "partial_extraction": false,
   "document_type": "regular_bail",
   "rubric_version": "1.6.0",
   "overall_score": 84.0,
   "scoring": {
+    "extraction_deduction": 0,
+    "review_weight_fraction": 0.5,
     "possible": 25,
     "deducted": 4,
     "weights": {
@@ -54,8 +59,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-002",
@@ -89,7 +95,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-003",
@@ -116,7 +123,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "BAIL-004",
@@ -143,7 +151,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-005",
@@ -163,7 +172,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-006",
@@ -213,8 +223,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-009",
@@ -234,7 +245,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-010",
@@ -290,7 +302,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-014",
@@ -310,7 +323,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "BAIL-015",
@@ -439,7 +453,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-022",
@@ -466,7 +481,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "BAIL-023",
@@ -500,7 +516,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     },
     {
       "rubric_id": "BAIL-024",
@@ -567,7 +584,5 @@
       },
       "review_only": false
     }
-  ],
-  "ingestion_warnings": [],
-  "partial_extraction": false
+  ]
 }

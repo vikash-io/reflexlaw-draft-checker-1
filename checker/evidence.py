@@ -1,4 +1,5 @@
 """Extract labelled facts and compare dates using calendar months."""
+
 import calendar
 import re
 from collections import defaultdict
@@ -36,18 +37,20 @@ def parse_date(raw):
 
 
 def amounts(text):
-    for m in re.finditer(LABEL + r"[ \t]*[:=][ \t]*(\d[\d,]*(?:\.\d+)?)",text,re.I):
+    for m in re.finditer(
+        LABEL + r"[ \t]*[:=][ \t]*(\d[\d,]*(?:\.\d+)?)", text, re.IGNORECASE
+    ):
         key = m[1].lower()
         if key.startswith("outstanding"):
             key = "balance"
         if key.startswith("payment"):
             key = "paid"
         yield key, Decimal(m[2].replace(",", "")), m.span(2)
-    for m in re.finditer(MONEY, text, re.I):
+    for m in re.finditer(MONEY, text, re.IGNORECASE):
         if not m[1].strip(","):
             continue
-        prefix = text[max(0, m.start()-45):m.start()]
-        label = re.search(LABEL + r"[\s:=\-]*$", prefix, re.I)
+        prefix = text[max(0, m.start() - 45) : m.start()]
+        label = re.search(LABEL + r"[\s:=\-]*$", prefix, re.IGNORECASE)
         key = label[1].lower() if label else "amount"
         if key.startswith("outstanding"):
             key = "balance"
@@ -64,20 +67,30 @@ def fields(text):
     for m in re.finditer(NAME, text):
         name = re.sub(r"^(mr|mrs|ms|dr)\.?\s+", "", m[2].casefold())
         yield m[1].lower(), " ".join(name.strip(". ").split()), m.span(2)
-    for m in re.finditer(IDENT, text, re.I):
-        if not re.fullmatch(DATE, m[2], re.I):
+    for m in re.finditer(IDENT, text, re.IGNORECASE):
+        if not re.fullmatch(DATE, m[2], re.IGNORECASE):
             yield m[1].lower().replace(".", "") + "_id", m[2].upper(), m.span(2)
     for m in re.finditer(DATE, text):
-        prefix = text[max(0, m.start()-90):m.start()]
-        key = next((k for k, v in EVENTS.items()
-                    if re.search(r"\b(?:" + v + r")" + SEPARATOR, prefix, re.I)), "date")
+        prefix = text[max(0, m.start() - 90) : m.start()]
+        key = next(
+            (
+                k
+                for k, v in EVENTS.items()
+                if re.search(r"\b(?:" + v + r")" + SEPARATOR, prefix, re.IGNORECASE)
+            ),
+            "date",
+        )
         yield key, parse_date(m[0]), m.span()
     yield from amounts(text)
 
 
 def month_after(day, n):
     year, month = divmod(day.year * 12 + day.month - 1 + n, 12)
-    return day.replace(year=year, month=month+1, day=min(day.day, calendar.monthrange(year, month+1)[1]))
+    return day.replace(
+        year=year,
+        month=month + 1,
+        day=min(day.day, calendar.monthrange(year, month + 1)[1]),
+    )
 
 
 def compare(report, facts):
@@ -93,91 +106,206 @@ def compare(report, facts):
             report.flag(rid, "invalid_date", span, "Invalid calendar date.")
             continue
         if key == "amount" and len(seen[key]) and value not in seen[key]:
-            report.flag(rid, "amount_variation", span, "Different amounts without a shared label. Verify their roles.",
-                        related=next(iter(seen[key].values())), review=True)
-        if key not in ("date", "amount", "paid") and seen[key] and value not in seen[key]:
-            report.flag(rid, "conflict", span, f"Different {key} values. Confirm the same event or party is intended.",
-                        related=next(iter(seen[key].values())))
+            report.flag(
+                rid,
+                "amount_variation",
+                span,
+                "Different amounts without a shared label. Verify their roles.",
+                related=next(iter(seen[key].values())),
+                review=True,
+            )
+        if (
+            key not in ("date", "amount", "paid")
+            and seen[key]
+            and value not in seen[key]
+        ):
+            report.flag(
+                rid,
+                "conflict",
+                span,
+                f"Different {key} values. Confirm the same event or party is intended.",
+                related=next(iter(seen[key].values())),
+            )
         seen[key][value] = span
         if facts:
             pool = known[key]
             if not pool and isinstance(value, Decimal):
-                pool = {x for values in known.values() for x in values if isinstance(x, Decimal)}
+                pool = {
+                    x
+                    for values in known.values()
+                    for x in values
+                    if isinstance(x, Decimal)
+                }
             if not pool and (key in EVENTS or key == "date"):
                 pool = known["date"]
             literal = text[slice(*span)].casefold() in facts.casefold()
             if value not in pool and (pool or not literal):
-                report.flag(rid, "fact_conflict" if known[key] else "unsupported_fact", span,
-                            f"Check {key} against the supplied facts.", category="fidelity")
-    if report.doc_type=="legal_notice" and report.results["LN-PAY-002"]["status"]=="not_applicable":
+                report.flag(
+                    rid,
+                    "fact_conflict" if known[key] else "unsupported_fact",
+                    span,
+                    f"Check {key} against the supplied facts.",
+                    category="fidelity",
+                )
+    if (
+        report.doc_type == "legal_notice"
+        and report.results["LN-PAY-002"]["status"] == "not_applicable"
+    ):
         seen.pop("principal", None)
     if all(len(seen[k]) == 1 for k in ("principal", "paid", "balance")):
-        principal, paid, balance = (next(iter(seen[k])) for k in ("principal", "paid", "balance"))
+        principal, paid, balance = (
+            next(iter(seen[k])) for k in ("principal", "paid", "balance")
+        )
         if principal - paid != balance:
-            report.flag(report.link("balance"), "arithmetic", seen["balance"][balance],
-                        "Principal less payment differs from balance. Review charges and adjustments.")
+            report.flag(
+                report.link("balance"),
+                "arithmetic",
+                seen["balance"][balance],
+                "Principal less payment differs from balance. Review charges and adjustments.",
+            )
     elif seen["principal"] and seen["balance"]:
-        report.flag(report.link("balance"), "arithmetic_incomplete", next(iter(seen["balance"].values())),
-                    "No unique principal, payment and balance. Check the ledger.", review=True)
-    dates = {k: next(iter(v)) for k,v in seen.items() if k in EVENTS and len(v)==1}
+        report.flag(
+            report.link("balance"),
+            "arithmetic_incomplete",
+            next(iter(seen["balance"].values())),
+            "No unique principal, payment and balance. Check the ledger.",
+            review=True,
+        )
+    dates = {k: next(iter(v)) for k, v in seen.items() if k in EVENTS and len(v) == 1}
+
     def warn(key, kind, message, rid=None):
         report.flag(rid or report.link(key), kind, seen[key][dates[key]], message)
-    for first, second in [("cheque","presentation"), ("presentation","memo"), ("cheque","memo"),
-                          ("memo","bank_info"), ("memo","notice"), ("bank_info","notice"),
-                          ("notice","service"), ("service","filing"), ("arrest","custody"),
-                          ("agreement","notice")]:
+
+    for first, second in [
+        ("cheque", "presentation"),
+        ("presentation", "memo"),
+        ("cheque", "memo"),
+        ("memo", "bank_info"),
+        ("memo", "notice"),
+        ("bank_info", "notice"),
+        ("notice", "service"),
+        ("service", "filing"),
+        ("arrest", "custody"),
+        ("agreement", "notice"),
+    ]:
         if first in dates and second in dates and dates[first] > dates[second]:
             warn(second, "chronology", f"{second} precedes {first}.")
     if facts:
         review_claims(report, facts)
-    for m in re.finditer(r"\b(?:payment|pay|notice|within|period)\b.{0,25}?\b(\d+)\s+days?\b", text, re.I):
+    for m in re.finditer(
+        r"\b(?:payment|pay|notice|within|period)\b.{0,25}?\b(\d+)\s+days?\b",
+        text,
+        re.IGNORECASE,
+    ):
         # A demand to pay is different from reporting the date of a response.
-        if report.doc_type == "sec138_complaint" and "pay" in m[0].lower() and int(m[1]) < 15:
-            report.flag("S138-006","short_payment_window",m.span(),
-                        "Check the full 15-day window from receipt before asserting default.",review=True)
+        if (
+            report.doc_type == "sec138_complaint"
+            and "pay" in m[0].lower()
+            and int(m[1]) < 15
+        ):
+            report.flag(
+                "S138-006",
+                "short_payment_window",
+                m.span(),
+                "Check the full 15-day window from receipt before asserting default.",
+                review=True,
+            )
     if report.doc_type == "regular_bail":
         return
-    if "notice" in dates and ({"bank_info","memo"} & dates.keys()):
+    if "notice" in dates and ({"bank_info", "memo"} & dates.keys()):
         base = "bank_info" if "bank_info" in dates else "memo"
         if (dates["notice"] - dates[base]).days > 30:
-            warn("notice", "notice_late" if base=="bank_info" else "check_receipt",
-                 "Over 30 days from bank information receipt." if base=="bank_info" else
-                 "Over 30 days after memo. Obtain actual bank information receipt date before deciding.")
+            warn(
+                "notice",
+                "notice_late" if base == "bank_info" else "check_receipt",
+                "Over 30 days from bank information receipt."
+                if base == "bank_info"
+                else "Over 30 days after memo. Obtain actual bank information receipt date before deciding.",
+            )
     if "presentation" in dates and "cheque" in dates:
         start = dates["cheque"]
-        if start.year < 9999 and dates["presentation"] > month_after(start, 3) and start.isoformat() >= "2012-04-01":
-            warn("presentation", "presentment_review", "Beyond three calendar months. Verify bank and instrument validity.",
-                 report.id_for("S138-012"))
+        if (
+            start.year < 9999
+            and dates["presentation"] > month_after(start, 3)
+            and start.isoformat() >= "2012-04-01"
+        ):
+            warn(
+                "presentation",
+                "presentment_review",
+                "Beyond three calendar months. Verify bank and instrument validity.",
+                report.id_for("S138-012"),
+            )
     if "service" in dates and "filing" in dates and dates["service"].year < 9999:
         cause = dates["service"] + timedelta(days=16)
         if dates["filing"] < cause:
-            warn("filing", "premature", "Review filing before the 15-day payment window expired.")
+            warn(
+                "filing",
+                "premature",
+                "Review filing before the 15-day payment window expired.",
+            )
         elif dates["filing"] > month_after(cause, 1):
-            warn("filing", "late_filing", "Review filing beyond one month from accrual, holidays and any condonation.")
+            warn(
+                "filing",
+                "late_filing",
+                "Review filing beyond one month from accrual, holidays and any condonation.",
+            )
 
 
 def review_claims(report, facts):
-    """Flag narrative additions even when no typed field is recognised."""
-    def tokens(s):
-        return set(re.findall(r"\b[\w'-]{3,}\b", s.casefold())) - {"facts","grounds","ref"}
-    split = r"(?:[!?;\n]|(?<!\bNo)(?<!\bRs)\.(?=\s|$))+"
-    sources = [tokens(s) for s in re.split(split, facts, flags=re.I)]
+    """Compare ordered statements, including negation, roles and short numbers."""
+    split = r"(?:[!?;\n]|(?<!\bNo)(?<!\bRs)(?<!\bMr)(?<!\bMs)\.(?=\s|$))+"
+
+    def normalize(sentence):
+        sentence = re.sub(
+            r"^(?:facts|grounds|background|allegations)\s*:\s*",
+            "",
+            sentence.strip(),
+            flags=re.IGNORECASE,
+        )
+        return tuple(
+            word
+            for word in re.findall(r"[\w'-]+", sentence.casefold())
+            if word not in {"a", "an", "the"}
+        )
+
+    sources = {normalize(s) for s in re.split(split, facts, flags=re.IGNORECASE)}
     start = 0
-    for boundary in re.finditer(split + r"|\Z", report.text, re.I):
-        span = (start,boundary.start())
-        sentence = report.text[slice(*span)]
+    for boundary in re.finditer(split + r"|\Z", report.text, re.IGNORECASE):
+        sentence = report.text[start : boundary.start()]
+        span = (start + len(sentence) - len(sentence.lstrip()), boundary.start())
         start = boundary.end()
-        if re.match(r"^\s*(?:ref|signature|place|subject)\b",sentence,re.I):
+        words = normalize(sentence)
+        if not words or words in sources:
             continue
-        if not re.search(r"\b(?:was|were|has|had|is|are|never|did|paid|took|gave|sent|met|[a-z]+ed|owns|lives|resides|works|owes)\b", sentence, re.I):
-            continue
-        if re.search(r"\b(?:pray|submit|section|court|hereby|undertake|jurisdiction)\b", sentence, re.I):
-            continue
-        words = tokens(sentence)
-        negations = {"not","never","without"}
-        if len(words) >= 3 and not any(
-            words <= source and (words & negations) == (source & negations)
-            for source in sources
+        # Boilerplate and typed fields have their own detectors. Do not skip
+        # a whole sentence just because it mentions a court or section.
+        if re.fullmatch(
+            r"\s*(?:legal notice|in the court of .+|(?:regular bail application|complaint)(?: under .+)?|(?:ref|signature|place|date|subject)\s*:.*)\s*",
+            sentence,
+            re.IGNORECASE,
         ):
-            report.flag(report.link("claim"), "unsupported_claim", span,
-                        "No single matching source statement. Verify this claim or paraphrase.", category="fidelity")
+            continue
+        if re.match(
+            r"^\s*(?:prayer|demand|consequences|legal basis)\s*:",
+            sentence,
+            re.IGNORECASE,
+        ) and not re.search(
+            r"\b(?:applicant|accused|complainant|drawer|payee|respondent|petitioner)\b",
+            sentence,
+            re.IGNORECASE,
+        ):
+            continue
+        if len(words) < 2:
+            continue
+        # Skip only a complete, labelled value. Narrative after a known
+        # amount or date still needs its own support.
+        if re.fullmatch(r"\s*[\w .-]{1,32}\s*[:=]\s*.+", sentence):
+            if any(not sentence[end:].strip() for _, _, (_, end) in fields(sentence)):
+                continue
+        report.flag(
+            report.link("claim"),
+            "unsupported_claim",
+            span,
+            "No matching statement in source facts. Check additions, role changes, negation or paraphrasing.",
+            category="fidelity",
+        )

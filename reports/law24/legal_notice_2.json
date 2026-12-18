@@ -1,10 +1,15 @@
 {
+  "review_required": true,
+  "ingestion_warnings": [],
+  "partial_extraction": false,
   "document_type": "legal_notice",
   "rubric_version": "1.6.0",
-  "overall_score": 33.33,
+  "overall_score": 20.0,
   "scoring": {
+    "extraction_deduction": 0,
+    "review_weight_fraction": 0.5,
     "possible": 15,
-    "deducted": 10,
+    "deducted": 12,
     "weights": {
       "critical": 3,
       "major": 2,
@@ -40,8 +45,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-002",
@@ -61,7 +67,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-003",
@@ -72,8 +79,9 @@
       "applies_when": "General drafting practice; the precise demand depends on the underlying dispute and applicable law.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-004",
@@ -92,8 +100,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-005",
@@ -104,8 +113,9 @@
       "applies_when": "General drafting practice for legal notices.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 1
+      "review_required": true,
+      "deduction": 1,
+      "possible": 1
     },
     {
       "rubric_id": "LN-GEN-006",
@@ -136,8 +146,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-008",
@@ -180,8 +191,9 @@
       "applies_when": "General drafting practice for legal notices.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 1
+      "review_required": true,
+      "deduction": 1,
+      "possible": 1
     },
     {
       "rubric_id": "LN-FMT-002",
@@ -192,8 +204,9 @@
       "applies_when": "Where the notice demands payment, performance or other action.",
       "evidence": [],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-CPC-001",
@@ -407,14 +420,15 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     }
   ],
   "citations": [
     {
       "section": "999",
       "act": "NI",
-      "status": "unlisted_section",
+      "status": "section_out_of_range",
       "source_id": null,
       "verification": null,
       "start": 126,
@@ -509,8 +523,8 @@
       "rubric_id": "LN-GEN-004",
       "severity": "major",
       "category": "citations",
-      "kind": "unlisted_section",
-      "message": "Review section 999 and the proposition it supports. Local registry and context checks are limited.",
+      "kind": "section_out_of_range",
+      "message": "Section 999 is outside the checked NI section range.",
       "span": {
         "start": 126,
         "end": 171,
@@ -518,7 +532,7 @@
         "line": 6,
         "location": "text"
       },
-      "review_only": true
+      "review_only": false
     },
     {
       "rubric_id": "LN-GEN-001",
@@ -557,7 +571,5 @@
       },
       "review_only": false
     }
-  ],
-  "ingestion_warnings": [],
-  "partial_extraction": false
+  ]
 }

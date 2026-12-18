@@ -1,16 +1,21 @@
 {
+  "review_required": true,
+  "ingestion_warnings": [],
+  "partial_extraction": false,
   "document_type": "legal_notice",
   "rubric_version": "1.6.0",
-  "overall_score": 90.48,
+  "overall_score": 86.36,
   "scoring": {
-    "possible": 21,
-    "deducted": 2,
+    "extraction_deduction": 0,
+    "review_weight_fraction": 0.5,
+    "possible": 22.0,
+    "deducted": 3.0,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
-    "scored_rules": 12,
+    "scored_rules": 13,
     "total_rules": 25
   },
   "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
@@ -41,7 +46,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-002",
@@ -61,7 +67,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-003",
@@ -81,7 +88,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-004",
@@ -101,7 +109,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-005",
@@ -121,7 +130,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     },
     {
       "rubric_id": "LN-GEN-006",
@@ -175,7 +185,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-GEN-008",
@@ -234,7 +245,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     },
     {
       "rubric_id": "LN-FMT-002",
@@ -254,7 +266,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-CPC-001",
@@ -325,7 +338,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-PAY-002",
@@ -358,8 +372,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "LN-PAY-003",
@@ -413,7 +428,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "LN-NI-001",
@@ -450,9 +466,10 @@
       "description": "Use an appropriate mode of service and retain evidence of dispatch and delivery where service is legally relevant.",
       "applies_when": "Where the applicable statute, contract or legal proceedings make service, dispatch or receipt of the notice relevant.",
       "evidence": [],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 1.0,
+      "possible": 1.0
     },
     {
       "rubric_id": "LN-CTX-001",
@@ -535,7 +552,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     }
   ],
   "citations": [],
@@ -586,7 +604,5 @@
       },
       "review_only": false
     }
-  ],
-  "ingestion_warnings": [],
-  "partial_extraction": false
+  ]
 }

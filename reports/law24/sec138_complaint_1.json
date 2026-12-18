@@ -1,16 +1,21 @@
 {
+  "review_required": true,
+  "ingestion_warnings": [],
+  "partial_extraction": false,
   "document_type": "sec138_complaint",
   "rubric_version": "1.6.0",
-  "overall_score": 74.19,
+  "overall_score": 69.7,
   "scoring": {
-    "possible": 31,
-    "deducted": 8,
+    "extraction_deduction": 0,
+    "review_weight_fraction": 0.5,
+    "possible": 33.0,
+    "deducted": 10.0,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
-    "scored_rules": 12,
+    "scored_rules": 14,
     "total_rules": 22
   },
   "interpretation": "Heuristic screening score. Review applicability, source support and legal effect.",
@@ -48,7 +53,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-002",
@@ -81,8 +87,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 2
+      "review_required": true,
+      "deduction": 2,
+      "possible": 2
     },
     {
       "rubric_id": "S138-003",
@@ -109,7 +116,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-004",
@@ -136,7 +144,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-005",
@@ -169,8 +178,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 3
+      "review_required": true,
+      "deduction": 3,
+      "possible": 3
     },
     {
       "rubric_id": "S138-006",
@@ -197,7 +207,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-007",
@@ -216,8 +227,9 @@
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 3
+      "review_required": true,
+      "deduction": 3,
+      "possible": 3
     },
     {
       "rubric_id": "S138-008",
@@ -244,7 +256,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-009",
@@ -310,7 +323,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 3
     },
     {
       "rubric_id": "S138-012",
@@ -391,9 +405,10 @@
           "location": "text"
         }
       ],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 1.0,
+      "possible": 1.0
     },
     {
       "rubric_id": "S138-017",
@@ -415,9 +430,10 @@
       "description": "Provide the accused's e-mail address, mobile number and/or WhatsApp or messaging application details at the time of filing, supported by an affidavit verifying that they pertain to the accused (paragraph 36-A).",
       "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39.",
       "evidence": [],
-      "scored": false,
+      "scored": true,
       "review_required": true,
-      "deduction": 0
+      "deduction": 1.0,
+      "possible": 1.0
     },
     {
       "rubric_id": "S138-019",
@@ -458,7 +474,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "S138-020",
@@ -485,7 +502,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 2
     },
     {
       "rubric_id": "S138-021",
@@ -519,7 +537,8 @@
       ],
       "scored": true,
       "review_required": false,
-      "deduction": 0
+      "deduction": 0,
+      "possible": 1
     },
     {
       "rubric_id": "S138-022",
@@ -649,7 +668,5 @@
       },
       "review_only": false
     }
-  ],
-  "ingestion_warnings": [],
-  "partial_extraction": false
+  ]
 }
