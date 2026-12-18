@@ -515,6 +515,13 @@
           "text": "Summon",
           "line": 16,
           "location": "text"
+        },
+        {
+          "start": 605,
+          "end": 646,
+          "text": "Summon the accused for cheque no. 731289.",
+          "line": 16,
+          "location": "text"
         }
       ],
       "scored": true,

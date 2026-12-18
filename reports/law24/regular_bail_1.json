@@ -189,6 +189,13 @@
           "text": "Grounds",
           "line": 9,
           "location": "text"
+        },
+        {
+          "start": 305,
+          "end": 347,
+          "text": "The applicant has no criminal antecedents.",
+          "line": 9,
+          "location": "text"
         }
       ],
       "scored": true,
@@ -496,6 +503,13 @@
           "start": 412,
           "end": 417,
           "text": "Grant",
+          "line": 11,
+          "location": "text"
+        },
+        {
+          "start": 412,
+          "end": 431,
+          "text": "Grant regular bail.",
           "line": 11,
           "location": "text"
         }

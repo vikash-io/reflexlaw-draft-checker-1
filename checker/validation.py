@@ -29,7 +29,69 @@ def incomplete(report, rid, kind, span, message):
     report.flag(rid, kind, span, message, category="completeness")
 
 
+SECTION_LABELS = {
+    "regular_bail": {"grounds": "BAIL-005", "prayer": "BAIL-022"},
+    "sec138_complaint": {"prayer": "S138-020", "jurisdiction": "S138-008"},
+    "legal_notice": {
+        "demand": "LN-GEN-003",
+        "facts": "LN-GEN-002",
+        "legal basis": "LN-GEN-004",
+    },
+}
+HEADING = re.compile(
+    r"(?im)^[ \t]*(?:\d+[.)]\s*)?(grounds(?: for bail)?|prayer|jurisdiction|demand|facts|legal basis)\b[ \t]*(?:[:–-][ \t]*|(?=$))"
+)
+NEXT_HEADING = re.compile(
+    r"(?i)^(?:[\w ]{1,38}:|(?:prayer|verification|signature|affidavit|place|date|signed by|grounds|undertakings?|relief sought)\s*$)"
+)
+
+
+def check_empty_sections(report):
+    """Bind headings to their own body, including a following paragraph."""
+    for m in HEADING.finditer(report.text):
+        key = m[1].lower().removesuffix(" for bail")
+        rid = SECTION_LABELS[report.doc_type].get(key)
+        if not rid:
+            continue
+        # A filing-history recital belongs to BAIL-013. It cannot supply
+        # the missing grounds simply because it follows that heading.
+        evidence = None
+        for line in re.finditer(r"[^\n]+", report.text[m.end() :]):
+            body = line[0].strip()
+            if not body:
+                continue
+            if NEXT_HEADING.match(body) or HEADING.match(body):
+                break
+            if key == "grounds" and re.match(
+                r"^(?:this is (?:the |my )?|the )?(?:first|second|previous|earlier|prior) bail application\b",
+                body,
+                re.IGNORECASE,
+            ):
+                continue
+            if EMPTY.fullmatch(body) or re.fullmatch(
+                r"(?:nil|none|n/?a|to follow|not stated)[.]?", body, re.IGNORECASE
+            ):
+                break
+            if re.search(r"[a-z]{2}", body, re.IGNORECASE):
+                start = m.end() + line.start() + line[0].index(body)
+                evidence = report.span((start, start + len(body)))
+                break
+        if evidence:
+            if report.results[rid]["status"] == "present":
+                report.results[rid]["evidence"].append(evidence)
+            continue
+        if report.results[rid]["status"] != "missing":
+            incomplete(
+                report,
+                rid,
+                "empty_section",
+                m.span(),
+                f"The {key} heading has no content before the next section.",
+            )
+
+
 def validate_content(report):
+    check_empty_sections(report)
     execution = EXECUTION[report.doc_type]
     identified = {}
     for m in FIELD.finditer(report.text):

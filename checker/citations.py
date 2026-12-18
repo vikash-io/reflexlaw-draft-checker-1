@@ -117,9 +117,22 @@ def wrong_period(clause):
                 re.IGNORECASE,
             )
         )
-        if not events:
+        # The governed action may follow the time expression, e.g.
+        # "allows 90 days to send the demand notice".
+        after = clause[match.end() :]
+        action = re.match(
+            r"\s+(?:for\s+(?:the\s+)?(?:drawer|payee|holder)\s+)?(?:to|for|within which to)\s+"
+            r"(?:(?:the|a)\s+)?(?P<verb>pay(?:ment|ing)?|make\s+(?:the\s+)?payment|"
+            r"send(?:ing)?|giv(?:e|ing)|dispatch(?:ing)?|issu(?:e|ing)|(?:demand\s+)?notice)\b",
+            after,
+            re.IGNORECASE,
+        )
+        if action:
+            payment = action["verb"].lower().startswith(("pay", "make"))
+        elif events:
+            payment = events[-1][0].lower() in {"pay", "payment", "make payment"}
+        else:
             continue
-        payment = events[-1][0].lower() in {"pay", "payment", "make payment"}
         expected = 15 if payment else 30
         days = int(match[1]) if match[1].isdigit() else number(match[1])
         if days is None or days == expected:

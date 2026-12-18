@@ -83,6 +83,13 @@
           "text": "invoice",
           "line": 5,
           "location": "text"
+        },
+        {
+          "start": 121,
+          "end": 190,
+          "text": "Under the agreement dated 01/02/2026, invoice no. INV-432 was issued.",
+          "line": 6,
+          "location": "text"
         }
       ],
       "scored": true,
@@ -102,6 +109,13 @@
           "start": 308,
           "end": 314,
           "text": "Demand",
+          "line": 11,
+          "location": "text"
+        },
+        {
+          "start": 316,
+          "end": 352,
+          "text": "Pay by bank transfer within 15 days.",
           "line": 11,
           "location": "text"
         }
@@ -124,6 +138,13 @@
           "end": 126,
           "text": "Under",
           "line": 6,
+          "location": "text"
+        },
+        {
+          "start": 288,
+          "end": 307,
+          "text": "Breach of contract.",
+          "line": 10,
           "location": "text"
         }
       ],

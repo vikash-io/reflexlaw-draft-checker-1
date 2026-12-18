@@ -2,13 +2,15 @@
 
 import calendar
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from decimal import Decimal
 
 from .numbers import written_amounts
 
-DATE = r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/. ](?:\d{1,2}|[a-zA-Z]{3,9})[-/. ]\d{4})\b"
+MONTH = r"(?i:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+DAY = r"\d{1,2}(?i:st|nd|rd|th)?"
+DATE = rf"\b(?:\d{{4}}[-/.]\d{{1,2}}[-/.]\d{{1,2}}|{DAY}[-/. ](?:\d{{1,2}}|{MONTH}),?[-/. ]\d{{4}}|{MONTH}\s+{DAY},?\s+\d{{4}})\b"
 EVENTS = {
     "bank_info": r"(?:the )?bank (?:informed|notified|advised) (?:the )?(?:complainant|payee|holder|client|us) (?:of|about|that) (?:the )?(?:cheque (?:was )?)?dishonou?r(?:ed)?|(?:complainant|payee|holder) (?:was )?(?:informed|notified) (?:by (?:the )?bank )?of (?:the )?dishonou?r by (?:the )?bank|received (?:the )?(?:bank.s )?(?:intimation|information|notification) (?:of|about) (?:cheque )?dishonou?r(?: from (?:the )?bank)?|bank information received|(?:memo|dishonour information) received|received (?:the )?(?:bank )?(?:return )?memo",
     "service": r"notice (?:was )?(?:served|received|delivered)|service of notice|received (?:the )?notice",
@@ -29,8 +31,10 @@ SEPARATOR = r"(?:\s+(?:date|dated|on|of|is|since|at|was|the))*[ \t:,-]*$"
 
 
 def parse_date(raw):
-    value = re.sub(r"[./ -]", "-", raw)
-    for fmt in ("%Y-%m-%d", "%d-%m-%Y", "%d-%b-%Y", "%d-%B-%Y"):
+    raw = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", raw, flags=re.IGNORECASE)
+    raw = re.sub(r"\bSept\b", "Sep", raw, flags=re.IGNORECASE)
+    value = re.sub(r"[.,/ \t-]+", "-", raw)
+    for fmt in ("%Y-%m-%d", "%d-%m-%Y", "%d-%b-%Y", "%d-%B-%Y", "%b-%d-%Y", "%B-%d-%Y"):
         try:
             return datetime.strptime(value, fmt).date()
         except ValueError:
@@ -135,42 +139,118 @@ def month_after(day, n):
     )
 
 
+def instruments(text, items):
+    """Associate amounts and dates with the preceding numbered cheque.
+
+    Only a described instrument establishes a separate transaction. A bare
+    number later in the prayer is a reference, not a new instrument.
+    """
+    bindings = {}
+    described = set()
+    current = None
+    last = 0
+    for key, value, span in items:
+        gap = text[last : span[0]]
+        if current and (
+            gap.count("\n") > 1
+            or re.search(
+                r"\b(?:prayer|signature|total|charges|interest|costs|balance|principal)\b",
+                gap,
+                re.IGNORECASE,
+            )
+        ):
+            current = None
+        if key == "cheque_id":
+            reference = re.search(
+                r"\b(?:same|said|aforesaid)\s+cheque\b[^.\n]*(?:no\.)?\s*$",
+                gap,
+                re.IGNORECASE,
+            )
+            current = None if reference else value
+        elif current and key in {
+            "amount",
+            "cheque amount",
+            "cheque",
+            "presentation",
+            "memo",
+            "bank_info",
+            "notice",
+            "service",
+        }:
+            if key in {"amount", "cheque amount", "cheque"}:
+                described.add(current)
+            bindings[span] = current
+        elif key not in {"date"}:
+            current = None
+        last = span[1]
+    return bindings, described
+
+
+def scoped_key(key, span, bindings):
+    if span in bindings:
+        return (bindings[span], "amount" if key == "cheque amount" else key)
+    return key
+
+
 def compare(report, facts):
     text = report.text
     known = defaultdict(set)
+    items = sorted(fields(text), key=lambda item: item[2][0])
+    bindings, described = instruments(text, items)
+    mentions = Counter(v for k, v, _ in items if k == "cheque_id")
+    if len(described) > 1:
+        # A lone complaint filing date applies to every instrument in it.
+        filing = {
+            value: span
+            for key, value, span in items
+            if key == "filing" and value is not None
+        }
+    else:
+        filing = {}
     if facts:
-        for key, value, _ in fields(facts):
+        source = sorted(fields(facts), key=lambda item: item[2][0])
+        source_bindings, _ = instruments(facts, source)
+        for key, value, span in source:
             known[key].add(value)
+            known[scoped_key(key, span, source_bindings)].add(value)
     seen = defaultdict(dict)
-    for key, value, span in sorted(fields(text), key=lambda item: item[2][0]):
+    groups = defaultdict(lambda: defaultdict(dict))
+    for key, value, span in items:
         rid = report.link(key)
         if value is None:
             report.flag(rid, "invalid_date", span, "Invalid calendar date.")
             continue
-        if key == "amount" and len(seen[key]) and value not in seen[key]:
-            report.flag(
-                rid,
-                "amount_variation",
-                span,
-                "Different amounts without a shared label. Verify their roles.",
-                related=next(iter(seen[key].values())),
-                review=True,
+        group = bindings.get(span)
+        bucket = groups[group] if group and len(described) > 1 else seen
+        slot = "amount" if group and key == "cheque amount" else key
+        previous = bucket[slot]
+        if previous and value not in previous and key not in {"date", "paid"}:
+            # Independent, described cheques can legitimately differ.
+            separate = (
+                key == "cheque_id"
+                and value in described
+                and all(v in described for v in previous)
             )
-        if (
-            key not in ("date", "amount", "paid")
-            and seen[key]
-            and value not in seen[key]
-        ):
-            report.flag(
-                rid,
-                "conflict",
-                span,
-                f"Different {key} values. Confirm the same event or party is intended.",
-                related=next(iter(seen[key].values())),
-            )
-        seen[key][value] = span
+            if not separate:
+                uncertain = key == "amount" and (not group or mentions[group] < 2)
+                report.flag(
+                    rid,
+                    "amount_variation" if uncertain else "conflict",
+                    span,
+                    "Different amounts without a shared label. Verify their roles."
+                    if uncertain
+                    else f"Different {key} values"
+                    + (
+                        f" for cheque {group}."
+                        if group
+                        else ". Confirm the same event or party is intended."
+                    ),
+                    related=next(iter(previous.values())),
+                    review=uncertain,
+                )
+        previous[value] = span
         if facts:
-            pool = known[key]
+            pool = known[scoped_key(key, span, bindings)] or known[key]
             if not pool and isinstance(value, Decimal):
                 pool = {
                     x
@@ -213,6 +293,17 @@ def compare(report, facts):
             "No unique principal, payment and balance. Check the ledger.",
             review=True,
         )
+    check_dates(report, seen)
+    for group in groups.values():
+        if len(filing) == 1:
+            group["filing"] = filing
+        check_dates(report, group)
+    if facts:
+        review_claims(report, facts)
+    check_short_windows(report)
+
+
+def check_dates(report, seen):
     dates = {k: next(iter(v)) for k, v in seen.items() if k in EVENTS and len(v) == 1}
 
     def warn(key, kind, message, rid=None):
@@ -232,26 +323,6 @@ def compare(report, facts):
     ]:
         if first in dates and second in dates and dates[first] > dates[second]:
             warn(second, "chronology", f"{second} precedes {first}.")
-    if facts:
-        review_claims(report, facts)
-    for m in re.finditer(
-        r"\b(?:payment|pay|notice|within|period)\b.{0,25}?\b(\d+)\s+days?\b",
-        text,
-        re.IGNORECASE,
-    ):
-        # A demand to pay is different from reporting the date of a response.
-        if (
-            report.doc_type == "sec138_complaint"
-            and "pay" in m[0].lower()
-            and int(m[1]) < 15
-        ):
-            report.flag(
-                "S138-006",
-                "short_payment_window",
-                m.span(),
-                "Check the full 15-day window from receipt before asserting default.",
-                review=True,
-            )
     if report.doc_type == "regular_bail":
         return
     if "notice" in dates and ({"bank_info", "memo"} & dates.keys()):
@@ -293,13 +364,35 @@ def compare(report, facts):
             )
 
 
+def check_short_windows(report):
+    text = report.text
+    for m in re.finditer(
+        r"\b(?:payment|pay|notice|within|period)\b.{0,25}?\b(\d+)\s+days?\b",
+        text,
+        re.IGNORECASE,
+    ):
+        # A demand to pay is different from reporting the date of a response.
+        if (
+            report.doc_type == "sec138_complaint"
+            and "pay" in m[0].lower()
+            and int(m[1]) < 15
+        ):
+            report.flag(
+                "S138-006",
+                "short_payment_window",
+                m.span(),
+                "Check the full 15-day window from receipt before asserting default.",
+                review=True,
+            )
+
+
 def review_claims(report, facts):
     """Compare ordered statements, including negation, roles and short numbers."""
     split = r"(?:[!?;\n]|(?<!\bNo)(?<!\bRs)(?<!\bMr)(?<!\bMs)\.(?=\s|$))+"
 
     def normalize(sentence):
         sentence = re.sub(
-            r"^(?:facts|grounds|background|allegations)\s*:\s*",
+            r"^(?:facts|grounds|background|allegations|subject|sub|re)\s*[:–-]\s*",
             "",
             sentence.strip(),
             flags=re.IGNORECASE,
@@ -311,6 +404,7 @@ def review_claims(report, facts):
         )
 
     sources = {normalize(s) for s in re.split(split, facts, flags=re.IGNORECASE)}
+    subject_label = re.compile(r"^\s*(?:subject|sub|re)\s*[:–-]", re.IGNORECASE)
     start = 0
     for boundary in re.finditer(split + r"|\Z", report.text, re.IGNORECASE):
         sentence = report.text[start : boundary.start()]
@@ -319,10 +413,26 @@ def review_claims(report, facts):
         words = normalize(sentence)
         if not words or words in sources:
             continue
+        # A subject is a potential claim, even when it ends in a typed
+        # field. Exempt a short document title only if it has no assertion.
+        if subject_label.match(sentence):
+            if re.fullmatch(
+                r"(?:regular )?bail application|application for (?:regular )?bail|legal notice|recovery of (?:invoice dues|dues|debt|outstanding amounts)|cheque dishonour|complaint under section 138(?: ni act)?",
+                " ".join(words),
+            ):
+                continue
+            report.flag(
+                report.link("claim"),
+                "unsupported_claim",
+                span,
+                "Check the statement in the subject against the supplied facts.",
+                category="fidelity",
+            )
+            continue
         # Boilerplate and typed fields have their own detectors. Do not skip
         # a whole sentence just because it mentions a court or section.
         if re.fullmatch(
-            r"\s*(?:legal notice|in the court of .+|(?:regular bail application|complaint)(?: under .+)?|(?:ref|signature|place|date|subject)\s*:.*)\s*",
+            r"\s*(?:legal notice|in the court of .+|(?:regular bail application|complaint)(?: under .+)?|(?:ref|signature|place|date)\s*:.*)\s*",
             sentence,
             re.IGNORECASE,
         ):

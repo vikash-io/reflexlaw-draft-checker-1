@@ -89,6 +89,13 @@
           "text": "Facts",
           "line": 5,
           "location": "text"
+        },
+        {
+          "start": 75,
+          "end": 119,
+          "text": "Invoice no. INV-74 was issued on 31/02/2026.",
+          "line": 5,
+          "location": "text"
         }
       ],
       "scored": true,
