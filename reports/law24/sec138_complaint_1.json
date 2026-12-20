@@ -3,23 +3,23 @@
   "ingestion_warnings": [],
   "partial_extraction": false,
   "document_type": "sec138_complaint",
-  "rubric_version": "1.6.0",
-  "overall_score": 53.85,
+  "rubric_version": "1.6.3",
+  "overall_score": 50.96,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 40,
-    "deducted": 12,
+    "deducted": 13.5,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 16,
-    "automated_score": 70.0,
+    "automated_score": 66.25,
     "coverage_percent": 72.73,
     "weighted_coverage_percent": 76.92,
-    "earned": 28,
+    "earned": 26.5,
     "overall_possible": 52,
     "unassessed_weight": 12,
     "unresolved_rule_ids": [
@@ -35,10 +35,45 @@
   },
   "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "skipped_no_facts",
+  "completeness": {
+    "present": [
+      "S138-001",
+      "S138-003",
+      "S138-004",
+      "S138-005",
+      "S138-006",
+      "S138-007",
+      "S138-008",
+      "S138-009",
+      "S138-011",
+      "S138-012",
+      "S138-019",
+      "S138-020",
+      "S138-021"
+    ],
+    "missing": [
+      "S138-002",
+      "S138-010",
+      "S138-013",
+      "S138-014",
+      "S138-015",
+      "S138-016",
+      "S138-017",
+      "S138-018",
+      "S138-022"
+    ]
+  },
   "rules": [
     {
       "rubric_id": "S138-001",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(a)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Identify the complainant and accused by their legal names and relevant addresses. Establish that the complaint is made in writing by the payee or holder in due course.",
@@ -69,12 +104,15 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 3
     },
     {
       "rubric_id": "S138-002",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Identify the dishonoured cheque using its number, date, amount, drawer and drawee bank details.",
       "applies_when": "Every Section 138 complaint.",
@@ -87,28 +125,46 @@
           "location": "text"
         },
         {
-          "start": 281,
-          "end": 285,
-          "text": "Bank",
-          "line": 6,
+          "start": 287,
+          "end": 310,
+          "text": "Cheque date: 02/01/2026",
+          "line": 7,
           "location": "text"
         },
         {
           "start": 253,
-          "end": 256,
-          "text": "INR",
+          "end": 263,
+          "text": "INR 30,000",
+          "line": 6,
+          "location": "text"
+        },
+        {
+          "start": 264,
+          "end": 286,
+          "text": "drawn on Example Bank.",
           "line": 6,
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "drawer"
+      ],
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "S138-003",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138, Explanation",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Plead the existence of a legally enforceable debt or other liability for which the cheque was issued.",
@@ -127,32 +183,11 @@
           "text": "discharge",
           "line": 5,
           "location": "text"
-        }
-      ],
-      "scored": true,
-      "review_required": false,
-      "deduction": 0,
-      "possible": 3
-    },
-    {
-      "rubric_id": "S138-004",
-      "severity": "critical",
-      "status": "present",
-      "requirement": "mandatory",
-      "description": "Plead facts establishing that the cheque was presented within six months from the date it was drawn or within its period of validity, whichever is earlier.",
-      "applies_when": "Every Section 138 complaint.",
-      "evidence": [
-        {
-          "start": 311,
-          "end": 320,
-          "text": "Presented",
-          "line": 8,
-          "location": "text"
         },
         {
-          "start": 176,
-          "end": 182,
-          "text": "cheque",
+          "start": 183,
+          "end": 189,
+          "text": "issued",
           "line": 5,
           "location": "text"
         }
@@ -160,11 +195,55 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
+      "possible": 3
+    },
+    {
+      "rubric_id": "S138-004",
+      "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (a)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
+      "status": "present",
+      "requirement": "mandatory",
+      "description": "Plead facts establishing that the cheque was presented within six months from the date it was drawn or within its period of validity, whichever is earlier.",
+      "applies_when": "Every Section 138 complaint.",
+      "evidence": [
+        {
+          "start": 300,
+          "end": 310,
+          "text": "02/01/2026",
+          "line": 7,
+          "location": "text"
+        },
+        {
+          "start": 324,
+          "end": 334,
+          "text": "10/01/2026",
+          "line": 8,
+          "location": "text"
+        }
+      ],
+      "scored": true,
+      "review_required": false,
+      "deduction": 0,
+      "outcome": "present",
       "possible": 3
     },
     {
       "rubric_id": "S138-005",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (b)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Plead that a written demand notice was issued to the drawer within thirty days of receiving information about cheque dishonour.",
@@ -185,21 +264,45 @@
           "location": "text"
         },
         {
-          "start": 183,
-          "end": 189,
-          "text": "issued",
-          "line": 5,
+          "start": 432,
+          "end": 436,
+          "text": "sent",
+          "line": 11,
           "location": "text"
+        },
+        {
+          "start": 407,
+          "end": 417,
+          "text": "12/01/2026",
+          "line": 10,
+          "location": "text",
+          "event": "bank_info"
+        },
+        {
+          "start": 438,
+          "end": 448,
+          "text": "15/02/2026",
+          "line": 11,
+          "location": "text",
+          "event": "notice"
         }
       ],
       "scored": true,
       "review_required": true,
       "deduction": 3,
+      "outcome": "failed",
       "possible": 3
     },
     {
       "rubric_id": "S138-006",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138 proviso (c)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Plead that the drawer failed to pay the cheque amount within fifteen days after receiving the statutory demand notice.",
@@ -223,32 +326,55 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 3
     },
     {
       "rubric_id": "S138-007",
       "severity": "critical",
-      "status": "missing",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(1)(b) and proviso, read with 138 proviso (c)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
+      },
+      "status": "present",
       "requirement": "mandatory",
       "description": "Plead facts establishing that the written complaint was filed within one month of the date on which the cause of action arose under clause (c) of the proviso to Section 138. Where it was filed later, plead sufficient cause for the delay under the proviso to Section 142(1)(b).",
       "applies_when": "Every Section 138 complaint; delayed complaints require consideration of the statutory condonation provision.",
       "evidence": [
         {
-          "start": 573,
-          "end": 579,
-          "text": "Filing",
+          "start": 586,
+          "end": 596,
+          "text": "25/02/2026",
           "line": 15,
+          "location": "text"
+        },
+        {
+          "start": 466,
+          "end": 476,
+          "text": "18/02/2026",
+          "line": 12,
           "location": "text"
         }
       ],
       "scored": true,
       "review_required": true,
       "deduction": 3,
+      "outcome": "failed",
       "possible": 3
     },
     {
       "rubric_id": "S138-008",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "142(2)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Identify the facts establishing territorial jurisdiction under Section 142(2).",
@@ -269,14 +395,26 @@
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "branch location",
+        "account or direct presentation route"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 1.5,
+      "outcome": "review",
       "possible": 3
     },
     {
       "rubric_id": "S138-009",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "146",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31"
+      },
       "status": "present",
       "requirement": "conditional",
       "description": "Where a bank return memo or slip is relied upon, identify the document and its relevant dishonour particulars.",
@@ -307,11 +445,19 @@
       "scored": true,
       "review_required": true,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "S138-010",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "145(1) and (2)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where complainant evidence is proposed by affidavit, identify the affidavit and the statutory basis for giving evidence in that form.",
@@ -319,11 +465,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "S138-011",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "present",
       "requirement": "mandatory",
       "description": "Plead that the cheque was returned unpaid for a reason covered by Section 138, namely insufficient funds in the account or an amount exceeding the arrangement made with the bank.",
@@ -340,27 +494,35 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 3
     },
     {
       "rubric_id": "S138-012",
       "severity": "critical",
+      "presence": "present",
+      "statutory_source": {
+        "kind": "rbi_circular",
+        "act": "Reserve Bank of India direction under Section 35A of the Banking Regulation Act, 1949",
+        "section": "RBI/2011-12/251, 4 November 2011, operative direction under Section 35A",
+        "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf#page=1"
+      },
       "status": "present",
       "requirement": "conditional",
       "description": "Check the RBI three-month presentment limit for covered banks and flag late or uncertain presentation for review.",
-      "applies_when": "Cheques dated on or after 1 April 2012 under the cited direction to scheduled commercial banks excluding RRBs and to local area banks. Check current directions for the relevant institution and date.",
+      "applies_when": "Instruments within the 2011 direction from 1 April 2012 or applicable later directions. Identify the bank category and the direction in force on presentation.",
       "evidence": [
         {
-          "start": 176,
-          "end": 182,
-          "text": "cheque",
-          "line": 5,
+          "start": 300,
+          "end": 310,
+          "text": "02/01/2026",
+          "line": 7,
           "location": "text"
         },
         {
-          "start": 311,
-          "end": 320,
-          "text": "Presented",
+          "start": 324,
+          "end": 334,
+          "text": "10/01/2026",
           "line": 8,
           "location": "text"
         }
@@ -368,11 +530,19 @@
       "scored": true,
       "review_required": true,
       "deduction": 0,
+      "outcome": "present",
       "possible": 3
     },
     {
       "rubric_id": "S138-013",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "141",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where the drawer is a company, firm or other association covered by Section 141, plead the entity's involvement and the statutory basis for proceeding against the relevant persons.",
@@ -380,11 +550,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "S138-014",
       "severity": "minor",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "143A",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where the complainant seeks interim compensation, state the request and keep it within the statutory ceiling.",
@@ -392,44 +570,55 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "S138-015",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "223(1)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=88"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
-      "description": "Check whether the complainant must be examined on oath when cognizance is taken, or whether affidavit evidence is relied on instead.",
+      "description": "Check the applicable examination and affidavit procedure for a Section 138 complaint.",
       "applies_when": "Where the complaint is governed by the BNSS.",
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "S138-016",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-D (Direction D)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=13"
+      },
       "status": "missing",
       "requirement": "conditional",
-      "description": "Include the synopsis in the format prescribed by the Supreme Court (paragraph 36-D), placed at the top of the file before the complaint.",
-      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39. Check the applicable High Court and District Court directions.",
-      "evidence": [
-        {
-          "start": 597,
-          "end": 603,
-          "text": "Prayer",
-          "line": 16,
-          "location": "text"
-        }
-      ],
+      "description": "Place the prescribed synopsis immediately after the index and before the formal complaint.",
+      "applies_when": "Section 138 complaints under the Supreme Court directions. Paragraph 40 required implementation by High Courts and District Courts by 1 November 2025. Check local implementation and filing date, especially for earlier matters.",
+      "evidence": [],
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "review",
       "possible": 2
     },
     {
       "rubric_id": "S138-017",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "applicability_unknown",
       "requirement": "convention",
       "description": "Ensure that any complainant affidavit corresponds to the pleaded facts and the documents relied upon.",
@@ -437,24 +626,35 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "S138-018",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "judgment",
+        "act": "Sanjabij Tari v. Kishore S. Borcar, 2025 INSC 1158 (Supreme Court, 25 September 2025)",
+        "section": "paragraph 36-A (Direction A)",
+        "url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=12"
+      },
       "status": "missing",
       "requirement": "conditional",
       "description": "Provide the accused's e-mail address, mobile number and/or WhatsApp or messaging application details at the time of filing, supported by an affidavit verifying that they pertain to the accused (paragraph 36-A).",
-      "applies_when": "Every Section 138 complaint to which the directions in paragraphs 36-37 to 36-39 of the judgment apply. Paragraph 40 sets 1 November 2025 for implementation; the judgment as summarised does not clearly confirm whether that date covers all of paragraphs 36 to 39.",
+      "applies_when": "Section 138 complaints under the Supreme Court directions. Paragraph 40 required implementation by High Courts and District Courts by 1 November 2025. Check local implementation and filing date, especially for earlier matters.",
       "evidence": [],
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "review",
       "possible": 2
     },
     {
       "rubric_id": "S138-019",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Include the court, cause title, party roles and document heading in that order.",
@@ -492,11 +692,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "S138-020",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State the relief sought in a distinct closing prayer.",
@@ -527,11 +730,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "S138-021",
       "severity": "minor",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Provide place, date, signature and the capacity of the person signing.",
@@ -562,11 +768,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 1
     },
     {
       "rubric_id": "S138-022",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Include the applicable verification or supporting affidavit and identify the declarant.",
@@ -574,15 +783,21 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     }
   ],
   "citations": [
     {
       "section": "138",
+      "act_inferred": false,
       "act": "NI",
       "status": "matched",
       "source_id": "STAT-NI-1881-S138",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+      "section_lookup": "listed",
+      "rubric_id": "S138-003",
+      "section_verified": true,
       "verification": "official_excerpt",
       "start": 47,
       "end": 92,
@@ -593,36 +808,54 @@
   ],
   "findings": [
     {
-      "rubric_id": "S138-007",
-      "severity": "critical",
+      "rubric_id": "S138-002",
+      "severity": "major",
       "category": "completeness",
       "kind": "missing",
-      "message": "Plead facts establishing that the written complaint was filed within one month of the date on which the cause of action arose under clause (c) of the proviso to Section 138. Where it was filed later, plead sufficient cause for the delay under the proviso to Section 142(1)(b).",
+      "message": "Identify the dishonoured cheque using its number, date, amount, drawer and drawee bank details. Missing drawer.",
       "span": {
-        "start": 697,
-        "end": 697,
+        "start": 286,
+        "end": 286,
         "text": "",
-        "line": 19,
+        "line": 6,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "cheque"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 234,
+        "end": 286,
+        "text": "Cheque no. 731280, INR 30,000 drawn on Example Bank.",
+        "line": 6,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "S138-016",
       "severity": "major",
       "category": "completeness",
       "kind": "missing",
-      "message": "Include the synopsis in the format prescribed by the Supreme Court (paragraph 36-D), placed at the top of the file before the complaint.",
+      "message": "Place the prescribed synopsis immediately after the index and before the formal complaint.",
       "span": {
-        "start": 697,
-        "end": 697,
+        "start": 0,
+        "end": 0,
         "text": "",
-        "line": 19,
+        "line": 1,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "before",
+        "relative_to": "cause_title"
       },
-      "review_only": true
+      "review_only": true,
+      "related_span": {
+        "start": 0,
+        "end": 30,
+        "text": "IN THE COURT OF THE MAGISTRATE",
+        "line": 1,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "S138-018",
@@ -636,7 +869,31 @@
         "text": "",
         "line": 19,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "last_line"
+      },
+      "review_only": true,
+      "related_span": {
+        "start": 679,
+        "end": 697,
+        "text": "Signature: Counsel",
+        "line": 19,
+        "location": "text"
+      }
+    },
+    {
+      "rubric_id": "S138-008",
+      "severity": "critical",
+      "category": "completeness",
+      "kind": "jurisdiction_review",
+      "message": "Confirm the territorial basis. Unverified branch location, account or direct presentation route.",
+      "span": {
+        "start": 519,
+        "end": 571,
+        "text": "Jurisdiction lies here through the payee bank branch",
+        "line": 14,
+        "location": "text"
       },
       "review_only": true
     },
@@ -675,7 +932,16 @@
         "line": 11,
         "location": "text"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 407,
+        "end": 417,
+        "text": "12/01/2026",
+        "line": 10,
+        "location": "text"
+      },
+      "elapsed_days": 34,
+      "boundary_date": "2026-02-11"
     },
     {
       "rubric_id": "S138-007",
@@ -690,7 +956,16 @@
         "line": 15,
         "location": "text"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 466,
+        "end": 476,
+        "text": "18/02/2026",
+        "line": 12,
+        "location": "text"
+      },
+      "elapsed_days": 7,
+      "boundary_date": "2026-03-06"
     }
   ]
 }

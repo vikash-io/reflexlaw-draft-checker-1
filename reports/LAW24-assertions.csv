@@ -1,0 +1,7 @@
+Case,Type,Rule,Finding,Flagged text,Control score,Altered score,TXT,DOCX,PDF
+07,legal_notice,LN-PAY-002,conflict,"INR 70,000",41.18,37.25,pass,pass,pass
+12,sec138_complaint,S138-004,negated_requirement,was never presented,63.46,51.92,pass,pass,pass
+13,sec138_complaint,S138-006,negated_requirement,paid the full cheque amount within 15 days,63.46,57.69,pass,pass,pass
+15,sec138_complaint,S138-005,incorrect_statutory_trigger,cheque date,63.46,57.69,pass,pass,pass
+22,regular_bail,BAIL-004,unsupported_claim,a confirmed diagnosis of diabetes,43.86,40.35,pass,pass,pass
+23,sec138_complaint,S138-005,notice_late,12/02/2026,63.46,57.69,pass,pass,pass

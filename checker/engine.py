@@ -5,9 +5,15 @@ import re
 from bisect import bisect_right
 from pathlib import Path
 
+from .anchors import Anchors, PARAGRAPH
+from .statutory import check_compensation, invalid_form
 from .citations import check_citations
 from .evidence import compare
+from .details import check_venue
 from .rules import RULES
+from . import body
+from .particulars import bail_route
+from .scope import cheque_demand
 from .validation import EXECUTION, validate_content
 
 WEIGHTS = {"critical": 3, "major": 2, "minor": 1}
@@ -35,6 +41,7 @@ LINKS = {
         "notice": "S138-005",
         "service": "S138-006",
         "filing": "S138-007",
+        "accrual": "S138-007",
         "presentation": "S138-004",
     },
     "regular_bail": {
@@ -43,6 +50,7 @@ LINKS = {
         "name": "BAIL-002",
         "money": "BAIL-011",
         "fir_id": "BAIL-001",
+        "fir": "BAIL-001",
         "case_id": "BAIL-001",
         "arrest": "BAIL-008",
         "custody": "BAIL-008",
@@ -61,6 +69,7 @@ def data(folder, name):
 class Report:
     def __init__(self, kind, text, locations):
         self.doc_type, self.text, self.locations = kind, text, locations
+        self.statutory_demand = kind == "legal_notice" and cheque_demand(text)
         self.lines = [0] + [m.end() for m in re.finditer("\n", text)]
         self.doc = data("rubrics", kind + ".json")
         self.rules = {r["id"]: r for r in self.doc["rubric"]}
@@ -85,11 +94,8 @@ class Report:
         }:
             key = "name"
         if (
-            self.doc_type == "legal_notice"
-            and key in {"amount", "cheque amount"}
-            and re.search(
-                r"section\s*138|negotiable instruments", self.text, re.IGNORECASE
-            )
+            self.statutory_demand
+            and key in {"amount", "cheque amount", "balance", "paid", "principal"}
         ):
             return "LN-NI-001"
         if key in {
@@ -145,11 +151,26 @@ class Report:
         self.findings.append(item)
 
     def completeness(self):
+        anchors = Anchors(self.doc["ordered_sections"], self.text)
+        content = body.body_text(self.text)
         for rid, rule in self.rules.items():
-            scope, *patterns = RULES[rid]
-            active = scope is None or re.search(
-                scope, self.text, re.IGNORECASE | re.MULTILINE
-            )
+            source = content if rid in body.BODY_RULE_IDS else self.text
+            detector = RULES[rid]
+            if callable(detector):
+                active, matches = detector(source)
+            else:
+                scope, *patterns = detector
+                active = scope is None or re.search(
+                    scope, self.text, re.IGNORECASE | re.MULTILINE
+                )
+                matches = [
+                    re.search(p, source, re.IGNORECASE | re.MULTILINE)
+                    for p in patterns
+                ]
+            missing_fields = []
+            if isinstance(matches, dict):
+                missing_fields = [field for field, match in matches.items() if not match]
+                matches = list(matches.values())
             if rid == "LN-NI-001" and not re.search(
                 r"cheque|\b138\b", self.text, re.IGNORECASE
             ):
@@ -158,36 +179,45 @@ class Report:
                 "affidavit", self.text, re.IGNORECASE
             ):
                 active = False
-            matches = [
-                re.search(p, self.text, re.IGNORECASE | re.MULTILINE) for p in patterns
-            ]
             hits = [m for m in matches if m]
-            state = "present" if all(matches) else "missing"
+            state = "present" if matches and all(matches) else "missing"
             if not active:
                 state = "applicability_unknown"
-            if rid.startswith("LN-PAY") and re.search(
-                r"section\s*138|negotiable instruments", self.text, re.IGNORECASE
-            ):
+            if rid.startswith("LN-PAY") and self.statutory_demand:
                 state = "not_applicable"
             self.results[rid] = {
                 "rubric_id": rid,
                 "severity": rule["severity"],
+                "presence": "present" if matches and all(matches) else "missing",
+                "statutory_source": rule.get("statutory_source"),
                 "status": state,
                 "requirement": rule["requirement_level"],
                 "description": rule["description"],
                 "applies_when": rule["applies_when"],
                 "evidence": [self.span(m.span()) for m in hits],
             }
+            if missing_fields:
+                self.results[rid]["missing_fields"] = missing_fields
             if state == "missing":
-                end = len(self.text.rstrip())
+                form = invalid_form(self.text) if rid == "LN-CTX-002" else None
+                if form:
+                    self.flag(
+                        rid, "invalid_demand_form", form.span(),
+                        "Check Rule 5. Use Form 3 or an invoice with a Form 4 notice.",
+                        category="completeness",
+                    )
+                    continue
+                offset, side, section, context = anchors.locate(rid)
                 self.flag(
                     rid,
                     "missing",
-                    (end, end),
-                    rule["description"],
+                    (offset, offset),
+                    rule["description"] + (" Missing " + ", ".join(missing_fields) + "." if missing_fields else ""),
                     category="completeness",
                     review=rule["requirement_level"] == "conditional",
+                    related=context,
                 )
+                self.findings[-1]["span"].update(placement=side, relative_to=section)
         # Only order explicit section headings. Narrative mentions need not be in template order.
         previous = None
         for section in self.doc["ordered_sections"]:
@@ -200,7 +230,8 @@ class Report:
                 "nonpayment": r"non.payment",
             }.get(name, name.replace("_", " "))
             match = re.search(
-                r"^[ \t]*(?:" + heading + r")\b(?=\s*[:.\-]|\s*$| of\b)",
+                rf"^[ \t]*(?:{PARAGRAPH}|(?:\d+|[ivx]+)[.)][ \t]+)?"
+                + r"(?:" + heading + r")\b(?=[ \t]*[:.–—\-]|[ \t]*$| of\b)",
                 self.text,
                 re.IGNORECASE | re.MULTILINE,
             )
@@ -229,6 +260,10 @@ class Report:
         total = lost = unresolved = 0
         for rid, row in self.results.items():
             weight = WEIGHTS[row["severity"]]
+            # Preserve the binary content check even for a rule whose legal
+            # applicability needs a person. Reconcile section/denial overrides.
+            if row["status"] in {"present", "missing"}:
+                row["presence"] = row["status"]
             issue = rid in failures or rid in pending
             row["scored"] = issue or row["status"] in {"present", "missing"}
             row["review_required"] = (
@@ -240,6 +275,11 @@ class Report:
                 weight
                 if rid in failures or (row["scored"] and row["status"] != "present")
                 else (weight / 2 if rid in pending else 0)
+            )
+            row["outcome"] = (
+                "failed" if rid in failures else
+                "review" if rid in pending else
+                row["status"]
             )
             if not row["scored"]:
                 if row["status"] == "not_applicable":
@@ -294,16 +334,32 @@ class Report:
             },
             "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
             "fidelity": "checked" if has_facts else "skipped_no_facts",
+            "completeness": {
+                state: [rid for rid, row in self.results.items() if row["presence"] == state]
+                for state in ("present", "missing")
+            },
             "rules": list(self.results.values()),
             "citations": self.citations,
             "findings": self.findings,
         }
 
 
+# Upstream skeleton identifiers. Reports and rule lookups stay canonical.
+DOCUMENT_TYPES = {
+    **{name: name for name in LINKS},
+    "sec_138_ni_act_complaint": "sec138_complaint",
+    "regular_bail_application": "regular_bail",
+}
+
+
 def evaluate(kind, text, facts=None, locations=None, warnings=None):
-    report = Report(kind, text, locations)
+    report = Report(DOCUMENT_TYPES.get(kind, kind), text, locations)
     report.completeness()
     validate_content(report)
+    check_venue(report)
+    body.check_role(report)
     check_citations(report, data("references", "statutory-sources.json")["sources"])
+    bail_route(report)
+    check_compensation(report)
     compare(report, facts)
     return report.finish(facts is not None, warnings or [])

@@ -20,7 +20,8 @@ BASE = (
     (ROOT / "tests/drafts/regular_bail_1.txt")
     .read_text()
     .replace("121/2026", "112/2026")
-    .replace("06/04", "10/04")
+    .replace("06/04/2026", "10/04/2026 at Example Jail")
+    .replace("a non-bailable offence", "robbery under Section 309(4) BNS, a non-bailable offence")
 )
 
 

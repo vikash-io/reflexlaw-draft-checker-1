@@ -1,6 +1,6 @@
 # ReflexLaw draft checker and drafting rubrics
 
-## LAW-24 quick start
+## LAW-24 quick start for version 0.5.3
 
 Use Python 3.10 or newer. Run these commands from the repository root.
 
@@ -12,7 +12,7 @@ check --type legal_notice --draft tests/drafts/legal_notice_1.txt --facts tests/
 python -m unittest discover -s tests
 ```
 
-The [checker guide](checker/README.md) explains the evidence, score and limits. See the [acceptance results](reports/LAW24.md) for six fictional drafts and their reports.
+The [checker guide](checker/README.md) explains the evidence, score and limits. See the [acceptance results](reports/LAW24.md) for six fictional drafts and their reports. The [format checks](reports/LAW24-acceptance.csv) cover their TXT, DOCX and PDF versions. The [heading comparison](reports/LAW24-heading-review.csv) records how the checker treats the upstream template titles.
 
 ## LAW-23 drafting rubrics
 
@@ -24,7 +24,7 @@ LAW-23 defines machine-readable drafting rubrics for three Indian legal document
 
 Drafting requirements change with statutes, commencement dates and case law. Storing them as validated data, with a source for each rule and an explicit verification status, keeps every legal claim traceable and lets the tests catch structural errors. It also separates what can be checked by the system from what needs a lawyer's review.
 
-## Review update, 18 December 2026
+## Review update, 20 December 2026
 
 See the [LAW-23 review](reports/LAW23_REVIEW.md) for changes since the original submission, primary text checks and outstanding questions. Each rubric now includes an ordered_sections array. The template describes expected drafting order. Confirm conditional requirements against the case and relevant filing rules.
 
@@ -52,7 +52,7 @@ Dated backups (`audit_backups/`) are kept in the working project only. They are 
 
 Each rubric is a JSON object with `document_type`, `version`, `jurisdiction` and a `rubric` array. Each rule has: `id`, `category`, `description`, `severity` (critical, major, minor), `requirement_level` (mandatory, conditional, optional, convention), `applies_when`, `statutory_source` (act, section, URL) or `basis`, `validation_guidance`, and `verification_status`.
 
-Verification statuses: `confirmed` (checked against the official primary source; none yet), `provisional` (some evidence checked, legal review pending), `to_verify` (unchecked or unsettled; advocate review needed), `recommendation` (drafting practice with no single statutory source).
+Verification statuses: `confirmed` (selected source passages checked as recorded in the log), `provisional` (some evidence checked, legal review pending), `to_verify` (unchecked or unsettled; advocate review needed), `recommendation` (drafting practice with no single statutory source).
 
 ## Setup and validation
 
@@ -68,7 +68,7 @@ On macOS, from the project root:
 
 The system `python3` with jsonschema 3.2 cannot run step 5. Use the virtual environment.
 
-In this ZIP, step 6 skips its baseline comparison against the dated backups, because the backups are not included. Two tests in step 7 are skipped, because they need the excluded skeleton JSON files.
+In this ZIP, step 6 skips its baseline comparison against the dated backups, because the backups are not included. The snapshot tests skip when upstream files are absent. To run them, set `DEVA_DRAFTING_ROOT` to a checkout of the pinned drafting-documents revision before step 7. A supplied checkout with missing or changed templates fails validation.
 
 ## Skeleton integration
 
@@ -78,8 +78,8 @@ Deva's skeletons are in a separate public repository (`DEVA266/drafting-document
 
 1. `integration/skeleton-snapshot/MANIFEST.json`: the upstream path and SHA-256 checksum for each of the 11 files.
 2. `integration/skeleton-snapshot/README.md`: the exclusion notice and licence status.
-3. `integration/skeleton-rule-mapping.json`: the mapping of each rule to skeleton sections, with observed coverage, conflicts and requested upstream changes. It has its own index of skeleton sections, so its checks run without the JSON files. Its file paths point to the excluded local copy and resolve only in the working project.
-4. `integration/SKELETON_COMPATIBILITY_REPORT.md`: the findings. Requested changes to Deva's files are pending upstream, not completed.
+3. `integration/skeleton-rule-mapping.json`: the rule mappings and separate indexes for ordered sections and accompanying filings. Structural checks work offline. Wording checks read the actual templates.
+4. `integration/SKELETON_COMPATIBILITY_REPORT.md`: the current ratings and suggested changes. Run `python tests/mapping_report.py` after editing the mapping to refresh its counts and this report.
 
 A skeleton `required` field does not make content legally compulsory.
 
@@ -89,9 +89,10 @@ Every source has a unique ID (for example `STAT-NI-1881-S138`, `CASE-SC-2025-SAN
 
 ## Current limitations
 
-- Seven entries have targeted official text checks. The remaining entries include secondary reports and material requiring review.
-- Rules have been reclassified from `confirmed` to `provisional`. Review this before relying on the statuses.
+- The registry records 34 primary sources with official passages checked directly. The remaining entries include secondary reports and material requiring review.
+- Thirty-eight rules have passage-level source checks and 33 are drafting recommendations. See the [verification log](references/source-verification-log.md).
+- Rules overlap 126 of the 128 required sections in the 11 templates. The greeting and office-copy statement have unscored review instructions.
 - The 11 skeleton JSON files are excluded because Deva's repository has no licence file. Permission to redistribute them has not been obtained. The local copy in the working project should be deleted if permission is refused.
-- The skeleton findings are pending upstream changes that only Deva can make.
+- The compatibility report lists suggested changes. No upstream changes were submitted.
 - LAW-24 provides heuristic screening. A high score cannot certify a draft.
 - Advocate review has not taken place.

@@ -1,7 +1,7 @@
 {
   "doc_type": "regular_bail_application",
   "display_name": "Regular Bail Application",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "scope_note": "Sources used by, or referenced in, the rubric and skeleton work for this document type. Each source ID is unique within this file. The same statute may appear in more than one catalogue when more than one document type relies on it; references/references.json holds one entry per ID.",
   "source_type_legend": {
     "primary": "Statute, rule, notification, RBI direction or judgment",
@@ -15,11 +15,12 @@
     "reproduction_only": "Read from a third-party reproduction, not the official text.",
     "secondary_only": "Described only in secondary commentary or news coverage.",
     "identified_only": "Named in audit notes; no source was located or read.",
-    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
+    "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
   "counts": {
-    "total": 29,
-    "primary": 12,
+    "total": 32,
+    "primary": 15,
     "secondary": 12,
     "sample": 5
   },
@@ -32,21 +33,19 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "478 (bailable offences; Explanation; 478(2))",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546563",
-      "additional_urls": [
-        "https://indiacode.gov.in/handle/123456789/496550"
-      ],
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161",
+      "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
         "BAIL-014",
         "BAIL-020"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Two different URLs are used in the rubric for s.478 (546563 for BAIL-020; 496550 for BAIL-003 and BAIL-014). Which is the section-level page is not verified."
+      "notes_and_limitations": "Section 478. Bailable classification, readiness to furnish bail, indigence and prior attendance default in the same case."
     },
     {
       "source_id": "STAT-BNSS-2023-S479",
@@ -56,17 +55,19 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "479 (one-half and one-third thresholds; exceptions)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546564",
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
+      ],
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-019"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Thresholds read from multiple secondary sources and a reproduction. Not read in official text."
+      "notes_and_limitations": "Section 479(1)–(3). Custody fractions, exclusions, multiple matters, reasons for continued detention and jail superintendent duty."
     },
     {
       "source_id": "STAT-BNSS-2023-S480",
@@ -76,12 +77,12 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "480(1) (including (i), (ii) and provisos), 480(3)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546565",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162",
       "additional_urls": [
-        "https://indiacode.gov.in/handle/123456789/496550"
+        "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=163"
       ],
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
@@ -90,9 +91,9 @@
         "BAIL-014",
         "BAIL-015"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Clauses (a) to (c) of s.480(3) not verified. The proviso ordinal for the Public Prosecutor requirement (BAIL-006) is not verified."
+      "notes_and_limitations": "Section 480(1) and (3). Check forum, restrictions, exceptions, the fourth proviso on prosecutor hearing and the conditions in clauses (a)–(c)."
     },
     {
       "source_id": "STAT-BNSS-2023-S483",
@@ -102,23 +103,22 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "483(1) (including 483(1)(a), first and second provisos), 483(2)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546566",
-      "additional_urls": [
-        "https://indiacode.gov.in/handle/123456789/496550"
-      ],
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
+      "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
         "BAIL-007",
         "BAIL-010",
+        "BAIL-014",
         "BAIL-017",
         "BAIL-018"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Proviso numbering not verified against official text. Fifteen-day notice period (BAIL-017) taken from a reproduction."
+      "notes_and_limitations": "Section 483(1)(a), both notice provisos and (2). Higher court discretion, prosecutor notice and informant presence."
     },
     {
       "source_id": "STAT-BNSS-2023-S484",
@@ -128,17 +128,17 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "484(1), 484(2)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546567",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
       "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-011"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read."
+      "notes_and_limitations": "Section 484(1)–(2). Case circumstances, prohibition on excessive amounts and power to reduce bail."
     },
     {
       "source_id": "STAT-BNSS-2023-S485",
@@ -148,17 +148,17 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "485",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546568",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
       "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-012"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read."
+      "notes_and_limitations": "Section 485. Execution, attendance, conditions and verification of sureties."
     },
     {
       "source_id": "STAT-BNSS-2023-S486",
@@ -186,17 +186,17 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "531(2)(a) (savings); 531(3) not relied on",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546613",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174",
       "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "Repeal and savings for pre-1 July 2024 proceedings.",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-016"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "High Court decisions differ on which code governs a bail application filed after 1 July 2024 in an earlier case. No Supreme Court ruling located."
+      "notes_and_limitations": "Section 531(2)(a). Pending proceedings continue under the saved Code."
     },
     {
       "source_id": "STAT-BNS-2023-S65-S70-2",
@@ -206,8 +206,10 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nyaya Sanhita, 2023",
       "section_or_paragraph": "65, 70(2)",
-      "source_url": null,
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=38",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=39"
+      ],
       "publication_or_judgment_date": "2023",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
@@ -215,29 +217,32 @@
         "BAIL-017",
         "BAIL-018"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Named in rubric rule text as the offences triggering the s.483 notice and informant provisions. Not separately registered in the rubric statutory_source fields."
+      "notes_and_limitations": "Sections 65 and 70(2) identify the offences referenced by section 483 BNSS. Use section 483 for the notice and attendance requirements."
     },
     {
       "source_id": "STAT-CRPC-1973",
-      "title": "Code of Criminal Procedure, 1973 — Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
+      "title": "Code of Criminal Procedure, 1973 — sections 436, 437 and 439 for saved bail matters",
       "source_category": "statute",
       "document_type": "regular_bail_application",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Code of Criminal Procedure, 1973",
-      "section_or_paragraph": "Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
-      "source_url": null,
-      "additional_urls": null,
+      "section_or_paragraph": "436, 437 and 439 for saved bail matters",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=152",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=153",
+        "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=155"
+      ],
       "publication_or_judgment_date": "1973",
       "amendment_or_commencement_date": "Replaced by BNSS 2023 from 1 July 2024 (subject to savings in s.531).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "BAIL-016"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": true,
-      "notes_and_limitations": "Mentioned in BAIL-016 and in skeleton labels. Section correspondences are not verified."
+      "notes_and_limitations": "Sections 436 and 437 on bail routes, read with section 439 on Sessions and High Court powers."
     },
     {
       "source_id": "CASE-SC-2026-NARAYAN-UNVERIFIED",
@@ -274,6 +279,66 @@
       "verification_status": "identified_only",
       "skeleton_reference_only": false,
       "notes_and_limitations": "Known only from a LiveLaw news article. Not cited in any rubric. Case name, number and text not located."
+    },
+    {
+      "source_id": "CASE-SC-2024-PRISONS-479",
+      "title": "In Re Inhuman Conditions in 1382 Prisons",
+      "source_category": "case_law",
+      "document_type": "regular_bail_application",
+      "issuing_authority": "Supreme Court of India",
+      "act_or_case_name": "In Re Inhuman Conditions in 1382 Prisons",
+      "publication_or_judgment_date": "2024-11-19",
+      "amendment_or_commencement_date": null,
+      "source_type": "primary",
+      "skeleton_reference_only": false,
+      "source_url": "https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf#page=7",
+      "additional_urls": null,
+      "section_or_paragraph": "5",
+      "verification_status": "official_excerpt",
+      "notes_and_limitations": "Paragraph 5. Section 479 extends to pending undertrials regardless of registration before commencement.",
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ]
+    },
+    {
+      "source_id": "CASE-SC-2026-PARVINDER",
+      "title": "Parvinder Singh v. Directorate of Enforcement",
+      "source_category": "case_law",
+      "document_type": "regular_bail_application",
+      "issuing_authority": "Supreme Court of India",
+      "act_or_case_name": "Parvinder Singh v. Directorate of Enforcement",
+      "publication_or_judgment_date": "2026-05-19",
+      "amendment_or_commencement_date": null,
+      "source_type": "primary",
+      "skeleton_reference_only": false,
+      "source_url": "https://api.sci.gov.in/supremecourt/2025/44465/44465_2025_5_1501_71414_Judgement_19-May-2026.pdf#page=17",
+      "additional_urls": null,
+      "section_or_paragraph": "28–29",
+      "verification_status": "official_excerpt",
+      "notes_and_limitations": "Paragraphs 28–29 discuss continuity under section 531 in a PMLA case. Assess the particular proceeding. This decision does not resolve every fresh bail application.",
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ]
+    },
+    {
+      "source_id": "NOTIF-BNSS-SO-848E",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — S.O. 848(E) of 23 February 2024",
+      "source_category": "notification",
+      "document_type": "regular_bail_application",
+      "issuing_authority": "Central Government",
+      "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "publication_or_judgment_date": "2023",
+      "amendment_or_commencement_date": null,
+      "source_type": "primary",
+      "skeleton_reference_only": false,
+      "source_url": "https://egazette.gov.in/WriteReadData/2024/252354.pdf#page=2",
+      "additional_urls": null,
+      "section_or_paragraph": "S.O. 848(E) of 23 February 2024",
+      "verification_status": "official_excerpt",
+      "notes_and_limitations": "Commencement on 1 July 2024 subject to the specified First Schedule entry exception.",
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ]
     },
     {
       "source_id": "SEC-BAIL-001",

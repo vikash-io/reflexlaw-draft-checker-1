@@ -1,6 +1,6 @@
 {
   "document_type": "legal_notice",
-  "version": "1.6.0",
+  "version": "1.6.3",
   "jurisdiction": "India",
   "notes": [
     "A Section 138 demand notice is checked by LN-NI-001, not by the LN-PAY rules. The later complaint is checked by sec138_complaint.json.",
@@ -16,7 +16,7 @@
       "applies_when": "General drafting practice for legal notices.",
       "statutory_source": null,
       "verification_status": "recommendation",
-      "validation_guidance": "Check that sender and recipient identities are distinguishable and that the notice contains sufficient address or contact details for its intended delivery. Where a party is a company, firm or other legal entity, verify its correct legal name and relevant identifying particulars."
+      "validation_guidance": "Check that sender and recipient identities are distinguishable and that the notice contains sufficient address or contact details for its intended delivery. Where a party is a company, firm or other legal entity, verify its correct legal name and relevant identifying particulars. When a representative issues the notice, identify the client, the capacity of the representative and whose instructions are relied on. Verify this against the record. Do not assume a mandate or require a particular greeting."
     },
     {
       "id": "LN-GEN-002",
@@ -27,7 +27,7 @@
       "applies_when": "General drafting practice for legal notices.",
       "statutory_source": null,
       "verification_status": "recommendation",
-      "validation_guidance": "Check that relevant events, dates, parties and transactions are identifiable and internally consistent. Verify factual statements against the supplied instructions and supporting documents. Flag unsupported allegations, invented facts and material contradictions."
+      "validation_guidance": "Check that relevant events, dates, parties and transactions are identifiable and internally consistent. Verify factual statements against the supplied instructions and supporting documents. Flag unsupported allegations, invented facts and material contradictions. Use the selected notice variant to check material events and their consequences. Verify any performance, defaults, prior complaints, publication, denials and harm against instructions. Request missing details instead of supplying them. See the variant checks in the skeleton mapping."
     },
     {
       "id": "LN-GEN-003",
@@ -142,17 +142,17 @@
       "statutory_source": {
         "kind": "statute",
         "act": "Code of Civil Procedure, 1908",
-        "section": "80(1)",
-        "url": "https://indiacode.gov.in/handle/123456789/527445"
+        "section": "80(1) and 80(3)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check that the notice states the cause of action, the plaintiff's name, description and place of residence, and the relief claimed. Check that it is delivered to or left at the office of the appropriate authority specified in Section 80(1). Under Section 80(3), a suit is not to be dismissed merely for an error or defect in the notice if the plaintiff was identifiable, the notice was properly delivered or left, and the cause of action and relief were substantially indicated; treat this as a safeguard, not a drafting standard. See LN-CPC-002 for the waiting period and LN-CPC-003 for urgent relief."
     },
     {
       "id": "LN-CPC-002",
       "category": "statutory_compliance",
       "notice_subtype": "statutory_s80",
-      "description": "Where Section 80(1) CPC applies, do not threaten or plan to institute the suit before two months have expired after the notice is delivered to, or left at the office of, the appropriate authority.",
+      "description": "Where Section 80(1) CPC applies, check that the planned suit date respects the two-month waiting period after delivery to the correct recipient or leaving notice at the prescribed office.",
       "severity": "critical",
       "requirement_level": "conditional",
       "applies_when": "A proposed suit against the Government, or against a public officer for an act purporting to be done in official capacity, where no leave under Section 80(2) is sought.",
@@ -160,10 +160,10 @@
         "kind": "statute",
         "act": "Code of Civil Procedure, 1908",
         "section": "80(1)",
-        "url": "https://indiacode.gov.in/handle/123456789/527445"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check that any suit date stated in the notice falls after two months from delivery, not from the date of the notice. The plaint must later state that the notice was delivered or left."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check that any suit date stated in the notice falls after two months from delivery or leaving the notice at the proper office, not from the date of the notice. The plaint must later state that the notice was delivered or left."
     },
     {
       "id": "LN-CPC-003",
@@ -177,9 +177,9 @@
         "kind": "statute",
         "act": "Code of Civil Procedure, 1908",
         "section": "80(2)",
-        "url": "https://indiacode.gov.in/handle/123456789/527445"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=62"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Leave of the court is required. The court cannot grant relief, interim or otherwise, without giving the Government or officer a reasonable opportunity to show cause, and must return the plaint if it finds no urgent relief is needed. Do not treat urgency alone as dispensing with notice."
     },
     {
@@ -218,10 +218,10 @@
         "kind": "statute",
         "act": "Interest Act, 1978",
         "section": "3, including 3(3)(a)",
-        "url": "https://indiacode.gov.in/handle/123456789/526600"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=4"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check the stated rate, period, calculation and supporting agreement or legal basis. Section 3 concerns the court's power to award interest in specified proceedings; it is discretionary and does not create an automatic entitlement to interest in every payment demand. Section 3(3)(a) excludes debts on which interest is payable as of right under an agreement, and debts on which an express agreement bars interest; contractual interest is governed by the agreement. Where there is no written instrument fixing a payment date, interest under Section 3(1)(b) can run only from the date mentioned in a written notice that interest will be claimed, so check that the notice says so. Where contractual damages or stipulated penalties are claimed, assess the relevance of Sections 73 and 74 of the Indian Contract Act, 1872. Check whether the claim is legally recoverable and avoid treating a contractual penalty as automatically recoverable in full."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check the stated rate, period, calculation and supporting agreement or legal basis. Section 3 concerns the court's power to award interest in specified proceedings; it is discretionary and does not create an automatic entitlement to interest in every payment demand. Section 3(3)(a) excludes debts on which interest is payable as of right under an agreement, and debts on which an express agreement bars interest; contractual interest is governed by the agreement. Where there is no written instrument fixing a payment date, interest under Section 3(1)(b) can run only from the date mentioned in a written notice that interest will be claimed, so check that the notice says so. Where contractual damages or stipulated penalties are claimed, assess the relevance of Sections 73 and 74 of the Indian Contract Act, 1872. Check whether the claim is legally recoverable and avoid treating a contractual penalty as automatically recoverable in full. For a debt payable at a certain time under a written instrument, check the period from the due date. The section 3(1) period ends at institution of proceedings or earlier repayment of the debt or damages. Check the statutory current rate ceiling and separate any contractual entitlement."
     },
     {
       "id": "LN-PAY-004",
@@ -247,9 +247,9 @@
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "138, proviso (b) and (c)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check that the written demand is made by the payee or holder in due course for payment of the said cheque amount and is issued within thirty days of receiving information from the bank about dishonour. Check the statutory fifteen-day period for payment from receipt of the notice. Verify the cheque particulars, dishonour information, dates, drawer identity and amount against the supplied records. Do not treat an ordinary payment-recovery notice as automatically satisfying Section 138. Flag any uncertainty about service, receipt, statutory timelines or the legal sufficiency of the demand for legal review."
     },
     {
@@ -275,10 +275,10 @@
         "kind": "statute",
         "act": "Transfer of Property Act, 1882",
         "section": "106",
-        "url": "https://indiacode.gov.in/handle/123456789/535285"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=38"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "First check the lease and any applicable State rent law: Section 106 applies only in the absence of a contract or local law or usage to the contrary. Where it applies, the period is six months for agricultural or manufacturing leases and fifteen days for any other purpose, running from receipt of the notice. The notice must be in writing, signed by or on behalf of the person giving it, and served in a manner Section 106(4) allows. Under Section 106(3) a short period does not by itself invalidate the notice if the suit is filed after the full period has expired. Identify and cite the relevant State law; none has been checked for this rubric."
+      "verification_status": "confirmed",
+      "validation_guidance": "First check the lease and any applicable State rent law: Section 106 applies only in the absence of a contract or local law or usage to the contrary. Where it applies, the period is six months for agricultural or manufacturing leases and fifteen days for any other purpose, running from receipt of the notice. The notice must be in writing, signed by or on behalf of the person giving it, and served in a manner Section 106(4) allows. Under Section 106(3) a short period does not by itself invalidate the notice if the suit is filed after the full period has expired. Identify and cite the relevant State law; none has been checked for this rubric. For section 106(4), check post, personal tender or delivery, or delivery to family or servants at the residence. Check conspicuous affixation on the property only if tender or delivery is impracticable."
     },
     {
       "id": "LN-CTX-002",
@@ -291,26 +291,26 @@
         "kind": "statute",
         "act": "Insolvency and Bankruptcy Code, 2016",
         "section": "8, read with rule 5 of the Insolvency and Bankruptcy (Application to Adjudicating Authority) Rules, 2016",
-        "url": "https://indiacode.gov.in/handle/123456789/544088"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=27"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check that the creditor delivers either a demand notice in Form 3 or a copy of an invoice with a notice in Form 4. Within ten days of receipt, the corporate debtor must bring to the creditor's notice any dispute or pending suit or arbitration, or payment of the debt. Check delivery by a mode rule 5(2) permits. Do not apply this rule to financial creditors or to debtors that are not corporate persons."
+      "verification_status": "confirmed",
+      "validation_guidance": "On default, check for Form 3 or an invoice accompanied by Form 4. Check delivery at the registered office by hand, registered post or speed post with acknowledgement due, or electronic mail to a whole-time director, designated partner or key managerial personnel. Check filing of a copy with an information utility, if any. The debtor has ten days from receipt to notify payment or a dispute, including any related suit or arbitration filed before receipt. Do not apply the operational-creditor procedure to financial creditors. For a payment response under section 8(2)(b), check the attested transfer record or record of cheque encashment. Check the edition of the forms applicable on service and the evidence of payment or pre-existing dispute. A lapse of ten days alone does not establish admission of an insolvency application."
     },
     {
       "id": "LN-CTX-003",
       "category": "msme_delayed_payment",
-      "description": "Where the sender is a micro or small enterprise supplier, calculate the due date and statutory interest under the MSMED Act.",
+      "description": "For a qualifying supplier, identify the payment deadline and delayed-payment interest under the MSMED Act.",
       "severity": "major",
       "requirement_level": "conditional",
       "applies_when": "Payment claims by a supplier, as defined in Section 2(n) of the MSMED Act, against a buyer of its goods or services.",
       "statutory_source": {
         "kind": "statute",
         "act": "Micro, Small and Medium Enterprises Development Act, 2006",
-        "section": "15, read with 2(b), 2(n) and 16",
-        "url": "https://indiacode.gov.in/handle/123456789/547287"
+        "section": "15, read with 2(b), 2(n), 8, 15A and 16",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=11"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Payment is due on or before the date agreed in writing, which may not be more than forty-five days from acceptance or deemed acceptance. With no written agreement, it is due before the appointed day, which is the day after fifteen days from acceptance or deemed acceptance. Do not state that buyers always have forty-five days. Under Section 16, late payment carries compound interest with monthly rests at three times the bank rate notified by the Reserve Bank. Check that the sender is a micro or small enterprise that has filed the required memorandum; medium enterprises are not within Section 2(n) as such, but verify this against the amended definitions. Section 2 of the MSMED (Amendment) Act, 2026 (Act No. 16 of 2026) amends the definitions; secondary reports say it is in force from 15 October 2026. Check Sections 2(b) and 2(n) against the amended official text before relying on this rule. Section 15A, inserted by Section 7 of the 2026 Act, requires Central Public Sector Enterprises to settle MSME invoices through TReDS. Secondary reports say it is in force from 15 October 2026 under notification S.O. 5575(E) of 12 October 2026. On the reports read, it is not a rule for private buyers. Reports differ on whether the 2026 Act amends Section 16 or the interest provisions: the Act's text read in a secondary source amends Section 14. Verify the official text before stating that Sections 15 and 16 are unchanged. The Act and notification have not been read in official form."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check section 2(n) including its listed entities, the micro or small classification, memorandum and relevant supply dates. Medium status alone does not establish eligibility. Section 8 provides for voluntary registration. Verify the actual supplier record. Under section 2(b), use delivery or performance unless a written objection within fifteen days shifts acceptance to the day the supplier resolves it. Without a written payment date, pay before the appointed day immediately following the fifteen-day period from acceptance or deemed acceptance. A date agreed in writing cannot exceed forty-five days from that acceptance. Section 16 interest starts on the appointed day or the day after the agreed date, as applicable, at three times the RBI bank rate, compounded monthly. Check applicable rates and dates. Separately review section 15A for central public sector enterprises and any other notified buyers. Do not apply that settlement mechanism to every buyer. For section 15A, distinguish the invoice settlement route through an RBI-authorised trade receivables discounting platform from the narrower supplier definition for delayed-payment interest. Confirm applicable rules and notifications."
     },
     {
       "id": "LN-CTX-004",
@@ -323,10 +323,10 @@
         "kind": "statute",
         "act": "Arbitration and Conciliation Act, 1996",
         "section": "21",
-        "url": "https://indiacode.gov.in/handle/123456789/520627"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content#page=17"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check that the notice identifies the dispute and the arbitration agreement and requests reference to arbitration. Unless the parties agree otherwise, proceedings commence on the date the respondent receives the request, so check the receipt date. Check the agreement for its own notice or appointment procedure."
+      "verification_status": "confirmed",
+      "validation_guidance": "Identify the agreement and dispute. Look for a request to refer that dispute to arbitration. Unless the parties agree otherwise, use the date the respondent receives the request, not the issue date. Check any agreed notice procedure separately."
     },
     {
       "id": "LN-FMT-003",

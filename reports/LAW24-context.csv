@@ -1,0 +1,7 @@
+Case,Type,Rule,Finding,Flagged text,Control score,Altered score,TXT,DOCX,PDF
+01-demand,sec138_complaint,S138-005,negated_requirement,No demand notice was sent,63.46,57.69,pass,pass,pass
+02-jurisdiction,sec138_complaint,S138-008,negated_requirement,has no jurisdiction,63.46,57.69,pass,pass,pass
+03-dispatch,sec138_complaint,S138-005,notice_late,12/02/2026,63.46,57.69,pass,pass,pass
+04-citation,sec138_complaint,S138-005,incorrect_statutory_period,two months,63.46,57.69,pass,pass,pass
+05-balance,legal_notice,LN-PAY-002,conflict,"INR 70,000",45.1,41.18,pass,pass,pass
+06-fidelity,regular_bail,BAIL-004,unsupported_claim,his mother is hospitalised,43.86,40.35,pass,pass,pass

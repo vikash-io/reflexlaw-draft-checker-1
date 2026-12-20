@@ -3,23 +3,23 @@
   "ingestion_warnings": [],
   "partial_extraction": false,
   "document_type": "legal_notice",
-  "rubric_version": "1.6.0",
-  "overall_score": 37.25,
+  "rubric_version": "1.6.3",
+  "overall_score": 29.41,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 25,
-    "deducted": 6,
+    "deducted": 10,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 14,
-    "automated_score": 76.0,
+    "automated_score": 60.0,
     "coverage_percent": 56.0,
     "weighted_coverage_percent": 49.02,
-    "earned": 19,
+    "earned": 15,
     "overall_possible": 51,
     "unassessed_weight": 26,
     "unresolved_rule_ids": [
@@ -40,48 +40,95 @@
   },
   "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "checked",
+  "completeness": {
+    "present": [
+      "LN-GEN-002",
+      "LN-GEN-003",
+      "LN-GEN-004",
+      "LN-GEN-005",
+      "LN-GEN-006",
+      "LN-GEN-007",
+      "LN-FMT-001",
+      "LN-FMT-002",
+      "LN-PAY-001",
+      "LN-PAY-002",
+      "LN-FMT-003"
+    ],
+    "missing": [
+      "LN-GEN-001",
+      "LN-GEN-008",
+      "LN-GEN-009",
+      "LN-CPC-001",
+      "LN-CPC-002",
+      "LN-CPC-003",
+      "LN-PAY-003",
+      "LN-PAY-004",
+      "LN-NI-001",
+      "LN-SERVICE-001",
+      "LN-CTX-001",
+      "LN-CTX-002",
+      "LN-CTX-003",
+      "LN-CTX-004"
+    ]
+  },
   "rules": [
     {
       "rubric_id": "LN-GEN-001",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Clearly identify the sender and recipient using their names and sufficient identifying or contact details.",
       "applies_when": "General drafting practice for legal notices.",
       "evidence": [
         {
-          "start": 43,
-          "end": 47,
-          "text": "From",
+          "start": 49,
+          "end": 61,
+          "text": "Mira Example",
           "line": 3,
           "location": "text"
         },
         {
-          "start": 62,
-          "end": 64,
-          "text": "To",
+          "start": 66,
+          "end": 79,
+          "text": "Nilan Example",
           "line": 4,
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "sender address or contact",
+        "recipient address or contact"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-002",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Present the material facts supporting the sender's claim in a coherent and understandable sequence.",
       "applies_when": "General drafting practice for legal notices.",
       "evidence": [
         {
-          "start": 101,
-          "end": 108,
-          "text": "invoice",
-          "line": 5,
+          "start": 183,
+          "end": 189,
+          "text": "issued",
+          "line": 6,
+          "location": "text"
+        },
+        {
+          "start": 131,
+          "end": 140,
+          "text": "agreement",
+          "line": 6,
           "location": "text"
         },
         {
@@ -95,11 +142,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-003",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Clearly state the demand, relief or action expected from the recipient.",
@@ -123,21 +173,24 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-004",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Identify the relevant legal basis for the claim and ensure that statutory provisions and legal propositions are accurately stated.",
       "applies_when": "Where the notice relies on a statute, contract, legal duty or other enforceable right.",
       "evidence": [
         {
-          "start": 121,
-          "end": 126,
-          "text": "Under",
-          "line": 6,
+          "start": 288,
+          "end": 306,
+          "text": "Breach of contract",
+          "line": 10,
           "location": "text"
         },
         {
@@ -151,20 +204,23 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-005",
       "severity": "minor",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Organise the notice into a logical sequence covering the parties, relevant facts, legal basis, demand and consequences of non-compliance where appropriate.",
       "applies_when": "General drafting practice for legal notices.",
       "evidence": [
         {
-          "start": 353,
-          "end": 364,
-          "text": "Consequence",
+          "start": 367,
+          "end": 374,
+          "text": "Failing",
           "line": 12,
           "location": "text"
         }
@@ -172,11 +228,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 1
     },
     {
       "rubric_id": "LN-GEN-006",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "conditional",
       "description": "Specify a clear and legally appropriate period for compliance where a response or action is demanded within a stated period.",
@@ -193,34 +252,37 @@
       "scored": true,
       "review_required": true,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-007",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Identify the date of the notice and provide appropriate sender authentication and delivery details.",
       "applies_when": "General drafting practice for notices that are issued and served.",
       "evidence": [
         {
-          "start": 141,
-          "end": 146,
-          "text": "dated",
-          "line": 6,
+          "start": 427,
+          "end": 443,
+          "text": "Date: 10/03/2026",
+          "line": 14,
           "location": "text"
         },
         {
           "start": 444,
-          "end": 453,
-          "text": "Signature",
+          "end": 463,
+          "text": "Signature: Advocate",
           "line": 15,
           "location": "text"
         },
         {
-          "start": 38,
+          "start": 27,
           "end": 42,
-          "text": "post",
+          "text": "registered post",
           "line": 2,
           "location": "text"
         }
@@ -228,11 +290,14 @@
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "LN-GEN-008",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Determine whether verification, an affidavit, supporting documents or another prescribed formality is required by the applicable law or procedure.",
@@ -240,11 +305,14 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-GEN-009",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Check relevant limitation periods and statutory deadlines connected with the underlying claim and proposed legal action.",
@@ -260,11 +328,14 @@
       ],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-FMT-001",
       "severity": "minor",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State a reference number and the mode of delivery on the notice.",
@@ -288,11 +359,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 1
     },
     {
       "rubric_id": "LN-FMT-002",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State the period within which the recipient must comply with the demand.",
@@ -300,8 +374,8 @@
       "evidence": [
         {
           "start": 337,
-          "end": 346,
-          "text": "within 15",
+          "end": 351,
+          "text": "within 15 days",
           "line": 11,
           "location": "text"
         }
@@ -309,11 +383,19 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-CPC-001",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(1) and 80(3)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where Section 80 CPC applies, include the prescribed particulars in the written notice before institution of the relevant suit.",
@@ -329,23 +411,39 @@
       ],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-CPC-002",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(1)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
-      "description": "Where Section 80(1) CPC applies, do not threaten or plan to institute the suit before two months have expired after the notice is delivered to, or left at the office of, the appropriate authority.",
+      "description": "Where Section 80(1) CPC applies, check that the planned suit date respects the two-month waiting period after delivery to the correct recipient or leaving notice at the prescribed office.",
       "applies_when": "A proposed suit against the Government, or against a public officer for an act purporting to be done in official capacity, where no leave under Section 80(2) is sought.",
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-CPC-003",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Code of Civil Procedure, 1908",
+        "section": "80(2)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=62"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where urgent or immediate relief is needed against the Government or a public officer, consider whether leave of the court should be sought to sue without a Section 80(1) notice.",
@@ -353,11 +451,14 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-PAY-001",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Identify the underlying transaction or legal basis for the payment claim and state the material particulars supporting the alleged debt.",
@@ -372,8 +473,8 @@
         },
         {
           "start": 202,
-          "end": 205,
-          "text": "INR",
+          "end": 212,
+          "text": "INR 50,000",
           "line": 7,
           "location": "text"
         }
@@ -381,11 +482,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "LN-PAY-002",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State the amount claimed and provide a sufficiently clear breakdown of principal, payments received, outstanding balance and separately claimed charges.",
@@ -416,11 +520,19 @@
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "LN-PAY-003",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Interest Act, 1978",
+        "section": "3, including 3(3)(a)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=4"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Identify the contractual or legal basis and calculation period for any interest or additional damages claimed.",
@@ -443,66 +555,69 @@
       ],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-PAY-004",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Specify the manner in which payment is requested and the consequences of non-payment where legally appropriate.",
       "applies_when": "Payment-recovery notices demanding payment of an outstanding amount. Not applicable where the notice is a Section 138 Negotiable Instruments Act demand notice; see LN-NI-001.",
       "evidence": [
         {
-          "start": 328,
+          "start": 323,
           "end": 336,
-          "text": "transfer",
+          "text": "bank transfer",
           "line": 11,
           "location": "text"
         },
         {
-          "start": 367,
-          "end": 374,
-          "text": "Failing",
+          "start": 353,
+          "end": 401,
+          "text": "Consequences: Failing payment, legal proceedings",
           "line": 12,
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "demand amount",
+        "payment recipient"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "LN-NI-001",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Negotiable Instruments Act, 1881",
+        "section": "138, proviso (b) and (c)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where the notice is a statutory demand notice under Section 138 of the Negotiable Instruments Act, 1881, verify the statutory demand and time requirements separately from ordinary payment-recovery notices.",
       "applies_when": "A notice issued by a payee or holder in due course to a cheque drawer following dishonour, for the purpose of invoking Section 138 of the Negotiable Instruments Act, 1881.",
-      "evidence": [
-        {
-          "start": 308,
-          "end": 314,
-          "text": "Demand",
-          "line": 11,
-          "location": "text"
-        },
-        {
-          "start": 344,
-          "end": 351,
-          "text": "15 days",
-          "line": 11,
-          "location": "text"
-        }
-      ],
+      "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-SERVICE-001",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "missing",
       "requirement": "conditional",
       "description": "Use an appropriate mode of service and retain evidence of dispatch and delivery where service is legally relevant.",
@@ -511,11 +626,19 @@
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "review",
       "possible": 2
     },
     {
       "rubric_id": "LN-CTX-001",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Transfer of Property Act, 1882",
+        "section": "106",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=38"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where the notice terminates a lease, give the notice period required by the contract, local law or Section 106 of the Transfer of Property Act.",
@@ -531,11 +654,19 @@
       ],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-CTX-002",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Insolvency and Bankruptcy Code, 2016",
+        "section": "8, read with rule 5 of the Insolvency and Bankruptcy (Application to Adjudicating Authority) Rules, 2016",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=27"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where an operational creditor issues a demand notice to a corporate debtor, use the prescribed form and state the debt in default.",
@@ -543,23 +674,39 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-CTX-003",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+        "section": "15, read with 2(b), 2(n), 8, 15A and 16",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=11"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
-      "description": "Where the sender is a micro or small enterprise supplier, calculate the due date and statutory interest under the MSMED Act.",
+      "description": "For a qualifying supplier, identify the payment deadline and delayed-payment interest under the MSMED Act.",
       "applies_when": "Payment claims by a supplier, as defined in Section 2(n) of the MSMED Act, against a buyer of its goods or services.",
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-CTX-004",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Arbitration and Conciliation Act, 1996",
+        "section": "21",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content#page=17"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where the notice invokes arbitration, make a clear request that the identified dispute be referred to arbitration.",
@@ -567,11 +714,14 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "LN-FMT-003",
       "severity": "minor",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Identify the notice and give a subject summarising the transaction or grievance.",
@@ -595,11 +745,62 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 1
     }
   ],
   "citations": [],
   "findings": [
+    {
+      "rubric_id": "LN-GEN-001",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Clearly identify the sender and recipient using their names and sufficient identifying or contact details. Missing sender address or contact, recipient address or contact.",
+      "span": {
+        "start": 61,
+        "end": 61,
+        "text": "",
+        "line": 3,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "parties"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 43,
+        "end": 61,
+        "text": "From: Mira Example",
+        "line": 3,
+        "location": "text"
+      }
+    },
+    {
+      "rubric_id": "LN-PAY-004",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Specify the manner in which payment is requested and the consequences of non-payment where legally appropriate. Missing demand amount, payment recipient.",
+      "span": {
+        "start": 352,
+        "end": 352,
+        "text": "",
+        "line": 11,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "demand"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 308,
+        "end": 352,
+        "text": "Demand: Pay by bank transfer within 15 days.",
+        "line": 11,
+        "location": "text"
+      }
+    },
     {
       "rubric_id": "LN-SERVICE-001",
       "severity": "major",
@@ -607,14 +808,23 @@
       "kind": "missing",
       "message": "Use an appropriate mode of service and retain evidence of dispatch and delivery where service is legally relevant.",
       "span": {
-        "start": 463,
-        "end": 463,
+        "start": 42,
+        "end": 42,
         "text": "",
-        "line": 15,
+        "line": 2,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "date_and_dispatch"
       },
-      "review_only": true
+      "review_only": true,
+      "related_span": {
+        "start": 13,
+        "end": 42,
+        "text": "Ref: LN-18 by registered post",
+        "line": 2,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "LN-PAY-002",
@@ -629,7 +839,13 @@
         "line": 9,
         "location": "text"
       },
-      "review_only": false
+      "review_only": false,
+      "source_span": {
+        "start": 157,
+        "end": 167,
+        "text": "INR 40,000",
+        "line": 7
+      }
     },
     {
       "rubric_id": "LN-GEN-007",

@@ -1,0 +1,19 @@
+sample,format,facts,rules,expected,caught,findings,overall_score,expected_rule_and_finding
+legal_notice_1,txt,notice_facts.txt,25,2,2,6,29.41,LN-PAY-002 arithmetic | LN-PAY-002 fact_conflict
+legal_notice_1,docx,notice_facts.txt,25,2,2,6,29.41,LN-PAY-002 arithmetic | LN-PAY-002 fact_conflict
+legal_notice_1,pdf,notice_facts.txt,25,2,2,6,29.41,LN-PAY-002 arithmetic | LN-PAY-002 fact_conflict
+legal_notice_2,txt,,25,4,4,12,5.88,LN-GEN-001 conflict | LN-GEN-003 missing | LN-GEN-004 section_out_of_range | LN-GEN-007 invalid_date
+legal_notice_2,docx,,25,4,4,12,5.88,LN-GEN-001 conflict | LN-GEN-003 missing | LN-GEN-004 section_out_of_range | LN-GEN-007 invalid_date
+legal_notice_2,pdf,,25,4,4,12,5.88,LN-GEN-001 conflict | LN-GEN-003 missing | LN-GEN-004 section_out_of_range | LN-GEN-007 invalid_date
+sec138_complaint_1,txt,,22,3,3,7,50.96,S138-002 conflict | S138-005 notice_late | S138-007 premature
+sec138_complaint_1,docx,,22,3,3,7,50.96,S138-002 conflict | S138-005 notice_late | S138-007 premature
+sec138_complaint_1,pdf,,22,3,3,7,50.96,S138-002 conflict | S138-005 notice_late | S138-007 premature
+sec138_complaint_2,txt,,22,3,3,9,42.31,S138-007 late_filing | S138-008 missing | S138-012 presentment_review
+sec138_complaint_2,docx,,22,3,3,9,42.31,S138-007 late_filing | S138-008 missing | S138-012 presentment_review
+sec138_complaint_2,pdf,,22,3,3,9,42.31,S138-007 late_filing | S138-008 missing | S138-012 presentment_review
+regular_bail_1,txt,,24,2,2,6,28.95,BAIL-001 conflict | BAIL-008 chronology
+regular_bail_1,docx,,24,2,2,6,28.95,BAIL-001 conflict | BAIL-008 chronology
+regular_bail_1,pdf,,24,2,2,6,28.95,BAIL-001 conflict | BAIL-008 chronology
+regular_bail_2,txt,bail_facts.txt,24,4,4,12,14.04,BAIL-002 fact_conflict | BAIL-003 citation_mismatch | BAIL-004 unsupported_claim | BAIL-022 missing
+regular_bail_2,docx,bail_facts.txt,24,4,4,12,14.04,BAIL-002 fact_conflict | BAIL-003 citation_mismatch | BAIL-004 unsupported_claim | BAIL-022 missing
+regular_bail_2,pdf,bail_facts.txt,24,4,4,12,14.04,BAIL-002 fact_conflict | BAIL-003 citation_mismatch | BAIL-004 unsupported_claim | BAIL-022 missing

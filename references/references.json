@@ -1,6 +1,6 @@
 {
   "description": "Central index of every source used by LAW-23. One entry per source ID. Full details are in the detail_file named for each entry. Shared statutes are recorded once here and once in references/statutory-sources.json.",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-20",
   "verification_status_legend": {
     "not_accessed": "Source not opened. Access was blocked or the source was not attempted.",
     "homepage_only": "Only the site homepage loaded. No provision or judgment was checked.",
@@ -12,8 +12,8 @@
     "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
   "counts": {
-    "total": 102,
-    "primary": 46,
+    "total": 106,
+    "primary": 50,
     "secondary": 28,
     "sample": 28
   },
@@ -32,13 +32,13 @@
         "LN-CPC-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "secondary_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-INTEREST-1978-S3",
       "source_type": "primary",
       "category": "statute",
-      "title": "Interest Act, 1978 — 3(1)(b), 3(3)(a)",
+      "title": "Interest Act, 1978 — 3(1) and 3(3)(a)",
       "document_types": [
         "LN"
       ],
@@ -46,7 +46,7 @@
         "LN-PAY-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S138",
@@ -63,6 +63,7 @@
         "S138-004",
         "S138-005",
         "S138-006",
+        "S138-007",
         "S138-011"
       ],
       "detail_file": "references/statutory-sources.json",
@@ -80,7 +81,7 @@
         "S138-013"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S142",
@@ -110,7 +111,7 @@
         "S138-014"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S145",
@@ -121,10 +122,11 @@
         "S138"
       ],
       "applicable_rubric_rule_ids": [
-        "S138-010"
+        "S138-010",
+        "S138-015"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S146",
@@ -138,19 +140,21 @@
         "S138-009"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S118-S139",
       "source_type": "primary",
       "category": "statute",
-      "title": "Negotiable Instruments Act, 1881 — 118, 139",
+      "title": "Negotiable Instruments Act, 1881 — 118(a) and 139",
       "document_types": [
         "S138"
       ],
-      "applicable_rubric_rule_ids": [],
+      "applicable_rubric_rule_ids": [
+        "S138-003"
+      ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-NI-1881-S143",
@@ -187,17 +191,18 @@
         "S138"
       ],
       "applicable_rubric_rule_ids": [
+        "S138-004",
         "S138-012"
       ],
       "detail_file": "references/statutory-sources.json",
       "verification_status": "official_excerpt",
-      "notes": "Search-result reproduction from rbi.org.in (accessed 15 December 2026) shows the direction addressed to banks: presentment period reduced to three months for instruments dated on or after 1 April 2012 (Banking Regulation Act 1949 s.35A). Not read in full; not an official full-text read. Not the statutory test in NI Act s.138 proviso (a)."
+      "notes": "RBI/2011-12/251. Three-month payment restriction for covered instruments dated from 1 April 2012. Check later bank-specific directions."
     },
     {
       "id": "RBI-KYC-DIR-2025-REPORTED",
       "source_type": "primary",
       "category": "rbi_direction",
-      "title": "RBI (Commercial Banks - Know Your Customer) Directions, 2025 — Para 67 (as reported)",
+      "title": "RBI (Commercial Banks – Know Your Customer) Directions, 2025 — paragraphs 3 and 67",
       "document_types": [
         "S138"
       ],
@@ -205,7 +210,7 @@
         "S138-012"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S223",
@@ -219,7 +224,7 @@
         "S138-015"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S395",
@@ -237,7 +242,7 @@
       "id": "STAT-TPA-1882-S106",
       "source_type": "primary",
       "category": "statute",
-      "title": "Transfer of Property Act, 1882 — 106(1), 106(3), 106(4)",
+      "title": "Transfer of Property Act, 1882 — 106(1)–(4)",
       "document_types": [
         "LN"
       ],
@@ -245,7 +250,7 @@
         "LN-CTX-001"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-TPA-1882-S111",
@@ -271,7 +276,7 @@
         "LN-CTX-002"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-IBC-RULES-2016-R5",
@@ -285,13 +290,13 @@
         "LN-CTX-002"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-MSMED-2006-S2-S15-S16",
       "source_type": "primary",
       "category": "statute",
-      "title": "Micro, Small and Medium Enterprises Development Act, 2006 — 2(b), 2(n), 15, 16",
+      "title": "Micro, Small and Medium Enterprises Development Act, 2006 — 2(b), 2(n), 8, 15, 15A and 16",
       "document_types": [
         "LN"
       ],
@@ -299,13 +304,13 @@
         "LN-CTX-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-MSMED-AMEND-2026",
       "source_type": "primary",
       "category": "statute",
-      "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 — Sections 2 to 7, 11 to 17 as reported (s.6 reported as amending an interest provision; s.7 inserts s.15A)",
+      "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 — sections 2, 5, 6 and 7",
       "document_types": [
         "LN"
       ],
@@ -313,7 +318,7 @@
         "LN-CTX-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "secondary_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "NOTIF-MSMED-SO-5575E",
@@ -327,7 +332,7 @@
         "LN-CTX-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-AC-1996-S21",
@@ -341,7 +346,7 @@
         "LN-CTX-004"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S478",
@@ -357,7 +362,7 @@
         "BAIL-020"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S479",
@@ -371,7 +376,7 @@
         "BAIL-019"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "reproduction_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S480",
@@ -403,6 +408,7 @@
         "BAIL-003",
         "BAIL-007",
         "BAIL-010",
+        "BAIL-014",
         "BAIL-017",
         "BAIL-018"
       ],
@@ -421,7 +427,7 @@
         "BAIL-011"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S485",
@@ -435,7 +441,7 @@
         "BAIL-012"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNSS-2023-S486",
@@ -476,7 +482,7 @@
         "BAIL-018"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-BNS-2023-S356",
@@ -502,7 +508,7 @@
         "LN-PAY-003"
       ],
       "detail_file": "references/statutory-sources.json",
-      "verification_status": "not_accessed"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "STAT-LIMITATION-1963",
@@ -522,7 +528,7 @@
       "id": "STAT-CRPC-1973",
       "source_type": "primary",
       "category": "statute",
-      "title": "Code of Criminal Procedure, 1973 — Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
+      "title": "Code of Criminal Procedure, 1973 — sections 436, 437 and 439 for saved bail matters",
       "document_types": [
         "BAIL",
         "S138"
@@ -607,7 +613,7 @@
         "S138-018"
       ],
       "detail_file": "references/case-law-sources.json",
-      "verification_status": "summary_only"
+      "verification_status": "official_excerpt"
     },
     {
       "id": "CASE-HC-KER-2025-ABDUL-RAHIM",
@@ -631,7 +637,9 @@
       "document_types": [
         "BAIL"
       ],
-      "applicable_rubric_rule_ids": [],
+      "applicable_rubric_rule_ids": [
+        "BAIL-010"
+      ],
       "detail_file": "references/case-law-sources.json",
       "verification_status": "identified_only"
     },
@@ -1389,6 +1397,62 @@
       "applicable_rubric_rule_ids": [],
       "detail_file": "corpus/sources-json/regular-bail-application.json",
       "verification_status": "not_applicable"
+    },
+    {
+      "id": "STAT-NI-1881-S142A",
+      "source_type": "primary",
+      "category": "statute",
+      "title": "Negotiable Instruments Act, 1881 — 142A(2)",
+      "document_types": [
+        "S138"
+      ],
+      "applicable_rubric_rule_ids": [
+        "S138-008"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "official_excerpt"
+    },
+    {
+      "id": "NOTIF-BNSS-SO-848E",
+      "source_type": "primary",
+      "category": "notification",
+      "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 — S.O. 848(E) of 23 February 2024",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "references/statutory-sources.json",
+      "verification_status": "official_excerpt"
+    },
+    {
+      "id": "CASE-SC-2024-PRISONS-479",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "In Re Inhuman Conditions in 1382 Prisons",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "official_excerpt"
+    },
+    {
+      "id": "CASE-SC-2026-PARVINDER",
+      "source_type": "primary",
+      "category": "case_law",
+      "title": "Parvinder Singh v. Directorate of Enforcement",
+      "document_types": [
+        "BAIL"
+      ],
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "detail_file": "references/case-law-sources.json",
+      "verification_status": "official_excerpt"
     }
   ]
 }

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-from .engine import evaluate
+from .engine import DOCUMENT_TYPES, evaluate
 
 
 def read_document(path):
@@ -119,7 +119,7 @@ def main():
     parser.add_argument(
         "--type",
         required=True,
-        choices=["legal_notice", "sec138_complaint", "regular_bail"],
+        choices=sorted(DOCUMENT_TYPES),
     )
     parser.add_argument("--draft", type=Path, required=True)
     parser.add_argument("--facts", type=Path)

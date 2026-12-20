@@ -3,23 +3,23 @@
   "ingestion_warnings": [],
   "partial_extraction": false,
   "document_type": "regular_bail",
-  "rubric_version": "1.6.0",
-  "overall_score": 22.81,
+  "rubric_version": "1.6.3",
+  "overall_score": 14.04,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 25,
-    "deducted": 12,
+    "deducted": 17,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 12,
-    "automated_score": 52.0,
+    "automated_score": 32.0,
     "coverage_percent": 50.0,
     "weighted_coverage_percent": 43.86,
-    "earned": 13,
+    "earned": 8,
     "overall_possible": 57,
     "unassessed_weight": 32,
     "unresolved_rule_ids": [
@@ -41,11 +41,43 @@
   },
   "interpretation": "Overall score counts earned weight against all non-excluded rules. Unresolved weight is reported separately from errors. Check applicability and legal effect.",
   "fidelity": "checked",
+  "completeness": {
+    "present": [
+      "BAIL-005",
+      "BAIL-008",
+      "BAIL-009",
+      "BAIL-021",
+      "BAIL-023"
+    ],
+    "missing": [
+      "BAIL-001",
+      "BAIL-002",
+      "BAIL-003",
+      "BAIL-004",
+      "BAIL-006",
+      "BAIL-007",
+      "BAIL-010",
+      "BAIL-011",
+      "BAIL-012",
+      "BAIL-013",
+      "BAIL-014",
+      "BAIL-015",
+      "BAIL-016",
+      "BAIL-017",
+      "BAIL-018",
+      "BAIL-019",
+      "BAIL-020",
+      "BAIL-022",
+      "BAIL-024"
+    ]
+  },
   "rules": [
     {
       "rubric_id": "BAIL-001",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Identify the court, case number, police station, FIR number, applicable offences and relevant case details.",
       "applies_when": "Every regular bail application.",
@@ -59,8 +91,8 @@
         },
         {
           "start": 137,
-          "end": 140,
-          "text": "FIR",
+          "end": 152,
+          "text": "FIR No. 32/2026",
           "line": 5,
           "location": "text"
         },
@@ -70,58 +102,68 @@
           "text": "Police Station",
           "line": 5,
           "location": "text"
-        },
-        {
-          "start": 118,
-          "end": 125,
-          "text": "Section",
-          "line": 4,
-          "location": "text"
         }
       ],
+      "missing_fields": [
+        "offence provision"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-002",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Identify the applicant and state their custody status, arrest date and place of detention where applicable.",
       "applies_when": "Every regular bail application.",
       "evidence": [
         {
           "start": 35,
-          "end": 44,
-          "text": "Applicant",
+          "end": 57,
+          "text": "Applicant: Ada Example",
           "line": 2,
           "location": "text"
         },
         {
-          "start": 248,
-          "end": 255,
-          "text": "Custody",
-          "line": 8,
+          "start": 237,
+          "end": 247,
+          "text": "03/03/2026",
+          "line": 7,
           "location": "text"
         },
         {
-          "start": 224,
-          "end": 230,
-          "text": "Arrest",
-          "line": 7,
+          "start": 248,
+          "end": 261,
+          "text": "Custody since",
+          "line": 8,
           "location": "text"
         }
+      ],
+      "missing_fields": [
+        "place of detention"
       ],
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-003",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478, 480 and 483",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
+      },
       "status": "missing",
       "requirement": "mandatory",
       "description": "Identify the applicable statutory provision for regular bail based on the offence classification, court exercising jurisdiction and procedural law governing the case.",
@@ -130,39 +172,30 @@
       "scored": true,
       "review_required": true,
       "deduction": 3,
+      "outcome": "failed",
       "possible": 3
     },
     {
       "rubric_id": "BAIL-004",
       "severity": "major",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": null,
+      "status": "missing",
       "requirement": "convention",
       "description": "Provide a concise account of the prosecution allegations and the specific role attributed to the applicant.",
       "applies_when": "Every regular bail application.",
-      "evidence": [
-        {
-          "start": 180,
-          "end": 191,
-          "text": "prosecution",
-          "line": 6,
-          "location": "text"
-        },
-        {
-          "start": 35,
-          "end": 44,
-          "text": "Applicant",
-          "line": 2,
-          "location": "text"
-        }
-      ],
+      "evidence": [],
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-005",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State the factual and legal grounds relied upon in support of the applicant's release on bail.",
@@ -186,11 +219,19 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-006",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(1), fourth proviso",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Address the requirement of an opportunity of hearing to the Public Prosecutor before bail is granted in cases covered by the proviso to Section 480(1) that imposes that requirement.",
@@ -198,11 +239,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-007",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(1), first proviso",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Address notice to the Public Prosecutor before bail is granted in cases covered by the first proviso to Section 483(1), unless the court records in writing its reasons for considering that giving notice is not practicable.",
@@ -210,11 +259,14 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-008",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "State the period of custody undergone by the applicant and provide relevant arrest and detention chronology.",
@@ -238,11 +290,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-009",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Disclose relevant previous criminal cases, convictions and pending proceedings, or state that none exist where supported by the record.",
@@ -250,8 +305,15 @@
       "evidence": [
         {
           "start": 378,
-          "end": 388,
-          "text": "antecedent",
+          "end": 389,
+          "text": "antecedents",
+          "line": 11,
+          "location": "text"
+        },
+        {
+          "start": 366,
+          "end": 368,
+          "text": "no",
           "line": 11,
           "location": "text"
         }
@@ -259,11 +321,19 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-010",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(3), 483(1)(a)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where Section 480(3), or Section 483(1)(a) for such an offence, applies, address the statutory conditions and whether the applicant can comply with them. This is distinct from the general bail grounds in BAIL-005.",
@@ -271,11 +341,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-011",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "484(1) and (2)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Where a bail bond amount is fixed, required or addressed in the application, check it against Section 484's standard that bond amounts be fixed with due regard to the circumstances and not be excessive.",
@@ -283,11 +361,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-012",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "485",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Address the applicant's ability to execute the required bond and provide sufficient sureties where required.",
@@ -295,11 +381,14 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-013",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "missing",
       "requirement": "convention",
       "description": "Disclose previous bail applications, their outcomes and any material changes in circumstances relied upon in the present application.",
@@ -308,32 +397,51 @@
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-014",
       "severity": "critical",
-      "status": "present",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478, 480 and 483",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
+      },
+      "status": "missing",
       "requirement": "mandatory",
       "description": "Identify whether the alleged offence is bailable or non-bailable and select the applicable statutory bail provision.",
       "applies_when": "Every regular bail application.",
       "evidence": [
         {
-          "start": 206,
+          "start": 202,
           "end": 214,
-          "text": "bailable",
+          "text": "non-bailable",
           "line": 6,
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "applicable bail provision"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
+      "review_required": true,
+      "deduction": 3,
+      "outcome": "failed",
       "possible": 3
     },
     {
       "rubric_id": "BAIL-015",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "480(1)(i) and (ii), and provisos",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Address the restrictions on release under Section 480(1), including the specified serious-offence and repeat-conviction circumstances, and any applicable statutory exceptions.",
@@ -341,11 +449,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-016",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "531(2)(a)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Identify whether the proceeding is governed by the Code of Criminal Procedure, 1973 or the Bharatiya Nagarik Suraksha Sanhita, 2023 under the applicable repeal and savings provisions.",
@@ -353,11 +469,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-017",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(1), second proviso",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Address the special Public Prosecutor notice requirement for applications involving offences triable under Section 65 or Section 70(2) of the Bharatiya Nyaya Sanhita, 2023.",
@@ -365,11 +489,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-018",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "483(2)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Check the statutory requirement for the informant or an authorised person to be present at the hearing in specified serious-offence bail applications.",
@@ -377,11 +509,19 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-019",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "479",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Consider whether the applicant qualifies for release under the statutory maximum-period-of-detention provisions for undertrial prisoners.",
@@ -397,23 +537,34 @@
       ],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-020",
       "severity": "critical",
+      "presence": "missing",
+      "statutory_source": {
+        "kind": "statute",
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "478",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
+      },
       "status": "applicability_unknown",
       "requirement": "conditional",
-      "description": "Where the offence is bailable, state that the applicant is entitled to release on bail under Section 478.",
+      "description": "For bailable offences, address release under Section 478, readiness to give bail and any applicable exception.",
       "applies_when": "Where every offence alleged against the applicant is bailable.",
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     },
     {
       "rubric_id": "BAIL-021",
       "severity": "major",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Include the court, cause title, party roles and document heading in that order.",
@@ -451,11 +602,14 @@
       "scored": true,
       "review_required": false,
       "deduction": 0,
+      "outcome": "present",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-022",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "missing",
       "requirement": "convention",
       "description": "State the relief sought in a distinct closing prayer.",
@@ -464,11 +618,14 @@
       "scored": true,
       "review_required": true,
       "deduction": 2,
+      "outcome": "failed",
       "possible": 2
     },
     {
       "rubric_id": "BAIL-023",
       "severity": "minor",
+      "presence": "present",
+      "statutory_source": null,
       "status": "present",
       "requirement": "convention",
       "description": "Provide place, date, signature and the capacity of the person signing.",
@@ -499,11 +656,14 @@
       "scored": true,
       "review_required": true,
       "deduction": 1,
+      "outcome": "failed",
       "possible": 1
     },
     {
       "rubric_id": "BAIL-024",
       "severity": "major",
+      "presence": "missing",
+      "statutory_source": null,
       "status": "applicability_unknown",
       "requirement": "conditional",
       "description": "Include the applicable verification or supporting affidavit and identify the declarant.",
@@ -511,15 +671,21 @@
       "evidence": [],
       "scored": false,
       "review_required": true,
-      "deduction": 0
+      "deduction": 0,
+      "outcome": "applicability_unknown"
     }
   ],
   "citations": [
     {
       "section": "138",
+      "act_inferred": false,
       "act": "NI",
       "status": "citation_mismatch",
       "source_id": "STAT-NI-1881-S138",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+      "section_lookup": "listed",
+      "rubric_id": "BAIL-003",
+      "section_verified": true,
       "verification": "official_excerpt",
       "start": 118,
       "end": 136,
@@ -530,20 +696,104 @@
   ],
   "findings": [
     {
+      "rubric_id": "BAIL-001",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Identify the court, case number, police station, FIR number, applicable offences and relevant case details. Missing offence provision.",
+      "span": {
+        "start": 175,
+        "end": 175,
+        "text": "",
+        "line": 5,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "case_details"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 137,
+        "end": 175,
+        "text": "FIR No. 32/2026 at Hill Police Station",
+        "line": 5,
+        "location": "text"
+      }
+    },
+    {
+      "rubric_id": "BAIL-002",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Identify the applicant and state their custody status, arrest date and place of detention where applicable. Missing place of detention.",
+      "span": {
+        "start": 247,
+        "end": 247,
+        "text": "",
+        "line": 7,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "custody"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 224,
+        "end": 247,
+        "text": "Arrest date: 03/03/2026",
+        "line": 7,
+        "location": "text"
+      }
+    },
+    {
       "rubric_id": "BAIL-003",
       "severity": "critical",
       "category": "completeness",
       "kind": "missing",
       "message": "Identify the applicable statutory provision for regular bail based on the offence classification, court exercising jurisdiction and procedural law governing the case.",
       "span": {
-        "start": 447,
-        "end": 447,
+        "start": 136,
+        "end": 136,
         "text": "",
-        "line": 14,
+        "line": 4,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "provision"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 87,
+        "end": 136,
+        "text": "Regular bail application under Section 138 NI Act",
+        "line": 4,
+        "location": "text"
+      }
+    },
+    {
+      "rubric_id": "BAIL-004",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Provide a concise account of the prosecution allegations and the specific role attributed to the applicant.",
+      "span": {
+        "start": 339,
+        "end": 339,
+        "text": "",
+        "line": 11,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "before",
+        "relative_to": "grounds"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 339,
+        "end": 390,
+        "text": "Grounds: The applicant has no criminal antecedents.",
+        "line": 11,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "BAIL-013",
@@ -552,14 +802,23 @@
       "kind": "missing",
       "message": "Disclose previous bail applications, their outcomes and any material changes in circumstances relied upon in the present application.",
       "span": {
-        "start": 447,
-        "end": 447,
+        "start": 339,
+        "end": 339,
         "text": "",
-        "line": 14,
+        "line": 11,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "before",
+        "relative_to": "grounds"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 339,
+        "end": 390,
+        "text": "Grounds: The applicant has no criminal antecedents.",
+        "line": 11,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "BAIL-022",
@@ -568,14 +827,23 @@
       "kind": "missing",
       "message": "State the relief sought in a distinct closing prayer.",
       "span": {
-        "start": 447,
-        "end": 447,
+        "start": 391,
+        "end": 391,
         "text": "",
-        "line": 14,
+        "line": 12,
         "location": "text",
-        "role": "insertion_anchor"
+        "role": "insertion_anchor",
+        "placement": "before",
+        "relative_to": "execution"
       },
-      "review_only": false
+      "review_only": false,
+      "related_span": {
+        "start": 391,
+        "end": 410,
+        "text": "Place: Example City",
+        "line": 12,
+        "location": "text"
+      }
     },
     {
       "rubric_id": "BAIL-003",
@@ -588,6 +856,21 @@
         "end": 136,
         "text": "Section 138 NI Act",
         "line": 4,
+        "location": "text"
+      },
+      "review_only": false
+    },
+    {
+      "rubric_id": "BAIL-014",
+      "severity": "critical",
+      "category": "completeness",
+      "kind": "bail_provision_missing",
+      "message": "Identify the bail provision used to seek release for the stated offence and court.",
+      "span": {
+        "start": 202,
+        "end": 214,
+        "text": "non-bailable",
+        "line": 6,
         "location": "text"
       },
       "review_only": false
@@ -627,7 +910,13 @@
         "line": 9,
         "location": "text"
       },
-      "review_only": false
+      "review_only": false,
+      "source_span": {
+        "start": 11,
+        "end": 22,
+        "text": "Ada Example",
+        "line": 1
+      }
     },
     {
       "rubric_id": "BAIL-023",

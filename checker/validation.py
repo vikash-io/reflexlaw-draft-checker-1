@@ -3,6 +3,9 @@
 import re
 from difflib import SequenceMatcher
 
+from .sections import sections, undertaking_evidence
+from .clauses import DENIED_NOTICE, DENIED_JURISDICTION, contradictions, denials
+
 EXECUTION = {
     "regular_bail": "BAIL-023",
     "legal_notice": "LN-GEN-007",
@@ -30,7 +33,7 @@ def incomplete(report, rid, kind, span, message):
 
 
 SECTION_LABELS = {
-    "regular_bail": {"grounds": "BAIL-005", "prayer": "BAIL-022"},
+    "regular_bail": {"grounds": "BAIL-005", "prayer": "BAIL-022", "undertakings": "BAIL-010"},
     "sec138_complaint": {"prayer": "S138-020", "jurisdiction": "S138-008"},
     "legal_notice": {
         "demand": "LN-GEN-003",
@@ -38,30 +41,27 @@ SECTION_LABELS = {
         "legal basis": "LN-GEN-004",
     },
 }
-HEADING = re.compile(
-    r"(?im)^[ \t]*(?:\d+[.)]\s*)?(grounds(?: for bail)?|prayer|jurisdiction|demand|facts|legal basis)\b[ \t]*(?:[:–-][ \t]*|(?=$))"
-)
-NEXT_HEADING = re.compile(
-    r"(?i)^(?:[\w ]{1,38}:|(?:prayer|verification|signature|affidavit|place|date|signed by|grounds|undertakings?|relief sought)\s*$)"
-)
 
 
 def check_empty_sections(report):
-    """Bind headings to their own body, including a following paragraph."""
-    for m in HEADING.finditer(report.text):
-        key = m[1].lower().removesuffix(" for bail")
+    """Require body text for recognised headings, even when a title contains rule cues."""
+    blocks = list(sections(report.text))
+    if report.doc_type == "regular_bail" and report.results["BAIL-010"]["status"] == "missing":
+        _, refusal = undertaking_evidence(report.text, blocks)
+        if refusal:
+            mark_denial(report, "BAIL-010", refusal, "The applicant rejects a required undertaking.")
+    for block in blocks:
+        key = block.key.replace("_", " ")
         rid = SECTION_LABELS[report.doc_type].get(key)
         if not rid:
             continue
         # A filing-history recital belongs to BAIL-013. It cannot supply
         # the missing grounds simply because it follows that heading.
         evidence = None
-        for line in re.finditer(r"[^\n]+", report.text[m.end() :]):
+        for line in re.compile(r"[^\r\n]+").finditer(report.text, *block.body):
             body = line[0].strip()
             if not body:
                 continue
-            if NEXT_HEADING.match(body) or HEADING.match(body):
-                break
             if key == "grounds" and re.match(
                 r"^(?:this is (?:the |my )?|the )?(?:first|second|previous|earlier|prior) bail application\b",
                 body,
@@ -69,11 +69,11 @@ def check_empty_sections(report):
             ):
                 continue
             if EMPTY.fullmatch(body) or re.fullmatch(
-                r"(?:nil|none|n/?a|to follow|not stated)[.]?", body, re.IGNORECASE
+                r"(?:nil|none|n/?a|to follow|not (?:stated|provided|applicable)|reserved|pending|omitted)[.]?", body, re.IGNORECASE
             ):
                 break
             if re.search(r"[a-z]{2}", body, re.IGNORECASE):
-                start = m.end() + line.start() + line[0].index(body)
+                start = line.start() + line[0].index(body)
                 evidence = report.span((start, start + len(body)))
                 break
         if evidence:
@@ -85,13 +85,51 @@ def check_empty_sections(report):
                 report,
                 rid,
                 "empty_section",
-                m.span(),
+                block.heading,
                 f"The {key} heading has no content before the next section.",
             )
 
 
+UNSIGNED = re.compile(
+    r"(?:not (?:yet )?signed|unsigned|awaiting signature|to be signed|signature pending|pending)[.!]?",
+    re.IGNORECASE,
+)
+
+
+DENIED_DEMAND = re.compile(
+    r"\b(?:no (?:payment )?demand (?:is|was|has been) (?:made|raised)"
+    r"|(?:do|does) not demand (?:payment|repayment)|no payment is demanded)\b", re.I
+)
+
+
+def check_denials(report):
+    patterns = {
+        "sec138_complaint": (
+            ("S138-005", DENIED_NOTICE, "The draft denies sending the notice."),
+            ("S138-008", DENIED_JURISDICTION, "The draft denies or omits jurisdiction."),
+        ),
+        "legal_notice": (("LN-GEN-003", DENIED_DEMAND, "The draft disclaims a demand."),),
+    }
+    for rid, pattern, reason in patterns.get(report.doc_type, ()):
+        for match in denials(report.text, pattern):
+            mark_denial(report, rid, match.span(), reason)
+    if report.doc_type == "sec138_complaint":
+        for rid, span, reason in contradictions(report.text):
+            mark_denial(report, rid, span, reason)
+
+
+def mark_denial(report, rid, span, reason):
+    # Replace an insertion anchor with the explicit contrary assertion.
+    report.findings[:] = [
+        item for item in report.findings
+        if (item["rubric_id"], item["kind"]) != (rid, "missing")
+    ]
+    incomplete(report, rid, "negated_requirement", span, reason)
+
+
 def validate_content(report):
     check_empty_sections(report)
+    check_denials(report)
     execution = EXECUTION[report.doc_type]
     identified = {}
     for m in FIELD.finditer(report.text):
@@ -104,7 +142,7 @@ def validate_content(report):
             else report.link("name")
         )
         placeholder = EMPTY.search(m["value"])
-        if not value or placeholder:
+        if not value or placeholder or (signature and UNSIGNED.fullmatch(value)):
             span = (
                 (
                     m.start("value") + placeholder.start(),

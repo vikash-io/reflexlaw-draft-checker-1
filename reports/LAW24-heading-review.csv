@@ -1,0 +1,34 @@
+template,format,major_critical_0.5.1,major_critical_0.5.2,minor_0.5.1,minor_0.5.2,previous_major_critical_rule_ids
+legal_notice_breach_of_contract,docx,1,0,1,0,LN-GEN-002
+legal_notice_breach_of_contract,pdf,1,0,1,0,LN-GEN-002
+legal_notice_breach_of_contract,txt,1,0,1,0,LN-GEN-002
+legal_notice_cheque_bounce,docx,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-NI-001
+legal_notice_cheque_bounce,pdf,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-NI-001
+legal_notice_cheque_bounce,txt,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-NI-001
+legal_notice_consumer_complaint,docx,0,0,1,0,
+legal_notice_consumer_complaint,pdf,0,0,1,0,
+legal_notice_consumer_complaint,txt,0,0,1,0,
+legal_notice_defamation,docx,0,0,1,0,
+legal_notice_defamation,pdf,0,0,1,0,
+legal_notice_defamation,txt,0,0,1,0,
+legal_notice_general,docx,2,0,2,0,LN-GEN-002 | LN-GEN-007
+legal_notice_general,pdf,2,0,2,0,LN-GEN-002 | LN-GEN-007
+legal_notice_general,txt,2,0,2,0,LN-GEN-002 | LN-GEN-007
+legal_notice_money_recovery,docx,2,0,1,0,LN-GEN-002 | LN-GEN-007
+legal_notice_money_recovery,pdf,2,0,1,0,LN-GEN-002 | LN-GEN-007
+legal_notice_money_recovery,txt,2,0,1,0,LN-GEN-002 | LN-GEN-007
+legal_notice_property_dispute,docx,1,0,2,0,LN-GEN-007
+legal_notice_property_dispute,pdf,1,0,2,0,LN-GEN-007
+legal_notice_property_dispute,txt,1,0,2,0,LN-GEN-007
+legal_notice_salary_non_payment,docx,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-PAY-001
+legal_notice_salary_non_payment,pdf,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-PAY-001
+legal_notice_salary_non_payment,txt,3,0,2,0,LN-GEN-004 | LN-GEN-007 | LN-PAY-001
+legal_notice_tenant_eviction,docx,2,0,2,0,LN-GEN-002 | LN-GEN-007
+legal_notice_tenant_eviction,pdf,2,0,2,0,LN-GEN-002 | LN-GEN-007
+legal_notice_tenant_eviction,txt,2,0,2,0,LN-GEN-002 | LN-GEN-007
+regular_bail_application,docx,5,0,0,0,BAIL-002 | BAIL-003 | BAIL-009 | BAIL-012 | BAIL-013
+regular_bail_application,pdf,5,0,0,0,BAIL-002 | BAIL-003 | BAIL-009 | BAIL-012 | BAIL-013
+regular_bail_application,txt,5,0,0,0,BAIL-002 | BAIL-003 | BAIL-009 | BAIL-012 | BAIL-013
+sec_138_ni_act_complaint,docx,4,0,0,0,S138-003 | S138-004 | S138-007 | S138-012
+sec_138_ni_act_complaint,pdf,4,0,0,0,S138-003 | S138-004 | S138-007 | S138-012
+sec_138_ni_act_complaint,txt,4,0,0,0,S138-003 | S138-004 | S138-007 | S138-012

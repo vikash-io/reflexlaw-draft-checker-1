@@ -1,6 +1,6 @@
 {
   "document_type": "regular_bail",
-  "version": "1.6.0",
+  "version": "1.6.3",
   "jurisdiction": "India",
   "notes": [
     "This rubric covers regular bail only. It excludes anticipatory bail (Section 482 BNSS) and default bail (Section 187(3) BNSS), which are different applications.",
@@ -40,9 +40,9 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "478, 480 and 483",
-        "url": "https://indiacode.gov.in/handle/123456789/496550"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Determine the procedural code under BAIL-016 first. If BNSS governs, check Section 478 for bailable offences, Section 480 for non-bailable offences before a lower court and Section 483 for the special powers of the High Court or Court of Session. Check special statutes separately."
     },
     {
@@ -78,9 +78,9 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "480(1), fourth proviso",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check whether the offence attracts the statutory hearing requirement and whether the Public Prosecutor was given an opportunity of hearing. Treat this as a procedural requirement, not a universal pleading clause. Do not apply it indiscriminately to every bail application."
     },
     {
@@ -94,9 +94,9 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), first proviso",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check for notice to the Public Prosecutor before grant, or written reasons from the court explaining why notice is impracticable. Review the procedural record. A missing recital in the application alone does not establish noncompliance."
     },
     {
@@ -132,9 +132,9 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "480(3), 483(1)(a)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check for a maximum term of at least seven years, an offence under BNS Chapter VI, VII or XVII, or abetment, conspiracy or attempt involving a covered offence. For release under BNSS 480(1) in these cases, check the conditions under 480(3) concerning attendance, avoiding similar offences, avoiding inducements, threats or promises to deter disclosure, and preserving evidence. Under 483(1)(a) the High Court or Court of Session has discretion to impose conditions for these purposes. Distinguish proposed undertakings from court orders. Verify any proposed undertaking against instructions."
     },
     {
@@ -148,9 +148,9 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "484(1) and (2)",
-        "url": "https://indiacode.gov.in/handle/123456789/546567"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Where the application addresses the bond amount, check whether it is supported by the case circumstances. Section 484 is a court standard: the court fixes bond amounts with due regard to the circumstances, and they must not be excessive. It does not require every applicant to propose a particular amount. Under Section 484(2) the High Court or Court of Session may direct that bail required by a police officer or Magistrate be reduced. Stating the basis for any amount addressed in the application, such as the applicant's means, is drafting practice, not a statutory requirement."
     },
     {
@@ -164,10 +164,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "485",
-        "url": "https://indiacode.gov.in/handle/123456789/546568"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check that proposed surety details and undertakings are consistent with the supplied instructions. Do not assume that every bail order requires the same number or type of sureties. Consider any applicable statutory provision permitting release on a personal bond. Section 485 requires the bond to contain any condition imposed for release, and allows the court to accept affidavits on whether sureties are fit or sufficient."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check that proposed surety details and undertakings are consistent with the supplied instructions. Do not assume that every bail order requires the same number or type of sureties. Consider any applicable statutory provision permitting release on a personal bond. Section 485 requires the bond to contain any condition imposed for release, and allows the court to accept affidavits on whether sureties are fit or sufficient. Distinguish a bond without sureties from a bail bond with sureties and check the attendance obligations and release conditions actually ordered."
     },
     {
       "id": "BAIL-013",
@@ -190,10 +190,10 @@
       "statutory_source": {
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
-        "section": "478 and 480",
-        "url": "https://indiacode.gov.in/handle/123456789/496550"
+        "section": "478, 480 and 483",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
       },
-      "verification_status": "provisional",
+      "verification_status": "confirmed",
       "validation_guidance": "Check the offence classification against the applicable statutory schedule or special law. Section 478 governs bail in bailable offences. Section 480 governs non-bailable offences before courts other than the High Court or Court of Session. Section 483 provides special bail powers to the High Court and Court of Session. Do not apply Section 480 automatically to every bail application."
     },
     {
@@ -207,10 +207,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "480(1)(i) and (ii), and provisos",
-        "url": "https://indiacode.gov.in/handle/123456789/546565"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check whether there appear reasonable grounds for believing the applicant guilty of an offence punishable with death or imprisonment for life. Also check the specified previous-conviction circumstances involving cognizable offences. Account for statutory exceptions relating to a child, woman, sick or infirm person and the special-reason proviso for clause (ii). Do not treat these restrictions as unconditional bars or infer guilt from the accusation alone."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check reasonable grounds for believing guilt of an offence punishable by death or life imprisonment. For a current cognizable offence check a previous conviction punishable by death, life or at least seven years, or two or more prior convictions for cognizable offences punishable by at least three but under seven years. Consider the child, woman, sickness and infirmity exceptions and the special-reason discretion for clause (ii). Check the identification and police custody proviso and any undertaking. An accusation alone does not establish guilt."
     },
     {
       "id": "BAIL-016",
@@ -223,10 +223,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "531(2)(a)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Identify any investigation, inquiry, trial, appeal or application pending immediately before BNSS commencement and apply Section 531(2)(a) to that proceeding. For a fresh bail application in an older matter, verify controlling precedent. Neither the FIR date nor filing date alone resolves the issue. Where the CrPC is saved, check Section 436 for bailable offences, Section 437 for non-bailable matters before lower courts and Section 439 for High Court or Sessions powers. Confirm amendments and any special statute before selecting the route."
+      "verification_status": "confirmed",
+      "validation_guidance": "Continue the particular appeal, application, trial, inquiry or investigation pending immediately before 1 July 2024 under the saved CrPC. Identify the stage and check controlling authority for a new bail application in an older matter. Do not decide from the FIR date alone. For saved proceedings, check CrPC sections 436 (bailable), 437 (non-bailable before courts other than High Court or Sessions) and 439 (High Court or Sessions powers), subject to special laws. Apply the savings provision to the identified pending proceeding through its conclusion. Check BAIL-019 separately even for a pre-commencement case."
     },
     {
       "id": "BAIL-017",
@@ -239,10 +239,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(1), second proviso",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
       },
-      "verification_status": "to_verify",
-      "validation_guidance": "Check whether the offence falls within the specified BNS provisions and whether the special Public Prosecutor notice requirement applies. The High Court or Court of Session must give the notice within fifteen days from the date of receipt of the notice of the bail application; do not paraphrase this as fifteen days from receipt of the application. Treat service as a procedural issue and check the record."
+      "verification_status": "confirmed",
+      "validation_guidance": "Before granting bail for these offences, the High Court or Court of Session must notify the Public Prosecutor. The second proviso measures fifteen days from receipt of notice of the application, not simply filing. Check the court record. Keep this separate from the general first proviso and from any drafting preference."
     },
     {
       "id": "BAIL-018",
@@ -255,10 +255,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "483(2)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf#page=161"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Treat this as a hearing-stage procedural check, not as a requirement that the written bail application contain a particular clause. The statutory presence requirement under Section 483(2) is separate from the unresolved question noted below. Check whether the informant or a person authorised by the informant is present at the hearing when the statutory provision applies. Do not apply this requirement to every bail application. Courts have considered whether a hearing may proceed where the informant was notified and chose not to appear. That question is not settled in this rubric and needs advocate review."
+      "verification_status": "confirmed",
+      "validation_guidance": "For BNS section 65 or 70(2), check the hearing record for presence of the informant or a person authorised by the informant. Distinguish this from prosecutor notice. If the informant does not attend, seek review of the court record and controlling precedent. Do not infer a breach from a missing recital in the application."
     },
     {
       "id": "BAIL-019",
@@ -271,15 +271,15 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "479",
-        "url": "https://indiacode.gov.in/handle/123456789/546564"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Where relevant, calculate the period of detention against the maximum term of imprisonment for the offence. Check the statutory one-half threshold and the one-third threshold for a first-time offender, together with the applicable exceptions and provisos. Verify whether the applicant is facing multiple offences or cases and whether any statutory exclusion applies. Do not assume eligibility without checking the sentence range, custody period, case circumstances and current legal position. Flag unclear eligibility for legal review."
+      "verification_status": "confirmed",
+      "validation_guidance": "Exclude offences carrying death or life imprisonment as sentencing options. Deduct delay attributable to the accused. Compare detention with one-half of the maximum prison term or one-third for someone never previously convicted. Check the multiple-offence or multiple-case restriction in subsection (2) and the maximum-term safeguard. Check prosecutor hearing and written reasons for detention beyond half or requiring a bail bond instead of a bond. Check the jail superintendent’s written application at the applicable threshold. Refer uncertain eligibility for review. Under the Supreme Court order of 19 November 2024 in W.P.(C) 406/2013, paragraph 5, assess section 479 for pending undertrials even in cases registered before 1 July 2024. At one-third check the first-time offender bond route. At one-half check the general bail route. Apply the exceptions and review the court record before concluding that release is due."
     },
     {
       "id": "BAIL-020",
       "category": "bailable_offence",
-      "description": "Where the offence is bailable, state that the applicant is entitled to release on bail under Section 478.",
+      "description": "For bailable offences, address release under Section 478, readiness to give bail and any applicable exception.",
       "severity": "critical",
       "requirement_level": "conditional",
       "applies_when": "Where every offence alleged against the applicant is bailable.",
@@ -287,10 +287,10 @@
         "kind": "statute",
         "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
         "section": "478",
-        "url": "https://indiacode.gov.in/handle/123456789/546563"
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
       },
-      "verification_status": "provisional",
-      "validation_guidance": "Check the classification first (BAIL-014). A person accused of a bailable offence who is prepared to give bail shall be released. An indigent person who cannot furnish surety must be discharged on executing a bond, and inability to give bail bond within a week of arrest is sufficient ground to presume indigence. Under Section 478(2) the court may refuse bail to a person who earlier failed to comply with bond conditions on time and place of attendance in the same case."
+      "verification_status": "confirmed",
+      "validation_guidance": "Check the classification first (BAIL-014). A person accused of a bailable offence who is prepared to give bail shall be released. An indigent person who cannot furnish surety must be discharged on executing a bond, and inability to give bail bond within a week of arrest is sufficient ground to presume indigence. Under Section 478(2) the court may refuse bail to a person who earlier failed to comply with bond conditions on time and place of attendance in the same case. Check the express savings for sections 135(3) and 492. Refer any separate security or bond cancellation proceedings for review."
     },
     {
       "id": "BAIL-021",

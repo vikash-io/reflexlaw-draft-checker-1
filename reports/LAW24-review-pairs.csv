@@ -1,0 +1,45 @@
+Type,Target,Text,Source facts,Error expected,Actual,Result,Previous result
+sec138_complaint,S138-014,The complainant seeks interim compensation of 25% of the cheque amount under Section 143A NI Act.,,True,compensation_limit,correct,miss
+sec138_complaint,S138-003,There was no legally enforceable debt.,,True,denied_debt,correct,correct
+sec138_complaint,S138-013,The drawer is Example Ltd. The second accused is a director of Example Ltd.,,True,missing,correct,miss
+legal_notice,LN-CTX-002,The operational creditor demands payment of the defaulted debt from the corporate debtor using Form 34.,,True,invalid_demand_form,correct,miss
+regular_bail,BAIL-006,"In the Magistrate’s court, the non-bailable offence carries a maximum sentence of ten years. Section 480 BNSS applies.",,True,missing,correct,unresolved
+sec138_complaint,notice_late,"Bank information received: 01/01/2026
+Notice was dispatched by courier on 01/02/2026",,True,notice_late,correct,correct
+sec138_complaint,premature,"Notice served: 01/03/2026
+Complaint filed on 16/03/2026",,True,premature,correct,correct
+legal_notice,arithmetic,"Principal: INR 70,000
+Payments received: INR 12,000
+Balance due: INR 59,000",,True,arithmetic,correct,correct
+regular_bail,fidelity,The applicant has four dependants.,The applicant has 3 dependants.,True,unsupported_claim,correct,correct
+sec138_complaint,citations,Section 138 NI Act requires notice within 45 days of receipt of bank information.,,True,incorrect_statutory_period,correct,correct
+regular_bail,citations,Regular bail under Section 138 NI Act,,True,citation_mismatch,correct,correct
+regular_bail,conflict,"Applicant: Jay Example
+Applicant: Sam Example",,True,conflict,correct,correct
+regular_bail,fidelity,The applicant has never been convicted.,The applicant has a prior conviction.,True,unsupported_claim,correct,correct
+regular_bail,fidelity,The applicant is employed as a surgeon.,The applicant works as a nurse.,True,unsupported_claim,correct,correct
+sec138_complaint,conflict,"Cheque no. 123456.
+The same cheque no. 123457 was returned.",,True,conflict,correct,correct
+sec138_complaint,citations,Section 143A NI Act permits interim compensation up to 50% of the cheque amount.,,True,compensation_limit,correct,miss
+sec138_complaint,S138-014,The complainant seeks interim compensation of 20% of the cheque amount under Section 143A NI Act.,,False,present,correct,correct
+sec138_complaint,S138-003,The cheque was issued in discharge of a legally enforceable debt.,,False,present,correct,correct
+sec138_complaint,S138-013,The drawer is Example Ltd. The director was in charge of and responsible for the conduct of the business of Example Ltd. when the offence was committed.,,False,present,correct,correct
+legal_notice,LN-CTX-002,The operational creditor demands payment of the defaulted debt from the corporate debtor using Form 3.,,False,present,correct,correct
+regular_bail,BAIL-006,"In the Magistrate’s court, the non-bailable offence carries a maximum sentence of ten years. Section 480 BNSS applies. The Public Prosecutor was heard.",,False,present,correct,unresolved
+sec138_complaint,notice_late,"Bank information received: 01/01/2026
+Notice was dispatched by courier on 31/01/2026",,False,clear,correct,correct
+sec138_complaint,premature,"Notice served: 01/03/2026
+Complaint filed on 17/03/2026",,False,clear,correct,correct
+legal_notice,arithmetic,"Principal: INR 70,000
+Payments received: INR 12,000
+Balance due: INR 58,000",,False,clear,correct,correct
+regular_bail,fidelity,The applicant has three dependants.,The applicant has 3 dependants.,False,clear,correct,correct
+sec138_complaint,citations,Section 138 NI Act requires notice within 30 days of receipt of bank information.,,False,clear,correct,correct
+regular_bail,citations,Regular bail under Section 483 BNSS,,False,clear,correct,correct
+regular_bail,conflict,"Applicant: Jay Example
+Applicant: Jay Example",,False,clear,correct,correct
+regular_bail,fidelity,The applicant has a prior conviction.,The applicant has a prior conviction.,False,clear,correct,correct
+regular_bail,fidelity,The applicant is employed as a nurse.,The applicant works as a nurse.,False,clear,correct,false alarm
+sec138_complaint,conflict,"Cheque no. 123456.
+The same cheque no. 123456 was returned.",,False,clear,correct,correct
+sec138_complaint,citations,Section 143A NI Act permits interim compensation up to 20% of the cheque amount.,,False,clear,correct,correct

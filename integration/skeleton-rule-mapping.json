@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "description": "Local integration layer mapping each LAW-23 rubric rule to Deva's skeleton sections. Deva's repository is read-only and was not modified. Skeleton files are a read-only reference snapshot (see integration/skeleton-snapshot/MANIFEST.json). Observed coverage was assessed by reading the skeleton text for the cited sections. It is not a legal assessment.",
+  "schema_version": "1.1.0",
+  "description": "LAW-23 review of the pinned templates. covered_sections refers only to ordered sections. covered_filings refers to separate accompanying filings. A link records relevant content and can be partial. Neither an attachment nor an incidental word earns section coverage.",
   "skeleton_commit_sha": "0c38b5267c070174eee2f6d07dac52c14ef78b1f",
   "skeleton_snapshot_manifest": "integration/skeleton-snapshot/MANIFEST.json",
   "status_definitions": {
@@ -22,24 +22,26 @@
   "summary": {
     "rules_mapped": 71,
     "compatibility_counts": {
-      "compatible": 32,
+      "compatible": 29,
+      "partial": 22,
+      "missing_variant": 6,
       "conflict_mandatory_vs_conditional": 8,
-      "missing_rule_coverage_in_skeleton": 6,
-      "partial": 19,
-      "missing_variant": 6
+      "missing_rule_coverage_in_skeleton": 6
     },
     "observed_coverage_counts": {
-      "present": 31,
-      "conflict": 7,
+      "present": 28,
+      "partial": 22,
       "not_required": 1,
       "absent": 12,
-      "partial": 20
+      "conflict": 8
     },
     "required_sections_total": 128,
-    "required_sections_covered": 110,
-    "required_sections_exceptions": 18,
+    "required_sections_covered": 126,
+    "required_sections_exceptions": 2,
+    "accompanying_filings_indexed": 9,
+    "distinct_filings_linked": 5,
     "skeleton_assertions": 12,
-    "upstream_changes_requested": 33
+    "upstream_changes_requested": 40
   },
   "mappings": [
     {
@@ -68,11 +70,21 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#addressee_block",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#addressee_block",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#addressee_block",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#addressee_block"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#salutation_and_instruction_opening",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#sender_block"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Addressee block is a required section in every Legal Notice skeleton.",
+      "evidence": "All nine variants identify the recipient and include a client opening. The general variant also offers an optional sender block. Confirm the identity and authority of the instructing party.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
@@ -105,11 +117,18 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_1_transaction_and_advancement",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_2_interference_or_encroachment",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_2_unpaid_dues_and_reminders",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_2_breach_arrears_or_overstay"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_2_breach_arrears_or_overstay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_2_client_performance",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_3_prior_complaint_unresolved",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_2_publication_and_falsity",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_3_reputational_harm",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_4_cause_of_action_and_harm",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_2_repayment_promise_and_default",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_1_property_title_and_possession"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Facts or grievance section is required in every Legal Notice skeleton.",
+      "evidence": "All variants request facts. The property notice asks for title and possession as well as interference. Match the narrative, performance, default and any harm to the instructions.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
@@ -208,37 +227,55 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_2_facts_grievance",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#date_and_addressee",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_3_breach_and_loss",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_2_presentation_and_dishonour",
-        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_2_defect_or_deficiency",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_1_defamatory_statement",
-        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_1_transaction_and_advancement",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_2_interference_or_encroachment",
-        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_2_unpaid_dues_and_reminders",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_2_breach_arrears_or_overstay",
-        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_3_legal_position",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_4_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_3_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_4_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_4_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_3_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_3_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_3_legal_basis",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination",
-        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_6_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_5_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_6_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_2_presentation_and_dishonour",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_3_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_4_statutory_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#date_and_addressee",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_2_defect_or_deficiency",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_4_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_5_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_6_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#date_and_addressee",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_1_defamatory_statement",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_4_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_5_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_6_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_2_facts_grievance",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_3_legal_position",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_5_specific_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_6_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_1_transaction_and_advancement",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_3_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_2_interference_or_encroachment",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_3_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_2_unpaid_dues_and_reminders",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_3_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_2_breach_arrears_or_overstay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_5_consequences"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Section order in each skeleton follows facts, legal basis, demand and consequences.",
+      "evidence": "Each variant orders the addressee, material facts, legal basis, demand and consequences. The general notice also describes harm after the legal position.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
@@ -271,16 +308,63 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination"
       ],
-      "observed_coverage": "conflict",
-      "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "Every skeleton with a demand requires a fixed compliance period (15 days in several; 30 days in consumer). The rule is conditional on the statute, contract or claim.",
-      "required_upstream_change": "Make the compliance period a conditional field driven by the applicable statute or contract; do not hard-code 15 or 30 days in every notice.",
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "The general notice leaves the period open. Breach, consumer and recovery suggest typical periods. Property gives an example. Salary and defamation specify 15 days. Cheque demand runs from receipt and tenancy refers to expiry. The wording alone cannot establish suitability for the facts.",
+      "required_upstream_change": "Check the selected period against the applicable demand, contract and facts. Preserve examples as suggestions and keep the cheque and tenancy triggers distinct.",
       "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "periods_by_variant": {
+        "breach_of_contract": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_5_demand",
+          "kind": "typical",
+          "days": 15
+        },
+        "cheque_bounce": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_4_statutory_demand",
+          "kind": "statutory_demand",
+          "days": 15
+        },
+        "consumer_complaint": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_5_demand",
+          "kind": "typical",
+          "days": 30
+        },
+        "defamation": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_5_demand",
+          "kind": "specified",
+          "days": 15
+        },
+        "general": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_5_specific_demand",
+          "kind": "variable"
+        },
+        "money_recovery": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
+          "kind": "typical",
+          "days": 15
+        },
+        "property_dispute": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
+          "kind": "example",
+          "days": 15
+        },
+        "salary_non_payment": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
+          "kind": "specified",
+          "days": 15
+        },
+        "tenant_eviction": {
+          "section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay",
+          "kind": "lease_expiry",
+          "period_source": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination"
+        }
+      }
     },
     {
       "rule_id": "LN-GEN-007",
@@ -318,11 +402,17 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#office_record_and_signature",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#office_record_and_signature",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#office_record_and_signature",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#office_record_and_signature"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#office_record_and_signature",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#addressee_block"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Date and dispatch and signature sections are required in every Legal Notice skeleton.",
+      "evidence": "All notice variants include a date, addressee details and authentication. Dispatch mode is a separate issue under LN-FMT-001.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
@@ -349,7 +439,7 @@
       "covered_sections": [],
       "observed_coverage": "not_required",
       "compatibility_status": "compatible",
-      "evidence": "No Legal Notice skeleton requires a verification or affidavit. The rule is conditional, so no mismatch.",
+      "evidence": "Eight variants list enclosures outside the ordered sections. The general variant has no such list. No notice calls for a universal affidavit or verification. Check any case-specific formalities separately.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -373,11 +463,16 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
-      "covered_sections": [],
-      "observed_coverage": "absent",
-      "compatibility_status": "missing_rule_coverage_in_skeleton",
-      "evidence": "No skeleton contains a limitation check or a limitation-date field.",
-      "required_upstream_change": "Add a pre-drafting limitation check (input: cause-of-action date and limitation period). This is a process check, not drafted text. Limitation period depends on the claim; not verified.",
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#date_and_mode_of_dispatch",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_2_presentation_and_dishonour",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_3_legal_basis",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_4_statutory_demand"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "The cheque notice connects receipt of bank information to dispatch within 30 days and requires payment within 15 days of receipt of notice. The templates lack a general claim-specific limitation check.",
+      "required_upstream_change": "Review the accrual date and applicable limitation period before drafting. Keep that review separate from the notice response period.",
       "human_review_required": true,
       "source_ids": [
         "STAT-LIMITATION-1963"
@@ -424,8 +519,8 @@
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "Reference number and dispatch mode appear in most skeletons; no reference field in the general, breach, consumer and defamation skeletons (breach, consumer, defamation: no reference field).",
-      "required_upstream_change": "Add a reference-number field to the breach, consumer and defamation skeletons (minor; convention).",
+      "evidence": "Cheque, property and tenant letterheads allow a reference number if maintained. The salary heading mentions a reference but lacks a dedicated value. Breach, consumer and defamation give an address without an explicit dispatch mode.",
+      "required_upstream_change": "Allow a reference where maintained and capture the delivery method separately from the postal address.",
       "human_review_required": false,
       "source_ids": [],
       "local_status": "completed_local_mapping",
@@ -457,23 +552,24 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "Demand sections state a compliance period, but the period is fixed (see LN-GEN-006).",
-      "required_upstream_change": "As for LN-GEN-006: make the period conditional on the demand type.",
-      "human_review_required": true,
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "Each demand supplies a period, a field for the period or a reference to expiry. This covers the formatting convention. LN-GEN-006 evaluates suitability separately.",
+      "required_upstream_change": null,
+      "human_review_required": false,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "no_upstream_change_requested"
     },
     {
       "rule_id": "LN-CPC-001",
       "document_type": "legal_notice",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
@@ -503,7 +599,7 @@
       "document_type": "legal_notice",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
@@ -532,7 +628,7 @@
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
@@ -565,27 +661,22 @@
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_1_background",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_1_agreement_terms",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_1_liability_and_cheque_issuance",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_1_purchase_and_consideration",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_1_transaction_and_advancement",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_1_property_title_and_possession",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_1_employment_and_remuneration",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_1_tenancy_terms"
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "Transaction or debt particulars are required in money-recovery and salary skeletons. Other skeletons contain the transaction in a different form.",
+      "evidence": "The general background and the agreement, purchase, advance, employment and tenancy particulars identify possible bases for recovery. Check the debt and outstanding terms against the facts. Cheque demands follow LN-NI-001.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
@@ -599,25 +690,23 @@
       "rule_requirement_level": "convention",
       "rule_verification_status": "recommendation",
       "skeleton_files": [
-        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_1_transaction_and_advancement",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_2_unpaid_dues_and_reminders"
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_2_unpaid_dues_and_reminders",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_2_breach_arrears_or_overstay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay"
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "Money-recovery and salary skeletons require the amount demanded, but no skeleton requires a principal-and-charges breakdown.",
-      "required_upstream_change": "Add a principal and charges breakdown field to the money-recovery and salary skeletons.",
-      "human_review_required": false,
+      "evidence": "The recovery demand identifies principal and interest. Salary and tenancy specify components and arrears. The prompts do not consistently reconcile amounts due with payments already received.",
+      "required_upstream_change": "For monetary recovery, reconcile the starting amount, credits, charges and remaining balance where applicable.",
+      "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
       "upstream_status": "pending_upstream_change"
@@ -627,35 +716,39 @@
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
-        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_5_consequences"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_5_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_5_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_5_demand"
       ],
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "Several skeletons (money recovery, salary, property, tenant) require interest in the demand, not conditionally on a contract or statute.",
-      "required_upstream_change": "Make interest conditional on a contract, a statute (Interest Act 1978 s.3) or a stated claim; keep the calculation period fields.",
+      "evidence": "Recovery and salary demands specify interest. Tenant consequences include it with arrears and damages. These prompts can assume a claim without its basis. A third-party right or encumbrance in the property demand has no financial-interest role. Cheque extras are optional and follow LN-NI-001. The breach, consumer and defamation demands separately seek compensation or damages.",
+      "required_upstream_change": "Ask whether monetary interest or damages are claimed. For interest, capture the supporting terms, rate and calculation period. Keep property rights outside this check.",
       "human_review_required": true,
       "source_ids": [
         "STAT-INTEREST-1978-S3",
         "STAT-CONTRACT-1872-S73-S74"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "interest_by_variant": {
+        "money_recovery": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
+        "salary_non_payment": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
+        "tenant_eviction": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_5_consequences"
+      }
     },
     {
       "rule_id": "LN-PAY-004",
@@ -666,50 +759,54 @@
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json",
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_5_specific_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_6_consequences",
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_5_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_4_statutory_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_6_consequences",
         "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_5_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_5_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_6_consequences",
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#para_4_demand",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_5_consequences",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_4_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay"
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#para_5_consequences",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_4_demand_vacate_and_pay",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_5_consequences"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Demand sections in the payment skeletons state the mode of payment.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "The salary demand specifies payment modes. The recovery background records how money was advanced. Its demand omits repayment instructions. Consequences appear separately. Cheque demands follow LN-NI-001.",
+      "required_upstream_change": "When requesting payment, ask for the payee and supported repayment instructions alongside the applicable consequences.",
+      "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-NI-001",
       "document_type": "legal_notice",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json"
       ],
       "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#date_and_mode_of_dispatch",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_1_liability_and_cheque_issuance",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_2_presentation_and_dishonour",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_3_legal_basis",
         "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_4_statutory_demand",
-        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#date_and_mode_of_dispatch"
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#para_5_consequences"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "The cheque-bounce skeleton states the 15-day compliance period and the 30-day dispatch timeline for a Section 138 demand notice.",
+      "evidence": "The cheque notice records the instrument, dishonour and receipt of bank information. It ties dispatch to 30 days from that receipt and demands the exact cheque amount within 15 days of receipt of notice.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [
@@ -745,12 +842,18 @@
         "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#date_and_mode_of_dispatch",
         "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#date_and_mode_of_dispatch",
         "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#date_and_mode_of_dispatch",
-        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#date_and_mode_of_dispatch"
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#date_and_mode_of_dispatch",
+        "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#addressee_block",
+        "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#addressee_block"
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "Mode of dispatch is required in every skeleton; delivery evidence is required only in the cheque skeleton (30-day timeline).",
-      "required_upstream_change": "Add a conditional delivery-evidence field where service is legally relevant.",
+      "evidence": "Six variants specify a dispatch method. Breach, consumer and defamation give postal addresses. A dispatch deadline alone does not show delivery.",
+      "required_upstream_change": "Capture the chosen service method and any relevant evidence of dispatch and receipt.",
       "human_review_required": false,
       "source_ids": [],
       "local_status": "completed_local_mapping",
@@ -761,17 +864,17 @@
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination"
       ],
-      "observed_coverage": "conflict",
-      "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "The tenant skeleton cites s.106 TPA and a 15-day notice in its termination paragraph, without conditioning the period on lease type or State rent law.",
-      "required_upstream_change": "Make the notice period conditional on lease type and the applicable State rent law. Not verified; human review.",
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "The termination paragraph distinguishes 15 days for monthly residential or other leases from six months for agricultural or manufacturing leases. It allows agreement or State rent law to govern and refers to receipt. Check the applicable terms, service and actual dates manually.",
+      "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [
         "STAT-TPA-1882-S106",
@@ -779,20 +882,20 @@
         "SEC-LN-011"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "no_upstream_change_requested"
     },
     {
       "rule_id": "LN-CTX-002",
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
       "compatibility_status": "missing_variant",
       "evidence": "No insolvency demand-notice variant exists among the nine Legal Notice skeletons.",
-      "required_upstream_change": "Add an IBC s.8 variant that uses the prescribed form (Form 3 or Form 4 under the 2016 Rules; form numbers not verified). Human review.",
+      "required_upstream_change": "Add an operational-creditor variant supporting the applicable demand form or invoice with the prescribed notice.",
       "human_review_required": true,
       "source_ids": [
         "STAT-IBC-2016-S8",
@@ -806,13 +909,13 @@
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
       "compatibility_status": "missing_variant",
-      "evidence": "No MSMED variant exists. The MSMED amendment and commencement dates are conflicting in secondary sources.",
-      "required_upstream_change": "Add an MSMED variant after the amendment and commencement are verified against official text. Human review.",
+      "evidence": "The nine notices have no dedicated MSMED variant. See LN-CTX-003 for the source review.",
+      "required_upstream_change": "Add a supplier-specific variant that checks eligibility, dates and the applicable payment rules.",
       "human_review_required": true,
       "source_ids": [
         "STAT-MSMED-2006-S2-S15-S16",
@@ -835,7 +938,7 @@
       "document_type": "legal_notice",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json"
       ],
@@ -858,7 +961,7 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -905,20 +1008,22 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_2_debt_and_cheque_issuance"
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_2_debt_and_cheque_issuance",
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_9_presumptions_and_non_duplication"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Paragraph 2 requires the legally enforceable debt.",
+      "evidence": "Paragraph 2 pleads the debt. Paragraph 9 addresses rebuttable presumptions, which cannot replace that pleading.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [
-        "STAT-NI-1881-S138"
+        "STAT-NI-1881-S138",
+        "STAT-NI-1881-S118-S139"
       ],
       "local_status": "completed_local_mapping",
       "upstream_status": "no_upstream_change_requested"
@@ -928,7 +1033,7 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -937,8 +1042,8 @@
       ],
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "Paragraph 3 mandatory averment: 'presented within its validity period (3 months from the date of issue)'. Rubric S138-004 uses the statutory test (six months or validity, whichever earlier). The skeleton states the RBI three-month figure as a statutory presentment rule.",
-      "required_upstream_change": "Replace the 3-month averment with the statutory test in S138-004. Record the RBI direction (S138-012) as a separate, human-reviewed note. Upstream change requested from the skeleton owner.",
+      "evidence": "Paragraph 3 fixes validity at three months from issue. It omits the comparison between six months and any shorter instrument validity in S138-004.",
+      "required_upstream_change": "Use the earlier of six months and instrument validity for S138-004. Address the bank direction separately under S138-012.",
       "human_review_required": true,
       "source_ids": [
         "STAT-NI-1881-S138",
@@ -952,16 +1057,17 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_3_presentation_and_dishonour",
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_4_statutory_demand_notice"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Mandatory averment: written demand sent within 30 days of receipt of bank information.",
+      "evidence": "Paragraph 3 records receipt of the bank information. Paragraph 4 requires written dispatch within 30 days of that receipt and separately records service.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [
@@ -975,7 +1081,7 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -999,20 +1105,22 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_5_non_payment_and_cause_of_action",
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_8_limitation"
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Paragraph 8 requires a one-month limitation statement and condonation text if delayed.",
+      "evidence": "Paragraph 5 gives the accrual date. Paragraph 8 measures one month from accrual and asks for sufficient cause if delayed.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [
-        "STAT-NI-1881-S142"
+        "STAT-NI-1881-S142",
+        "STAT-NI-1881-S138"
       ],
       "local_status": "completed_local_mapping",
       "upstream_status": "no_upstream_change_requested"
@@ -1022,30 +1130,31 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_7_territorial_jurisdiction"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Paragraph 7 covers territorial jurisdiction.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Paragraph 7 distinguishes collection through an account from direct presentation. It names the delivery branch without distinguishing the branch where the payee or holder maintains the account. Paragraph 9 addresses the same cheque only. It cannot resolve the pending-case inquiry under section 142A(2).",
+      "required_upstream_change": "Distinguish the delivery branch from the account branch. For the same payee or holder and drawer, record any qualifying earlier complaint, its court, transfer history and pending status. Review venue separately from a possible duplicate on the same cheque.",
+      "human_review_required": true,
       "source_ids": [
-        "STAT-NI-1881-S142"
+        "STAT-NI-1881-S142",
+        "STAT-NI-1881-S142A"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-009",
       "document_type": "sec138_complaint",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -1054,8 +1163,8 @@
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "The bank return memo particulars are required in paragraph 3. No section addresses s.146 presumption or the memo as evidence.",
-      "required_upstream_change": "Add a conditional bank-memo evidence note. Not required in every complaint; s.146 authority is to_verify.",
+      "evidence": "Paragraph 3 identifies the return memo and the document list calls for the original. The template does not check the official mark or the section 146 presumption.",
+      "required_upstream_change": "Add a conditional bank-memo evidence note. Check the official mark under section 146.",
       "human_review_required": false,
       "source_ids": [
         "STAT-NI-1881-S146",
@@ -1063,24 +1172,25 @@
         "SEC-138-005"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#list_of_documents"
+      ]
     },
     {
       "rule_id": "S138-010",
       "document_type": "sec138_complaint",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
-      "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#verification_affidavit"
-      ],
+      "covered_sections": [],
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
-      "evidence": "The verification affidavit is required=true. S138-010 is conditional on the complainant electing to give evidence by affidavit under s.145.",
-      "required_upstream_change": "Make the s.145 affidavit conditional on the election; keep the verification clause for the complaint itself if separately required. Human review.",
+      "evidence": "The separate Section 145 evidence filing is marked required. The rubric checks it when evidence by affidavit is proposed. The verification in the complaint body serves a different purpose.",
+      "required_upstream_change": "Make the evidence filing depend on the applicable evidence procedure. Keep complaint verification separate.",
       "human_review_required": true,
       "source_ids": [
         "STAT-NI-1881-S145",
@@ -1088,37 +1198,40 @@
         "SEC-138-002"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#evidence_affidavit_sec_145"
+      ]
     },
     {
       "rule_id": "S138-011",
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_3_presentation_and_dishonour"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Dishonour reason quoted from the bank return memo is required.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Paragraph 3 requests the exact memo reason. Its examples include account closure and stopped payment, without a separate assessment of whether the stated reason qualifies.",
+      "required_upstream_change": "Keep the quoted reason and flag reasons requiring a separate legal assessment.",
+      "human_review_required": true,
       "source_ids": [
         "STAT-NI-1881-S138"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-012",
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
@@ -1128,12 +1241,12 @@
       "observed_coverage": "conflict",
       "compatibility_status": "conflict_mandatory_vs_conditional",
       "evidence": "Same text as S138-004: 3-month validity averment. The RBI direction (RBI/2011-12/251) is addressed to banks and reduces the presentment period to three months for instruments dated on or after 1 April 2012. The skeleton does not separate the bank direction from the statutory test.",
-      "required_upstream_change": "Upstream: separate the bank direction from the statutory test. Advocate review required before any deadline is stated as a requirement.",
+      "required_upstream_change": "Check the instrument date, covered bank and applicable direction before using three months. Refer uncertain cases for review.",
       "human_review_required": true,
       "source_ids": [
         "RBI-DIR-2011-251",
-        "STAT-BR-1949-S35A",
-        "RBI-KYC-DIR-2025-REPORTED"
+        "RBI-KYC-DIR-2025-REPORTED",
+        "STAT-BR-1949-S35A"
       ],
       "local_status": "completed_local_mapping",
       "upstream_status": "pending_upstream_change"
@@ -1143,40 +1256,41 @@
       "document_type": "sec138_complaint",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#memo_of_parties",
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_6_vicarious_liability_sec_141"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Paragraph 6 is conditional on accused_is_company_or_firm and requires the officer-role averment.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "The parties block and paragraph 6 cover the entity and the role of each accused for a company or firm. The condition and averment do not address other covered associations or the alternative grounds in section 141(2).",
+      "required_upstream_change": "Check entity type and the basis for each person individually, including consent, connivance or neglect where relevant.",
+      "human_review_required": true,
       "source_ids": [
         "STAT-NI-1881-S141"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-014",
       "document_type": "sec138_complaint",
       "rule_severity": "minor",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#prayer"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "The prayer refers to interim compensation under s.143A. No section records the statutory ceiling or the request condition.",
-      "required_upstream_change": "Add a conditional interim-compensation paragraph with the statutory ceiling (ceiling to be verified against the amended text).",
+      "observed_coverage": "conflict",
+      "compatibility_status": "conflict_mandatory_vs_conditional",
+      "evidence": "Required prayer clause (c) expressly limits interim compensation under section 143A to 20%. It combines that request with compensation under section 395 BNSS and provides no condition for seeking interim relief.",
+      "required_upstream_change": "Separate the section 143A request and include it only when sought. Retain the 20% ceiling, identify the cheque amount as the base and leave the award to the court.",
       "human_review_required": true,
       "source_ids": [
         "STAT-NI-1881-S143A"
@@ -1189,16 +1303,17 @@
       "document_type": "sec138_complaint",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
       "compatibility_status": "missing_rule_coverage_in_skeleton",
       "evidence": "No skeleton section addresses BNSS s.223(1) (examination on oath or affidavit at cognizance). s.223 appears only in the skeleton's statute list.",
-      "required_upstream_change": "Add a conditional BNSS s.223 check. The interaction with NI Act s.145 is unresolved (advocate review).",
+      "required_upstream_change": "Add a conditional BNSS s.223 check. Review NI Act section 145 evidence separately from pre-cognizance summons under direction 36(E).",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S223",
+        "STAT-NI-1881-S145",
         "CASE-SC-2025-SANJABIJ-TARI",
         "SEC-138-003",
         "SEC-138-004",
@@ -1212,13 +1327,13 @@
       "document_type": "sec138_complaint",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
       "compatibility_status": "missing_rule_coverage_in_skeleton",
-      "evidence": "No skeleton section includes the synopsis required by the Supreme Court directions in Sanjabij Tari (paragraph 36-D). Applicability is unverified.",
-      "required_upstream_change": "Add a conditional synopsis section after the paragraph 36-D text and paragraph 40 scope have been verified against the official PDF. Human review.",
+      "evidence": "Paragraph 9 addresses possible duplication only in part. It does not supply the required synopsis or cover all pending cases between the parties.",
+      "required_upstream_change": "Place the paragraph 36(D) synopsis immediately after the index and before the complaint.",
       "human_review_required": true,
       "source_ids": [
         "CASE-SC-2025-SANJABIJ-TARI"
@@ -1235,34 +1350,33 @@
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
-      "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#verification_affidavit"
-      ],
+      "covered_sections": [],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Verification affidavit corresponds to the complaint paragraphs.",
+      "evidence": "The separate evidence filing calls for sworn facts matching the complaint and exhibits matching the document list. Compare the actual documents manually.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "no_upstream_change_requested",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#evidence_affidavit_sec_145"
+      ]
     },
     {
       "rule_id": "S138-018",
       "document_type": "sec138_complaint",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json"
       ],
-      "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_4_statutory_demand_notice"
-      ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "The accused's contact details are requested in the demand notice section, not in the complaint filing. Rubric S138-018 concerns the filing and an affidavit of details.",
-      "required_upstream_change": "Add an accused contact-details and affidavit paragraph at filing, conditional on the directions' applicability (paragraph 40). Human review.",
+      "covered_sections": [],
+      "observed_coverage": "absent",
+      "compatibility_status": "missing_rule_coverage_in_skeleton",
+      "evidence": "The parties block identifies the accused and postal address. Email is a dispatch option in paragraph 4. Neither the complaint nor its filings request the accused’s electronic particulars and supporting affidavit.",
+      "required_upstream_change": "Where the filing directions apply, collect verified contact particulars and a dedicated affidavit. Keep them separate from dispatch records and proof of service.",
       "human_review_required": true,
       "source_ids": [
         "CASE-SC-2025-SANJABIJ-TARI"
@@ -1318,7 +1432,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1328,8 +1442,8 @@
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "The skeleton refers to ss.479, 480, 483 and 486 BNSS but has no section that identifies the applicable provision by offence type and court (s.478 route absent).",
-      "required_upstream_change": "Add a provision selector (s.478 bailable; s.480 non-bailable; s.483 High Court or Sessions). Note: s.486 appears in the skeleton but no rubric rule covers it; not added.",
+      "evidence": "The heading, court variants and registry proforma give alternative code provisions. The template does not select the route from the offence classification or include section 478.",
+      "required_upstream_change": "Use the selected forum and offence classification to choose the provision, including a section 478 route where applicable.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S478",
@@ -1337,7 +1451,10 @@
         "STAT-BNSS-2023-S483"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#registry_bail_proforma"
+      ]
     },
     {
       "rule_id": "BAIL-004",
@@ -1351,14 +1468,14 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#para_3_facts_and_grounds_for_bail"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Prosecution narration and defence version are required in paragraph 3.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Paragraph 3 requests the prosecution allegations and defence version. It lacks a distinct prompt for the role attributed to this applicant.",
+      "required_upstream_change": "Ask which acts are attributed to this applicant and distinguish any co-accused.",
+      "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "BAIL-005",
@@ -1386,7 +1503,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1410,7 +1527,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1462,21 +1579,24 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#para_2_prior_bail_history_and_antecedents"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Antecedents are required in paragraph 2.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Paragraph 2 asks about clean antecedents or pending cases. The registry form repeats the pending-case inquiry. Neither expressly requests convictions or disposed cases.",
+      "required_upstream_change": "Distinguish pending proceedings, prior convictions and other concluded cases where relevant.",
+      "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#registry_bail_proforma"
+      ]
     },
     {
       "rule_id": "BAIL-010",
       "document_type": "regular_bail",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1502,7 +1622,7 @@
       "document_type": "regular_bail",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1525,7 +1645,7 @@
       "document_type": "regular_bail",
       "rule_severity": "major",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1534,14 +1654,17 @@
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Surety readiness is required in paragraph 5.",
+      "evidence": "Paragraph 5 asks about readiness with or without sureties as directed. The post-grant bond filing separately covers surety particulars and the declaration.",
       "required_upstream_change": null,
       "human_review_required": false,
       "source_ids": [
         "STAT-BNSS-2023-S485"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "no_upstream_change_requested",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#post_grant_bail_bond_form_45"
+      ]
     },
     {
       "rule_id": "BAIL-013",
@@ -1555,21 +1678,25 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#para_2_prior_bail_history_and_antecedents"
       ],
-      "observed_coverage": "present",
-      "compatibility_status": "compatible",
-      "evidence": "Prior bail history is required in paragraph 2.",
-      "required_upstream_change": null,
-      "human_review_required": false,
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "Paragraph 2, the registry form and the supporting documents cover earlier applications and orders. They do not ask what has materially changed since the last order.",
+      "required_upstream_change": "Where an earlier application exists, ask about any material change relied on and its supporting record.",
+      "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#registry_bail_proforma",
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#supporting_documents"
+      ]
     },
     {
       "rule_id": "BAIL-014",
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "mandatory",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1581,7 +1708,8 @@
       "human_review_required": false,
       "source_ids": [
         "STAT-BNSS-2023-S478",
-        "STAT-BNSS-2023-S480"
+        "STAT-BNSS-2023-S480",
+        "STAT-BNSS-2023-S483"
       ],
       "local_status": "completed_local_mapping",
       "upstream_status": "pending_upstream_change"
@@ -1591,7 +1719,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1616,31 +1744,40 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
-      "skeleton_files": [],
-      "covered_sections": [],
-      "observed_coverage": "absent",
-      "compatibility_status": "missing_rule_coverage_in_skeleton",
-      "evidence": "No skeleton addresses s.531(2)(a) transition. The skeleton cites CrPC sections only in its statute list.",
-      "required_upstream_change": "Add a transition check that records the code governing the proceeding (CrPC 1973 or BNSS 2023). Advocate review required (no Supreme Court ruling located).",
+      "rule_verification_status": "confirmed",
+      "skeleton_files": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
+      ],
+      "covered_sections": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#application_heading_and_opening"
+      ],
+      "observed_coverage": "partial",
+      "compatibility_status": "partial",
+      "evidence": "The heading points to CrPC for pre-July 2024 matters. The registry proforma offers both codes. Neither records which proceeding was pending at commencement for the section 531 inquiry.",
+      "required_upstream_change": "Record the proceeding, relevant commencement date, pending status and basis for selecting the code. Check the separate custody rule under BAIL-019.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S531",
         "SEC-BAIL-006",
+        "NOTIF-BNSS-SO-848E",
+        "CASE-SC-2026-PARVINDER",
         "SEC-BAIL-007",
         "SEC-BAIL-008",
         "SEC-BAIL-009",
         "STAT-CRPC-1973"
       ],
       "local_status": "completed_local_mapping",
-      "upstream_status": "pending_upstream_change"
+      "upstream_status": "pending_upstream_change",
+      "covered_filings": [
+        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#registry_bail_proforma"
+      ]
     },
     {
       "rule_id": "BAIL-017",
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "to_verify",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
@@ -1661,18 +1798,15 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
-      "covered_sections": [
-        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#court_and_case_header",
-        "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#application_heading_and_opening"
-      ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "Informant or s.483 references appear in the header and heading; no informant-presence check.",
-      "required_upstream_change": "Add a conditional informant-presence check for s.65 and s.70(2) offences. Advocate review (hearing with absent informant).",
+      "covered_sections": [],
+      "observed_coverage": "absent",
+      "compatibility_status": "missing_rule_coverage_in_skeleton",
+      "evidence": "The header and heading name section 483. Neither the application nor its filings ask about attendance by the informant or an authorised person.",
+      "required_upstream_change": "Add a conditional attendance check for the informant or authorised person in the specified section 65 and 70(2) cases.",
       "human_review_required": true,
       "source_ids": [
         "STAT-BNSS-2023-S483",
@@ -1687,7 +1821,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json"
       ],
@@ -1701,6 +1835,7 @@
       "human_review_required": false,
       "source_ids": [
         "STAT-BNSS-2023-S479",
+        "CASE-SC-2024-PRISONS-479",
         "SEC-BAIL-004",
         "SEC-BAIL-012"
       ],
@@ -1712,7 +1847,7 @@
       "document_type": "regular_bail",
       "rule_severity": "critical",
       "rule_requirement_level": "conditional",
-      "rule_verification_status": "provisional",
+      "rule_verification_status": "confirmed",
       "skeleton_files": [],
       "covered_sections": [],
       "observed_coverage": "absent",
@@ -1759,7 +1894,7 @@
       ],
       "observed_coverage": "partial",
       "compatibility_status": "partial",
-      "evidence": "Mapped by section name. Check the subject against the facts. Allow equivalent opening text.",
+      "evidence": "All nine variants provide a subject. The general notice has a separate heading. The other variants use subject wording of varying specificity. Confirm that the opening identifies the notice and the actual dispute.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1782,7 +1917,7 @@
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Mapped by section name. Match names and roles against the body. Permit a pending case number on a fresh filing.",
+      "evidence": "The numbered sequence places the court and case header before the parties, their roles and addresses, then the complaint title and opening.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1803,7 +1938,7 @@
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Mapped by section name. State the requested action on the complaint. Separate any optional interim compensation request.",
+      "evidence": "The closing prayer seeks cognizance, process, trial and relief. Clause (c) mentions section 395 BNSS and section 143A NI Act. S138-014 reviews the interim request separately.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1822,9 +1957,9 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#signature_and_counsel_block"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "Mapped by section name. Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign.",
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "The execution block requests place, date, complainant or authorised representative name and signature, and separate advocate details and signature.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1843,14 +1978,14 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#verification_affidavit"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "Mapped by section name. Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect. Distinguish a filing verification from evidence under S138-010 and contact verification under S138-018.",
-      "required_upstream_change": null,
+      "observed_coverage": "conflict",
+      "compatibility_status": "conflict_mandatory_vs_conditional",
+      "evidence": "The complaint requires a verification affidavit with deponent, competence, facts, signature, place and date. The rubric makes this depend on the applicable filing rules. Evidence and contact affidavits have separate purposes.",
+      "required_upstream_change": "Determine the applicable verification format before requiring this affidavit. Keep evidence and contact affidavits distinct.",
       "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     },
     {
       "rule_id": "BAIL-021",
@@ -1868,7 +2003,7 @@
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Mapped by section name. Match names and roles against the body. Permit a pending case number on a fresh filing.",
+      "evidence": "The court and case header precedes the applicant, respondent and FIR details, followed by the regular bail heading and opening.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1889,7 +2024,7 @@
       ],
       "observed_coverage": "present",
       "compatibility_status": "compatible",
-      "evidence": "Mapped by section name. Identify the applicant and case for which regular bail is sought.",
+      "evidence": "The prayer seeks release of the applicant on regular bail in the specified FIR and police station, on terms set by the court.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1908,9 +2043,9 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#signature_and_counsel_block"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "Mapped by section name. Check the applicable filing format and accept permitted electronic authentication. Confirm who must sign.",
+      "observed_coverage": "present",
+      "compatibility_status": "compatible",
+      "evidence": "The block requests place, date, signature and identity of the applicant or person acting for the applicant in custody, followed by advocate details and signature.",
       "required_upstream_change": null,
       "human_review_required": true,
       "source_ids": [],
@@ -1929,106 +2064,30 @@
       "covered_sections": [
         "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#verification_or_affidavit"
       ],
-      "observed_coverage": "partial",
-      "compatibility_status": "partial",
-      "evidence": "Mapped by section name. Check knowledge and information clauses, place, date, signature and any required attestation. Confirm local rules before treating an absence as a defect.",
-      "required_upstream_change": null,
+      "observed_coverage": "conflict",
+      "compatibility_status": "conflict_mandatory_vs_conditional",
+      "evidence": "The required verification or affidavit covers knowledge and belief, prior applications, place, date and signature. The rubric conditions this formality on the applicable filing requirements.",
+      "required_upstream_change": "Check local requirements before requiring verification or an affidavit. Confirm the permitted declarant and any attestation.",
       "human_review_required": true,
       "source_ids": [],
       "local_status": "completed_local_mapping",
-      "upstream_status": "no_upstream_change_requested"
+      "upstream_status": "pending_upstream_change"
     }
   ],
   "required_section_exceptions": [
     {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_2_client_performance",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_3_prior_complaint_unresolved",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_2_publication_and_falsity",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_3_reputational_harm",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#salutation",
       "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_4_cause_of_action_and_harm",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
+      "reason": "Review the greeting for fit with the addressee. Allow equivalent forms. A greeting alone does not establish party identity.",
+      "review_mode": "template_only",
+      "scored": false
     },
     {
       "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_7_office_record",
       "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_2_repayment_promise_and_default",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#salutation_and_instruction_opening",
-      "category": "formal_element_no_rule",
-      "reason": "Formal drafting element (heading, address, signature, record or closing). No rubric rule covers it, and no statutory requirement for its wording is established in this project. Not added."
-    },
-    {
-      "section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_9_presumptions_and_non_duplication",
-      "category": "substantive_uncovered",
-      "reason": "Substantive skeleton content with no rubric rule. Not added: a new rule needs a verified statutory or practice basis (brief rule 6). Candidate for a future rule after advocate review."
+      "reason": "Confirm retention with the sender before including an office-copy statement. If unknown, request confirmation or omit the assertion.",
+      "review_mode": "template_only",
+      "scored": false
     }
   ],
   "skeleton_assertions": [
@@ -2046,22 +2105,22 @@
     },
     {
       "id": "SA-002",
-      "skeleton_section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#verification_affidavit",
-      "assertion": "Verification affidavit is required=true in every complaint.",
+      "assertion": "The filing list requires a separate Section 145 evidence affidavit.",
       "related_rule_ids": [
         "S138-010"
       ],
       "classification": "conflicts_with_conditional_rule",
-      "action": "S138-010 makes the s.145 affidavit conditional on the complainant's election. Not treated as universal.",
-      "human_review_required": true
+      "action": "Review whether evidence by affidavit is proposed. Keep the complaint verification under S138-022.",
+      "human_review_required": true,
+      "skeleton_filing": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#evidence_affidavit_sec_145"
     },
     {
       "id": "SA-003",
       "skeleton_section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_9_presumptions_and_non_duplication",
       "assertion": "Invocation of presumptions under ss.118 and 139 NI Act.",
       "related_rule_ids": [],
-      "classification": "no_rubric_rule",
-      "action": "No rubric rule. Not added: the rubric does not contain a presumption rule, and this project has not verified the presumption text.",
+      "classification": "unsupported_mandatory",
+      "action": "Sections 118(a) and 139 describe presumptions. Review under S138-003. Neither text requires an express invocation. Refer possible duplicate filings for review separately.",
       "human_review_required": true
     },
     {
@@ -2090,7 +2149,7 @@
         "BAIL-010"
       ],
       "classification": "conflicts_with_conditional_rule",
-      "action": "BAIL-010 is conditional on the s.480(3) offence classification. Human review of the classification text (unverified).",
+      "action": "BAIL-010 is conditional on the s.480(3) offence classification. Check the offence and penalty in the individual case.",
       "human_review_required": true
     },
     {
@@ -2108,30 +2167,30 @@
     {
       "id": "SA-008",
       "skeleton_section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_5_specific_demand",
-      "assertion": "Fixed compliance periods (15 or 30 days) appear in demand sections of most skeletons (general, breach, defamation, money, property, salary, tenant, consumer).",
+      "assertion": "The general notice leaves the number of days open. The other variants differ in how they specify timing.",
       "related_rule_ids": [
         "LN-GEN-006",
         "LN-FMT-002"
       ],
-      "classification": "conflicts_with_conditional_rule",
-      "action": "Make compliance periods conditional on the statute, contract or claim type. Not treated as universal.",
+      "classification": "partial",
+      "action": "Check the variant period under LN-GEN-006. A field or an example satisfies the formatting convention only.",
       "human_review_required": true
     },
     {
       "id": "SA-009",
       "skeleton_section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_4_demand",
-      "assertion": "Interest demanded in the payment demand sections (money recovery, salary, property, tenant).",
+      "assertion": "Recovery and salary demands and the tenant consequences paragraph mention monetary interest.",
       "related_rule_ids": [
         "LN-PAY-003"
       ],
       "classification": "conflicts_with_conditional_rule",
-      "action": "LN-PAY-003 is conditional. Interest must rest on a contract, statute or stated claim.",
+      "action": "Check whether interest is claimed and supported. Exclude references to a third-party property right.",
       "human_review_required": true
     },
     {
       "id": "SA-010",
       "skeleton_section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#advocate_letterhead_and_ref",
-      "assertion": "Advocate Bar Council enrolment number in the letterhead (all nine Legal Notice skeletons).",
+      "assertion": "The cheque notice letterhead calls for advocate enrolment details. The general notice places them in the signature block.",
       "related_rule_ids": [],
       "classification": "no_rubric_rule",
       "action": "No rubric rule. Not added: no source in this project establishes it as a legal requirement for a notice. Human review.",
@@ -2140,21 +2199,21 @@
     {
       "id": "SA-011",
       "skeleton_section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#para_3_legal_basis_and_termination",
-      "assertion": "Fixed 15-day termination period for tenancy notices under s.106 TPA or rent law.",
+      "assertion": "The tenant notice varies the period by lease type, agreement and State rent law.",
       "related_rule_ids": [
         "LN-CTX-001"
       ],
-      "classification": "conflicts_with_conditional_rule",
-      "action": "Termination period depends on lease type and State rent law (to_verify). Not universal.",
+      "classification": "compatible",
+      "action": "Check the actual lease, applicable law and date of receipt against the selected period.",
       "human_review_required": true
     },
     {
       "id": "SA-012",
-      "skeleton_section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_1_standing_and_relationship",
-      "assertion": "Statute list cites BNSS s.395 (compensation) in sec_138 applicable_statutes.",
+      "skeleton_section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#prayer",
+      "assertion": "The applicable statutes list and prayer clause (c) both cite section 395 BNSS for compensation. The prayer also names former section 357 CrPC.",
       "related_rule_ids": [],
       "classification": "no_rubric_rule",
-      "action": "No rubric rule and s.395 is not in any section. Reference not verified; not added.",
+      "action": "Review this reference separately. S138-020 covers the general prayer and S138-014 covers interim compensation. The rubric has no separate scored rule for section 395 BNSS.",
       "human_review_required": true
     }
   ],
@@ -2162,25 +2221,19 @@
     {
       "rule_id": "LN-GEN-006",
       "document_type": "legal_notice",
-      "change_requested": "Make the compliance period a conditional field driven by the applicable statute or contract; do not hard-code 15 or 30 days in every notice.",
+      "change_requested": "Check the selected period against the applicable demand, contract and facts. Preserve examples as suggestions and keep the cheque and tenancy triggers distinct.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-GEN-009",
       "document_type": "legal_notice",
-      "change_requested": "Add a pre-drafting limitation check (input: cause-of-action date and limitation period). This is a process check, not drafted text. Limitation period depends on the claim; not verified.",
+      "change_requested": "Review the accrual date and applicable limitation period before drafting. Keep that review separate from the notice response period.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-FMT-001",
       "document_type": "legal_notice",
-      "change_requested": "Add a reference-number field to the breach, consumer and defamation skeletons (minor; convention).",
-      "status": "pending_upstream_change"
-    },
-    {
-      "rule_id": "LN-FMT-002",
-      "document_type": "legal_notice",
-      "change_requested": "As for LN-GEN-006: make the period conditional on the demand type.",
+      "change_requested": "Allow a reference where maintained and capture the delivery method separately from the postal address.",
       "status": "pending_upstream_change"
     },
     {
@@ -2204,37 +2257,37 @@
     {
       "rule_id": "LN-PAY-002",
       "document_type": "legal_notice",
-      "change_requested": "Add a principal and charges breakdown field to the money-recovery and salary skeletons.",
+      "change_requested": "For monetary recovery, reconcile the starting amount, credits, charges and remaining balance where applicable.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-PAY-003",
       "document_type": "legal_notice",
-      "change_requested": "Make interest conditional on a contract, a statute (Interest Act 1978 s.3) or a stated claim; keep the calculation period fields.",
+      "change_requested": "Ask whether monetary interest or damages are claimed. For interest, capture the supporting terms, rate and calculation period. Keep property rights outside this check.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "LN-PAY-004",
+      "document_type": "legal_notice",
+      "change_requested": "When requesting payment, ask for the payee and supported repayment instructions alongside the applicable consequences.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-SERVICE-001",
       "document_type": "legal_notice",
-      "change_requested": "Add a conditional delivery-evidence field where service is legally relevant.",
-      "status": "pending_upstream_change"
-    },
-    {
-      "rule_id": "LN-CTX-001",
-      "document_type": "legal_notice",
-      "change_requested": "Make the notice period conditional on lease type and the applicable State rent law. Not verified; human review.",
+      "change_requested": "Capture the chosen service method and any relevant evidence of dispatch and receipt.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-CTX-002",
       "document_type": "legal_notice",
-      "change_requested": "Add an IBC s.8 variant that uses the prescribed form (Form 3 or Form 4 under the 2016 Rules; form numbers not verified). Human review.",
+      "change_requested": "Add an operational-creditor variant supporting the applicable demand form or invoice with the prescribed notice.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "LN-CTX-003",
       "document_type": "legal_notice",
-      "change_requested": "Add an MSMED variant after the amendment and commencement are verified against official text. Human review.",
+      "change_requested": "Add a supplier-specific variant that checks eligibility, dates and the applicable payment rules.",
       "status": "pending_upstream_change"
     },
     {
@@ -2246,61 +2299,91 @@
     {
       "rule_id": "S138-004",
       "document_type": "sec138_complaint",
-      "change_requested": "Replace the 3-month averment with the statutory test in S138-004. Record the RBI direction (S138-012) as a separate, human-reviewed note. Upstream change requested from the skeleton owner.",
+      "change_requested": "Use the earlier of six months and instrument validity for S138-004. Address the bank direction separately under S138-012.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "S138-008",
+      "document_type": "sec138_complaint",
+      "change_requested": "Distinguish the delivery branch from the account branch. For the same payee or holder and drawer, record any qualifying earlier complaint, its court, transfer history and pending status. Review venue separately from a possible duplicate on the same cheque.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-009",
       "document_type": "sec138_complaint",
-      "change_requested": "Add a conditional bank-memo evidence note. Not required in every complaint; s.146 authority is to_verify.",
+      "change_requested": "Add a conditional bank-memo evidence note. Check the official mark under section 146.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-010",
       "document_type": "sec138_complaint",
-      "change_requested": "Make the s.145 affidavit conditional on the election; keep the verification clause for the complaint itself if separately required. Human review.",
+      "change_requested": "Make the evidence filing depend on the applicable evidence procedure. Keep complaint verification separate.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "S138-011",
+      "document_type": "sec138_complaint",
+      "change_requested": "Keep the quoted reason and flag reasons requiring a separate legal assessment.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-012",
       "document_type": "sec138_complaint",
-      "change_requested": "Upstream: separate the bank direction from the statutory test. Advocate review required before any deadline is stated as a requirement.",
+      "change_requested": "Check the instrument date, covered bank and applicable direction before using three months. Refer uncertain cases for review.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "S138-013",
+      "document_type": "sec138_complaint",
+      "change_requested": "Check entity type and the basis for each person individually, including consent, connivance or neglect where relevant.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-014",
       "document_type": "sec138_complaint",
-      "change_requested": "Add a conditional interim-compensation paragraph with the statutory ceiling (ceiling to be verified against the amended text).",
+      "change_requested": "Separate the section 143A request and include it only when sought. Retain the 20% ceiling, identify the cheque amount as the base and leave the award to the court.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-015",
       "document_type": "sec138_complaint",
-      "change_requested": "Add a conditional BNSS s.223 check. The interaction with NI Act s.145 is unresolved (advocate review).",
+      "change_requested": "Add a conditional BNSS s.223 check. Review NI Act section 145 evidence separately from pre-cognizance summons under direction 36(E).",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-016",
       "document_type": "sec138_complaint",
-      "change_requested": "Add a conditional synopsis section after the paragraph 36-D text and paragraph 40 scope have been verified against the official PDF. Human review.",
+      "change_requested": "Place the paragraph 36(D) synopsis immediately after the index and before the complaint.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "S138-018",
       "document_type": "sec138_complaint",
-      "change_requested": "Add an accused contact-details and affidavit paragraph at filing, conditional on the directions' applicability (paragraph 40). Human review.",
+      "change_requested": "Where the filing directions apply, collect verified contact particulars and a dedicated affidavit. Keep them separate from dispatch records and proof of service.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "BAIL-003",
       "document_type": "regular_bail",
-      "change_requested": "Add a provision selector (s.478 bailable; s.480 non-bailable; s.483 High Court or Sessions). Note: s.486 appears in the skeleton but no rubric rule covers it; not added.",
+      "change_requested": "Use the selected forum and offence classification to choose the provision, including a section 478 route where applicable.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "BAIL-004",
+      "document_type": "regular_bail",
+      "change_requested": "Ask which acts are attributed to this applicant and distinguish any co-accused.",
       "status": "pending_upstream_change"
     },
     {
       "rule_id": "BAIL-007",
       "document_type": "regular_bail",
       "change_requested": "Add a s.483(1) first-proviso branch with the recorded-reasons exception.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "BAIL-009",
+      "document_type": "regular_bail",
+      "change_requested": "Distinguish pending proceedings, prior convictions and other concluded cases where relevant.",
       "status": "pending_upstream_change"
     },
     {
@@ -2313,6 +2396,12 @@
       "rule_id": "BAIL-011",
       "document_type": "regular_bail",
       "change_requested": "Add a bond-amount field conditioned on a court-fixed amount (s.484).",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "BAIL-013",
+      "document_type": "regular_bail",
+      "change_requested": "Where an earlier application exists, ask about any material change relied on and its supporting record.",
       "status": "pending_upstream_change"
     },
     {
@@ -2330,7 +2419,7 @@
     {
       "rule_id": "BAIL-016",
       "document_type": "regular_bail",
-      "change_requested": "Add a transition check that records the code governing the proceeding (CrPC 1973 or BNSS 2023). Advocate review required (no Supreme Court ruling located).",
+      "change_requested": "Record the proceeding, relevant commencement date, pending status and basis for selecting the code. Check the separate custody rule under BAIL-019.",
       "status": "pending_upstream_change"
     },
     {
@@ -2342,7 +2431,7 @@
     {
       "rule_id": "BAIL-018",
       "document_type": "regular_bail",
-      "change_requested": "Add a conditional informant-presence check for s.65 and s.70(2) offences. Advocate review (hearing with absent informant).",
+      "change_requested": "Add a conditional attendance check for the informant or authorised person in the specified section 65 and 70(2) cases.",
       "status": "pending_upstream_change"
     },
     {
@@ -2355,6 +2444,18 @@
       "rule_id": "BAIL-020",
       "document_type": "regular_bail",
       "change_requested": "Add a bailable-offence route under s.478 that does not require the non-bailable process.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "S138-022",
+      "document_type": "sec138_complaint",
+      "change_requested": "Determine the applicable verification format before requiring this affidavit. Keep evidence and contact affidavits distinct.",
+      "status": "pending_upstream_change"
+    },
+    {
+      "rule_id": "BAIL-024",
+      "document_type": "regular_bail",
+      "change_requested": "Check local requirements before requiring verification or an affidavit. Confirm the permitted declarant and any attestation.",
       "status": "pending_upstream_change"
     }
   ],
@@ -2503,7 +2604,160 @@
   },
   "change_classification": {
     "completed_local_work": "Mapping of all 71 rules, observed-coverage assessment, compatibility status, human-review flags, skeleton assertion classification, section index, validation tests.",
-    "pending_upstream_changes": "Requested changes to Deva's skeleton files. None has been made, approved, or implemented by Deva. Listed in upstream_changes_requested with status pending_upstream_change.",
+    "pending_upstream_changes": "Suggested changes only. No upstream changes were made or submitted in this review.",
     "not_done": "No change has been made to Deva's repository. No rubric rule has been changed to match a skeleton."
+  },
+  "section_review": [
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Check the identity and address of the contracting client, including an entity name where applicable. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/breach-of-contract/legal_notice_breach_of_contract.json#para_2_client_performance",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "Identify each relevant obligation, evidence of performance or nonperformance, and payment or performance dates.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/cheque-bounce/legal_notice_cheque_bounce.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Confirm the instructing claimant, capacity as payee or holder, address and any entity representative. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Match the consumer and residential address to the instructions. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/consumer-complaint/legal_notice_consumer_complaint.json#para_3_prior_complaint_unresolved",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "If customer care was contacted, verify date, ticket reference, response and outstanding issues. Do not assume a complaint was made.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Check identity, occupation or designation and address where supplied. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_2_publication_and_falsity",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "Check the alleged audience or platform and the client’s position on falsity. Distinguish allegations from findings.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/defamation/legal_notice_defamation.json#para_3_reputational_harm",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "Connect each claimed reputational or business effect to a specific supported incident.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#salutation",
+      "rule_ids": [],
+      "review": "Review the greeting for fit with the addressee. Allow equivalent forms. A greeting alone does not establish party identity.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Check capacity to give instructions, client identity, address and relevant parentage. Confirm authority to serve the notice. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_4_cause_of_action_and_harm",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "Check the triggering event, accrual date and particular loss or harm asserted.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/legal_notice_general.json#para_7_office_record",
+      "rule_ids": [],
+      "review": "Confirm retention with the sender before including an office-copy statement. If unknown, request confirmation or omit the assertion.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Identify the instructing creditor and address. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/money-recovery/legal_notice_money_recovery.json#para_2_repayment_promise_and_default",
+      "rule_ids": [
+        "LN-GEN-002"
+      ],
+      "review": "Check the agreed due date, relevant reminders and payment history before alleging default.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/property-dispute/legal_notice_property_dispute.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Identify the client giving instructions in the property matter. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/salary-non-payment/legal_notice_salary_non_payment.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Confirm the employee, designation, joining date and any actual end date. Do not infer separation. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/legal-notice/tenant-eviction/legal_notice_tenant_eviction.json#salutation_and_instruction_opening",
+      "rule_ids": [
+        "LN-GEN-001"
+      ],
+      "review": "Match the landlord or owner, representative capacity and precise leased premises. Review authority where applicable. Greeting style is unscored.",
+      "additional_score": false
+    },
+    {
+      "section": "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#para_9_presumptions_and_non_duplication",
+      "rule_ids": [
+        "S138-003"
+      ],
+      "review": "Review the two rebuttable presumptions under the debt rule. Separately use S138-016 to compare prior matters in the synopsis with records for this instrument. Neither the invocation nor a negative declaration is a separate scored requirement. The synopsis itself is still absent from the template.",
+      "additional_score": false
+    }
+  ],
+  "accompanying_filings_index": {
+    "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#registry_bail_proforma": true,
+    "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#supporting_documents": true,
+    "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#vakalatnama": true,
+    "integration/skeleton-snapshot/skeletons/regular-bail-application/regular_bail_application.json#post_grant_bail_bond_form_45": false,
+    "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#index": false,
+    "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#list_of_documents": true,
+    "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#list_of_witnesses": true,
+    "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#evidence_affidavit_sec_145": true,
+    "integration/skeleton-snapshot/skeletons/sec-138-ni-act-complaint/sec_138_ni_act_complaint.json#vakalatnama": true
   }
 }

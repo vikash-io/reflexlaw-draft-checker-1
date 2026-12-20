@@ -7,6 +7,7 @@ import copy
 import json
 import re
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -90,9 +91,48 @@ class RubricFileTests(unittest.TestCase):
                 self.assertTrue(entry["primary_source_ids"], f"{r['id']} has no primary source ID")
 
     def test_no_rule_is_confirmed_without_official_access(self):
-        # Selected passages were reviewed. No complete rule has final sign-off.
-        confirmed = [r["id"] for r in ALL_RULES if r["verification_status"] == "confirmed"]
-        self.assertEqual(confirmed, [], "confirmed requires an official source record")
+        registry = json.loads((ROOT / "references/references.json").read_text())
+        records = {x["id"]: x for x in registry["sources"]}
+        log = (ROOT / "references/source-verification-log.md").read_text()
+        for rule in ALL_RULES:
+            if rule["verification_status"] != "confirmed":
+                continue
+            rid = rule["id"]
+            self.assertIn("### " + rid, log)
+            entry = log.split("### " + rid, 1)[1].split("\n##", 1)[0]
+            self.assertIn(rule["statutory_source"]["url"], entry)
+            self.assertTrue(SOURCE_MAP[rid]["primary_source_ids"])
+            for sid in SOURCE_MAP[rid]["primary_source_ids"]:
+                self.assertIn(f"[{sid}](https://", entry)
+                self.assertEqual(records[sid]["verification_status"], "official_excerpt")
+                self.assertIn(rid, records[sid]["applicable_rubric_rule_ids"])
+
+    def test_december_review_and_guidance(self):
+        by_id = {r["id"]: r for r in ALL_RULES}
+        for rid, phrase in {
+            "LN-CTX-001": "receipt", "LN-CTX-003": "compounded monthly",
+            "BAIL-016": "pending", "BAIL-017": "receipt of notice",
+            "S138-009": "rebuttable", "S138-015": "pre-cognizance summons",
+            "S138-016": "immediately after the index", "S138-018": "affidavit of service",
+        }.items():
+            rule = by_id[rid]
+            self.assertEqual(rule["verification_status"], "confirmed", rid)
+            self.assertIn(phrase, rule["description"] + " " + rule["validation_guidance"])
+
+    def test_source_links_match_in_both_directions(self):
+        folder = ROOT / "references"
+        registry = json.loads((folder / "references.json").read_text())
+        by_id = {r["id"]: r for r in registry["sources"]}
+        for sid, source in by_id.items():
+            linked = {rid for rid, row in SOURCE_MAP.items()
+                      if sid in row["primary_source_ids"] + row["textual_source_ids"]}
+            self.assertEqual(set(source["applicable_rubric_rule_ids"]), linked, sid)
+        for name, key in (("statutory-sources", "sources"), ("case-law-sources", "cases")):
+            details = json.loads((folder / (name + ".json")).read_text())
+            for record in details[key]:
+                sid = record["id"]
+                for field in ("verification_status", "applicable_rubric_rule_ids"):
+                    self.assertEqual(record[field], by_id[sid][field], sid)
 
     def test_summary_file_matches_data(self):
         summary = json.loads((ROOT / "reports/verification-summary.json").read_text(encoding="utf-8"))
@@ -144,9 +184,10 @@ class NegativeIntegrityTests(unittest.TestCase):
         self.assertNotEqual(len(ids), len(set(ids)))
 
     def test_confirmed_policy_detects_a_confirmed_rule(self):
-        doc = copy.deepcopy(ALL_RULES)
-        doc[0]["verification_status"] = "confirmed"
-        self.assertEqual([r["id"] for r in doc if r["verification_status"] == "confirmed"], [doc[0]["id"]])
+        unconfirmed = next(r for r in ALL_RULES if r["verification_status"] == "recommendation")
+        with unittest.mock.patch.dict(unconfirmed, verification_status="confirmed"):
+            with self.assertRaises(AssertionError):
+                RubricFileTests().test_no_rule_is_confirmed_without_official_access()
 
 
 if __name__ == "__main__":
