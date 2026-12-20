@@ -2,6 +2,10 @@
 
 The standalone checker reads the three LAW-23 version 1.6.3 rubrics. It covers 25 notice, 22 complaint and 24 regular bail rules with 71 sets of text cues. The [CLI guide](../checker/README.md) documents installation and interpretation.
 
+## Version 0.5.4 facts comparison
+
+Reworded sentences no longer count as unsupported when every content word appears in the facts. See the [checker guide](../checker/README.md#version-054) and the [regression tests](../tests/test_law24_support.py). All six seeded reports keep their findings and scores. The Bail 2 report now names the unsupported words (aircraft, private, purchased) in its message.
+
 ## Version 0.5.3 release checks
 
 The installed wheel and the repository command produced equivalent JSON on the six original text fixtures. The [18 format checks](LAW24-acceptance.csv) reproduced all 18 expected rule and finding pairs per format across TXT, DOCX and text PDF. Each format preserved scores, status, finding text and character offsets. The input set contains two drafts per document type. Two drafts also have supplied facts. These are repeated encodings of six examples.

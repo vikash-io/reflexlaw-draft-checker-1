@@ -390,7 +390,8 @@ def compare(report, facts):
             if value not in pool and (pool or not literal):
                 report.flag(
                     rid,
-                    "fact_conflict" if known[key] else "unsupported_fact",
+                    # An unlabelled date has no counterpart to conflict with.
+                    "fact_conflict" if known[key] and key != "date" else "unsupported_fact",
                     span,
                     f"Check {key} against the supplied facts.",
                     category="fidelity",
@@ -625,6 +626,9 @@ def review_claims(report, facts):
         )
 
     sources = {normalize(s) for s in re.split(split, facts, flags=re.IGNORECASE)}
+    from .support import Facts
+
+    support = Facts(facts, report.text)
     request_label = re.compile(
         r"^\s*(?:prayer|demand|consequences|legal basis|relief sought)\s*[:–-]", re.I
     )
@@ -688,7 +692,7 @@ def review_claims(report, facts):
             cause = grounds.search(sentence, request.end())
             if cause:
                 claim = sentence[cause.end():].rstrip()
-                if normalize(claim) in sources:
+                if normalize(claim) in sources or not support.gaps(claim):
                     continue
                 if claim:
                     report.flag(
@@ -716,10 +720,14 @@ def review_claims(report, facts):
         if re.fullmatch(r"\s*[\w .-]{1,32}\s*[:=]\s*.+", sentence):
             if any(not sentence[end:].strip() for _, _, (_, end) in fields(sentence)):
                 continue
+        gaps = support.gaps(sentence)
+        if not gaps:
+            continue
         report.flag(
             report.link("claim"),
             "unsupported_claim",
             span,
-            "No matching statement in source facts. Check additions, role changes, negation or paraphrasing.",
+            "Not supported by the source facts: " + ", ".join(gaps)
+            + ". Check additions, role changes, negation or paraphrasing.",
             category="fidelity",
         )

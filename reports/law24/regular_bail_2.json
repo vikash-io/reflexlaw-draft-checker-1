@@ -938,7 +938,7 @@
       "severity": "major",
       "category": "fidelity",
       "kind": "unsupported_claim",
-      "message": "No matching statement in source facts. Check additions, role changes, negation or paraphrasing.",
+      "message": "Not supported by the source facts: aircraft, private, purchased. Check additions, role changes, negation or paraphrasing.",
       "span": {
         "start": 295,
         "end": 337,

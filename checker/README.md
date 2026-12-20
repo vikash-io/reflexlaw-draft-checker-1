@@ -10,6 +10,16 @@ check --type regular_bail --draft tests/drafts/regular_bail_2.txt --facts tests/
 
 The input can come from any drafting system. Use English, UTF-8 TXT, DOCX or text-based PDF, up to 25 MiB and 500 PDF pages. The optional facts file accepts the same formats. Exit code 0 means the report was produced, including drafts with findings. Invalid or unreadable input exits 2 with a JSON error on stderr. Do not send client material in examples or commit reports containing private text.
 
+## Version 0.5.4
+
+The [facts comparison](support.py) accepts reworded sentences. A draft sentence is supported when each content word it asserts appears in the facts file. Function words, drafting and legal framing (court, jurisdiction, legally enforceable debt, issued, memo and similar), dates, amounts, identifiers and statutory durations need no support. The value checks compare dates, amounts and identifiers separately.
+
+- An `unsupported_claim` message names the words the facts do not support, for example `Not supported by the source facts: Arun, Kumar, Madurai, wedding`.
+- Guards keep the earlier protections. Counts must match in digits or words. A negation must agree with the related facts. Party roles map to the declared names. Two names in the reverse order to the facts are flagged.
+- An unlabelled date with no counterpart in the facts is now `unsupported_fact`, not `fact_conflict`.
+
+The checker does not infer converse verbs. For example, "borrowed from" is still flagged against facts that say "lent to". Addresses, places and banks absent from the facts are flagged by design. On one probe draft whose facts were fully supported, the number of flagged sentences fell from 10 to 5, and the remaining five each name a detail missing from the facts. Scores for the six seeded drafts are unchanged.
+
 ## Version 0.5.3
 
 The [supporting detail checks](details.py) use the existing severity weights and preserve source offsets.
