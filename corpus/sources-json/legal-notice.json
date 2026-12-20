@@ -1,7 +1,7 @@
 {
   "doc_type": "legal_notice",
   "display_name": "Legal Notice",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "scope_note": "Sources used by, or referenced in, the rubric and skeleton work for this document type. Each source ID is unique within this file. The same statute may appear in more than one catalogue when more than one document type relies on it; references/references.json holds one entry per ID.",
   "source_type_legend": {
     "primary": "Statute, rule, notification, RBI direction or judgment",
@@ -15,7 +15,8 @@
     "reproduction_only": "Read from a third-party reproduction, not the official text.",
     "secondary_only": "Described only in secondary commentary or news coverage.",
     "identified_only": "Named in audit notes; no source was located or read.",
-    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
+    "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
   "counts": {
     "total": 47,
@@ -32,8 +33,10 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Code of Civil Procedure, 1908",
       "section_or_paragraph": "80(1), 80(2), 80(3)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/527445",
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=62"
+      ],
       "publication_or_judgment_date": "1908",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
@@ -42,29 +45,31 @@
         "LN-CPC-002",
         "LN-CPC-003"
       ],
-      "verification_status": "secondary_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Section 80(3) safeguard was read only in a law-report summary (advocatekhoj), not the statute. Rubric URL unresolved (India Code blocked)."
+      "notes_and_limitations": "Section 80(1)–(3). Written particulars, delivery and waiting period, leave for urgent suits and protection for qualifying defects. Check local amendments."
     },
     {
       "source_id": "STAT-INTEREST-1978-S3",
-      "title": "Interest Act, 1978 — 3(1)(b), 3(3)(a)",
+      "title": "Interest Act, 1978 — 3(1) and 3(3)(a)",
       "source_category": "statute",
       "document_type": "legal_notice",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Interest Act, 1978",
-      "section_or_paragraph": "3(1)(b), 3(3)(a)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/526600",
-      "additional_urls": null,
+      "section_or_paragraph": "3(1) and 3(3)(a)",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=4",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=5"
+      ],
       "publication_or_judgment_date": "1978",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-PAY-003"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Earlier reproduced-text checks used a UK statute by mistake and were discarded. The Indian text is unverified."
+      "notes_and_limitations": "Section 3(1) and (3)(a). Court discretion, written notice, interest period and contractual exclusions."
     },
     {
       "source_id": "STAT-NI-1881-S138",
@@ -74,32 +79,27 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "138 (Explanation; provisos (a), (b), (c))",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535883",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
-        "LN-NI-001",
-        "S138-003",
-        "S138-004",
-        "S138-005",
-        "S138-006",
-        "S138-011"
+        "LN-NI-001"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read in this session. Amendment history not recorded in the audit files."
+      "notes_and_limitations": "Section 138, explanation and provisos (a)–(c). Enforceable liability, statutory return grounds, earlier presentation limit, written demand and payment windows."
     },
     {
       "source_id": "STAT-TPA-1882-S106",
-      "title": "Transfer of Property Act, 1882 — 106(1), 106(3), 106(4)",
+      "title": "Transfer of Property Act, 1882 — 106(1)–(4)",
       "source_category": "statute",
       "document_type": "legal_notice",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Transfer of Property Act, 1882",
-      "section_or_paragraph": "106(1), 106(3), 106(4)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535285",
+      "section_or_paragraph": "106(1)–(4)",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=38",
       "additional_urls": null,
       "publication_or_judgment_date": "1882",
       "amendment_or_commencement_date": null,
@@ -107,9 +107,9 @@
       "applicable_rubric_rule_ids": [
         "LN-CTX-001"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "s.106(4) form requirements seen in a reproduction (Indian Kanoon, Act 3 of 2003). s.106(3) numbering not verified. State rent laws not checked."
+      "notes_and_limitations": "Section 106(1)–(4). Default periods, receipt, short notice and service."
     },
     {
       "source_id": "STAT-TPA-1882-S111",
@@ -137,17 +137,19 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Insolvency and Bankruptcy Code, 2016",
       "section_or_paragraph": "8",
-      "source_url": "https://indiacode.gov.in/handle/123456789/544088",
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=27",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=28"
+      ],
       "publication_or_judgment_date": "2016",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-CTX-002"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read. Applies to operational creditors and corporate debtors only (rubric)."
+      "notes_and_limitations": "Section 8(1)–(2). Default, notice or invoice and response within ten days of receipt."
     },
     {
       "source_id": "STAT-IBC-RULES-2016-R5",
@@ -157,7 +159,7 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Insolvency and Bankruptcy (Application to Adjudicating Authority) Rules, 2016",
       "section_or_paragraph": "Rule 5 (and Forms 3 and 4 as cited in rubric)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/544088",
+      "source_url": "https://ibbi.gov.in/webadmin/pdf/legalframwork/2017/Jul/Application_to_Adjudicating_Authority_Rules.pdf#page=15",
       "additional_urls": null,
       "publication_or_judgment_date": "2016",
       "amendment_or_commencement_date": null,
@@ -165,49 +167,56 @@
       "applicable_rubric_rule_ids": [
         "LN-CTX-002"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Same URL as s.8 in the rubric. Form numbers and the ten-day period not verified."
+      "notes_and_limitations": "Rule 5. Form 3 or invoice with Form 4, service options and information utility filing. Check the form version at filing."
     },
     {
       "source_id": "STAT-MSMED-2006-S2-S15-S16",
-      "title": "Micro, Small and Medium Enterprises Development Act, 2006 — 2(b), 2(n), 15, 16",
+      "title": "Micro, Small and Medium Enterprises Development Act, 2006 — 2(b), 2(n), 8, 15, 15A and 16",
       "source_category": "statute",
       "document_type": "legal_notice",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Micro, Small and Medium Enterprises Development Act, 2006",
-      "section_or_paragraph": "2(b), 2(n), 15, 16",
-      "source_url": "https://indiacode.gov.in/handle/123456789/547287",
-      "additional_urls": null,
+      "section_or_paragraph": "2(b), 2(n), 8, 15, 15A and 16",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=11",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=5",
+        "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=6",
+        "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=10"
+      ],
       "publication_or_judgment_date": "2006",
-      "amendment_or_commencement_date": "Amended by the MSMED (Amendment) Act, 2026 (see STAT-MSMED-AMEND-2026). Secondary reports disagree on whether s.14 or s.16 is amended. | Amended definitions reported in force 15 October 2026 (secondary reports).",
+      "amendment_or_commencement_date": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Rubric states ss.15 and 16 are unchanged; this is contradicted by secondary reports. Verify amended text before reliance."
+      "notes_and_limitations": "Sections 2(b), 2(n), 8, 15, 15A and 16. Check supplier status and acceptance before computing payment deadlines and interest. Check invoice settlement separately."
     },
     {
       "source_id": "STAT-MSMED-AMEND-2026",
-      "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 — Sections 2 to 7, 11 to 17 as reported (s.6 reported as amending an interest provision; s.7 inserts s.15A)",
+      "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 — sections 2, 5, 6 and 7",
       "source_category": "statute",
       "document_type": "legal_notice",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026",
-      "section_or_paragraph": "Sections 2 to 7, 11 to 17 as reported (s.6 reported as amending an interest provision; s.7 inserts s.15A)",
-      "source_url": null,
-      "additional_urls": null,
+      "section_or_paragraph": "2, 5, 6, 7",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=1",
+      "additional_urls": [
+        "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=2",
+        "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=3"
+      ],
       "publication_or_judgment_date": "2026",
-      "amendment_or_commencement_date": "Assent reported as 13 August 2026. | Notification S.O. 5575(E) dated 12 October 2026 reported to bring ss.2–7, 11 and 13–17 into force on 15 October 2026, and s.12 on 15 December 2026. One Bar & Bench article reports the Act in force on 13.08.2026 (conflict).",
+      "amendment_or_commencement_date": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
-      "verification_status": "secondary_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Act text not read in official form. s.15A reported to apply to CPSEs (TReDS), not private buyers."
+      "notes_and_limitations": "Act 16 of 2026, sections 2 and 5–7. Changes to definitions, registration, section 14 and new section 15A. No rewrite of sections 2(b), 2(n), 15 or 16."
     },
     {
       "source_id": "NOTIF-MSMED-SO-5575E",
@@ -217,17 +226,17 @@
       "issuing_authority": "Reserve Bank of India",
       "act_or_case_name": "MSMED (Amendment) Act, 2026: commencement notification",
       "section_or_paragraph": "Commencement provisions",
-      "source_url": null,
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf#page=2",
       "additional_urls": null,
       "publication_or_judgment_date": "2026",
-      "amendment_or_commencement_date": "Dated 12 October 2026 (per secondary reports); brings into force on 15 October 2026 and 15 December 2026 as stated under STAT-MSMED-AMEND-2026.",
+      "amendment_or_commencement_date": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "The notification was not located or read. Gazette homepage loaded (egazette.gov.in) but the notification was not found there. A different notification (S.O. 3339(E), 22 June 2026) appeared in search and was not used."
+      "notes_and_limitations": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026."
     },
     {
       "source_id": "STAT-AC-1996-S21",
@@ -237,7 +246,7 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Arbitration and Conciliation Act, 1996",
       "section_or_paragraph": "21",
-      "source_url": "https://indiacode.gov.in/handle/123456789/520627",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content#page=17",
       "additional_urls": null,
       "publication_or_judgment_date": "1996",
       "amendment_or_commencement_date": null,
@@ -245,9 +254,9 @@
       "applicable_rubric_rule_ids": [
         "LN-CTX-004"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read. Commencement on receipt of the request unless parties agree otherwise (rubric)."
+      "notes_and_limitations": "Section 21. Receipt of a request to refer the particular dispute starts proceedings unless the parties agree otherwise."
     },
     {
       "source_id": "STAT-BNS-2023-S356",
@@ -275,17 +284,19 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Indian Contract Act, 1872",
       "section_or_paragraph": "73, 74 (and 37, 39 as in skeleton)",
-      "source_url": null,
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content#page=29",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content#page=31"
+      ],
       "publication_or_judgment_date": "1872",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "LN-PAY-003"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Referenced in LN-PAY-003 guidance and the breach-of-contract skeleton. Relevance and penalty rules not verified."
+      "notes_and_limitations": "Sections 73 and 74 only. Loss from breach and reasonable compensation within the stipulated ceiling."
     },
     {
       "source_id": "STAT-LIMITATION-1963",

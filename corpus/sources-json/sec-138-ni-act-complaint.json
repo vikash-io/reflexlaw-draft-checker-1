@@ -1,7 +1,7 @@
 {
   "doc_type": "sec_138_ni_act_complaint",
   "display_name": "Section 138 NI Act Complaint",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "scope_note": "Sources used by, or referenced in, the rubric and skeleton work for this document type. Each source ID is unique within this file. The same statute may appear in more than one catalogue when more than one document type relies on it; references/references.json holds one entry per ID.",
   "source_type_legend": {
     "primary": "Statute, rule, notification, RBI direction or judgment",
@@ -15,11 +15,12 @@
     "reproduction_only": "Read from a third-party reproduction, not the official text.",
     "secondary_only": "Described only in secondary commentary or news coverage.",
     "identified_only": "Named in audit notes; no source was located or read.",
-    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
+    "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
   "counts": {
-    "total": 28,
-    "primary": 17,
+    "total": 29,
+    "primary": 18,
     "secondary": 5,
     "sample": 6
   },
@@ -32,22 +33,22 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "138 (Explanation; provisos (a), (b), (c))",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535883",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
-        "LN-NI-001",
         "S138-003",
         "S138-004",
         "S138-005",
         "S138-006",
+        "S138-007",
         "S138-011"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Official text not read in this session. Amendment history not recorded in the audit files."
+      "notes_and_limitations": "Section 138, explanation and provisos (a)–(c). Enforceable liability, statutory return grounds, earlier presentation limit, written demand and payment windows."
     },
     {
       "source_id": "STAT-NI-1881-S141",
@@ -57,17 +58,22 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "141(1), 141(2) and provisos",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535887",
-      "additional_urls": null,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
+        "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=18",
+        "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=32",
+        "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=33"
+      ],
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "S138-013"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Rubric guidance notes the provisos to s.141(1). The LLP coverage stated in the skeleton is not addressed by any source here."
+      "notes_and_limitations": "Section 141(1)–(2) and provisos cover the two liability routes, exceptions and entity definitions. See also 2026 INSC 1352, paragraphs 46–48, on control at the relevant time."
     },
     {
       "source_id": "STAT-NI-1881-S142",
@@ -77,7 +83,7 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "142(1)(a), 142(1)(b) and proviso, 142(2) and Explanation",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535888",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
@@ -87,9 +93,9 @@
         "S138-007",
         "S138-008"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Rubric cites s.142(1)(a) under S138-001 and s.142(1)(b) under S138-007 at the same URL. Not read from the official text."
+      "notes_and_limitations": "Section 142(1)(a)–(b), proviso and (2) with explanation. Standing, writing, filing period, sufficient cause and branch tests."
     },
     {
       "source_id": "STAT-NI-1881-S143A",
@@ -98,8 +104,8 @@
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
-      "section_or_paragraph": "143A",
-      "source_url": "https://indiacode.gov.in/handle/123456789/538062",
+      "section_or_paragraph": "143A(1)–(4)",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
@@ -107,9 +113,9 @@
       "applicable_rubric_rule_ids": [
         "S138-014"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Ceiling (20 per cent), timing and discretion stated in rubric guidance only."
+      "notes_and_limitations": "Section 143A(1)–(4). Stage, discretion, cap, payment window and repayment with interest on acquittal."
     },
     {
       "source_id": "STAT-NI-1881-S145",
@@ -119,17 +125,18 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "145(1), 145(2)",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535892",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
-        "S138-010"
+        "S138-010",
+        "S138-015"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Wording was checked only against a reproduction (incometaxindia.gov.in) and quotations in case law. Scope of cross-examination under s.145(2) is contested."
+      "notes_and_limitations": "Section 145(1)–(2). Complainant evidence by affidavit, just exceptions and examination on application."
     },
     {
       "source_id": "STAT-NI-1881-S146",
@@ -139,7 +146,7 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
       "section_or_paragraph": "146",
-      "source_url": "https://indiacode.gov.in/handle/123456789/535893",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31",
       "additional_urls": null,
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
@@ -147,27 +154,31 @@
       "applicable_rubric_rule_ids": [
         "S138-009"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Presumption text read only as reproduced in secondary sources. Source of that reproduction was not recorded."
+      "notes_and_limitations": "Section 146. Rebuttable presumption on production of an officially marked bank slip or memo."
     },
     {
       "source_id": "STAT-NI-1881-S118-S139",
-      "title": "Negotiable Instruments Act, 1881 — 118, 139",
+      "title": "Negotiable Instruments Act, 1881 — 118(a) and 139",
       "source_category": "statute",
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Negotiable Instruments Act, 1881",
-      "section_or_paragraph": "118, 139",
-      "source_url": null,
-      "additional_urls": null,
+      "section_or_paragraph": "118(a) and 139",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=25",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+      ],
       "publication_or_judgment_date": "1881",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
-      "applicable_rubric_rule_ids": [],
-      "verification_status": "not_accessed",
+      "applicable_rubric_rule_ids": [
+        "S138-003"
+      ],
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": true,
-      "notes_and_limitations": "Referenced only in the Section 138 skeleton (presumptions paragraph). No rubric rule covers it."
+      "notes_and_limitations": "Sections 118(a) and 139. Rebuttable presumptions of consideration and discharge of a debt or liability."
     },
     {
       "source_id": "STAT-NI-1881-S143",
@@ -214,29 +225,29 @@
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Reserve Bank of India",
       "act_or_case_name": "RBI direction under s.35A Banking Regulation Act, 1949 (presentment period)",
-      "section_or_paragraph": "Paragraph 2 as retrieved (states an intention to reduce the presentment period; no number of months stated)",
-      "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805",
+      "section_or_paragraph": "RBI/2011-12/251, 4 November 2011, operative direction under Section 35A",
+      "source_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf#page=1",
       "additional_urls": null,
       "publication_or_judgment_date": "2011",
-      "amendment_or_commencement_date": "Dated 4 November 2011 (rubric). Effective date for cheques dated on or after 1 April 2012 is reported, not confirmed.",
+      "amendment_or_commencement_date": "Instruments dated on or after 1 April 2012.",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "S138-012"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Operative paragraph not confirmed. The three-month figure reported in the rubric is not stated in the paragraph retrieved. Fetch returned a summary.",
+      "notes_and_limitations": "RBI/2011-12/251. Three-month payment restriction for covered instruments dated from 1 April 2012. Check later bank-specific directions.",
       "notes": "Search-result reproduction from rbi.org.in (accessed 15 December 2026) shows the direction addressed to banks: presentment period reduced to three months for instruments dated on or after 1 April 2012 (Banking Regulation Act 1949 s.35A). Not read in full; not an official full-text read. Not the statutory test in NI Act s.138 proviso (a)."
     },
     {
       "source_id": "RBI-KYC-DIR-2025-REPORTED",
-      "title": "RBI (Commercial Banks - Know Your Customer) Directions, 2025 — Para 67 (as reported)",
+      "title": "RBI (Commercial Banks – Know Your Customer) Directions, 2025 — paragraphs 3 and 67",
       "source_category": "rbi_direction",
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Reserve Bank of India",
       "act_or_case_name": "RBI (Commercial Banks - Know Your Customer) Directions, 2025",
-      "section_or_paragraph": "Para 67 (as reported)",
-      "source_url": null,
+      "section_or_paragraph": "3 and 67",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13141",
       "additional_urls": null,
       "publication_or_judgment_date": "2025",
       "amendment_or_commencement_date": null,
@@ -244,9 +255,9 @@
       "applicable_rubric_rule_ids": [
         "S138-012"
       ],
-      "verification_status": "not_accessed",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Reported as a consolidated source for the presentment provision. Not verified. Retrieve the official text before citing."
+      "notes_and_limitations": "Commercial Banks KYC Directions, 2025, paragraphs 3 and 67, updated 27 November 2026. Scope and three-month restriction."
     },
     {
       "source_id": "STAT-BNSS-2023-S223",
@@ -256,17 +267,17 @@
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
       "section_or_paragraph": "223(1) and first proviso",
-      "source_url": "https://indiacode.gov.in/handle/123456789/546323",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=88",
       "additional_urls": null,
       "publication_or_judgment_date": "2023",
-      "amendment_or_commencement_date": "In force 1 July 2024 (rubric BAIL-016 states BNSS commenced on that date; not separately confirmed).",
+      "amendment_or_commencement_date": "1 July 2024 under S.O. 848(E).",
       "source_type": "primary",
       "applicable_rubric_rule_ids": [
         "S138-015"
       ],
-      "verification_status": "reproduction_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Text read from reproductions (Indian Kanoon) and a quotation. Sequencing with s.145 NI Act unresolved."
+      "notes_and_limitations": "Section 223(1). General examination on oath and provisos. See the specific Supreme Court direction for section 138."
     },
     {
       "source_id": "STAT-BNSS-2023-S395",
@@ -288,23 +299,24 @@
     },
     {
       "source_id": "STAT-CRPC-1973",
-      "title": "Code of Criminal Procedure, 1973 — Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
+      "title": "Code of Criminal Procedure, 1973 — sections 436, 437 and 439 for saved bail matters",
       "source_category": "statute",
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Parliament of India",
       "act_or_case_name": "Code of Criminal Procedure, 1973",
-      "section_or_paragraph": "Various (sections 357, 436A, 437, 439, 441A as cited in skeletons; not verified)",
-      "source_url": null,
-      "additional_urls": null,
+      "section_or_paragraph": "436, 437 and 439 for saved bail matters",
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=152",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=153",
+        "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=155"
+      ],
       "publication_or_judgment_date": "1973",
       "amendment_or_commencement_date": "Replaced by BNSS 2023 from 1 July 2024 (subject to savings in s.531).",
       "source_type": "primary",
-      "applicable_rubric_rule_ids": [
-        "BAIL-016"
-      ],
-      "verification_status": "not_accessed",
+      "applicable_rubric_rule_ids": [],
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": true,
-      "notes_and_limitations": "Mentioned in BAIL-016 and in skeleton labels. Section correspondences are not verified."
+      "notes_and_limitations": "Sections 436 and 437 on bail routes, read with section 439 on Sessions and High Court powers."
     },
     {
       "source_id": "CASE-SC-2025-SANJABIJ-TARI",
@@ -313,9 +325,14 @@
       "document_type": "sec_138_ni_act_complaint",
       "issuing_authority": "Supreme Court of India",
       "act_or_case_name": "Sanjabij Tari v. Kishore S. Borcar",
-      "section_or_paragraph": "36-A, 36-B, 36-C, 36-D, 36-E, 36-F to 36-L, 38, 40 (as summarised in audit)",
-      "source_url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf",
-      "additional_urls": null,
+      "section_or_paragraph": "36(A), (B), (D), (E) and 40",
+      "source_url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=12",
+      "additional_urls": [
+        "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=13",
+        "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=14",
+        "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=15",
+        "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=19"
+      ],
       "publication_or_judgment_date": "2025-09-25",
       "amendment_or_commencement_date": null,
       "source_type": "primary",
@@ -324,9 +341,9 @@
         "S138-016",
         "S138-018"
       ],
-      "verification_status": "summary_only",
+      "verification_status": "official_excerpt",
       "skeleton_reference_only": false,
-      "notes_and_limitations": "Paragraph headings and directions were read from a WebFetch model summary. Not verbatim. Paragraph 40 scope unclear. Official PDF to be read before citing paragraph text. The homepage of sci.gov.in loaded, but this PDF was not read verbatim. Citation: 2025 INSC 1158."
+      "notes_and_limitations": "2025 INSC 1158, paragraphs 36(A), (B), (D), (E) and 40, pages 12–15 and 19. Filing contacts, service, synopsis, pre-cognizance and implementation."
     },
     {
       "source_id": "CASE-HC-KER-2025-ABDUL-RAHIM",
@@ -367,6 +384,28 @@
       "verification_status": "identified_only",
       "skeleton_reference_only": false,
       "notes_and_limitations": "Known only from a search-result snippet, not read. Not cited in any rubric. Relevance to S138-015 unconfirmed."
+    },
+    {
+      "source_id": "STAT-NI-1881-S142A",
+      "title": "Negotiable Instruments Act, 1881 — 142A(2)",
+      "source_category": "statute",
+      "document_type": "sec_138_ni_act_complaint",
+      "issuing_authority": "Parliament of India",
+      "act_or_case_name": "Negotiable Instruments Act, 1881",
+      "publication_or_judgment_date": "1881",
+      "amendment_or_commencement_date": null,
+      "source_type": "primary",
+      "skeleton_reference_only": false,
+      "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
+      "additional_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30"
+      ],
+      "section_or_paragraph": "142A(2)",
+      "verification_status": "official_excerpt",
+      "notes_and_limitations": "Pending qualifying complaint and subsequent complaints against the same drawer. Read with section 142(2).",
+      "applicable_rubric_rule_ids": [
+        "S138-008"
+      ]
     },
     {
       "source_id": "SEC-138-001",

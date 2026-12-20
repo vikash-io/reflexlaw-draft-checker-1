@@ -7,15 +7,27 @@ is excluded from the submission package (licence unknown).
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = "integration/skeleton-snapshot"
 
 
+def template_root(root=ROOT):
+    """Override the excluded snapshot with a pinned upstream checkout."""
+    return Path(os.environ.get("DEVA_DRAFTING_ROOT") or root / SNAPSHOT)
+
+
 def snapshot_present(root=ROOT):
-    return (root / SNAPSHOT / "MANIFEST.json").is_file() and any((root / SNAPSHOT).rglob("*.json")) and \
-        len([p for p in (root / SNAPSHOT).rglob("*.json") if p.name != "MANIFEST.json"]) == 11
+    # Skip only a deliberately excluded snapshot. Invalid checkouts must fail.
+    return bool(os.environ.get("DEVA_DRAFTING_ROOT")) or any(
+        (root / SNAPSHOT / "skeletons").rglob("*.json")
+    )
+
+
+def template_path(path, root=ROOT):
+    return template_root(root) / Path(path).relative_to(SNAPSHOT)
 
 
 def check_rule_ids(mapping, rule_ids):
@@ -38,7 +50,7 @@ def check_paths_exist(mapping, root=ROOT):
     errs = []
     for m in mapping["mappings"]:
         for p in m["skeleton_files"]:
-            if not (root / p).is_file():
+            if not template_path(p, root).is_file():
                 errs.append(f"{m['rule_id']}: skeleton path missing: {p}")
     return errs
 
@@ -132,7 +144,7 @@ def check_manifest_checksums(root=ROOT):
     errs = []
     man = json.loads((root / SNAPSHOT / "MANIFEST.json").read_text(encoding="utf-8"))
     for f in man["files"]:
-        p = root / f["path"]
+        p = template_path(f["path"], root)
         if not p.is_file():
             errs.append(f"manifest file missing: {f['path']}")
             continue

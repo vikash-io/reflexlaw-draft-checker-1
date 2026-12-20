@@ -4,22 +4,21 @@
   "unique_rule_ids": 71,
   "rubric_files": {
     "legal_notice": {
-      "version": "1.6.0",
+      "version": "1.6.3",
       "rules": 25
     },
     "sec138_complaint": {
-      "version": "1.6.0",
+      "version": "1.6.3",
       "rules": 22
     },
     "regular_bail": {
-      "version": "1.6.0",
+      "version": "1.6.3",
       "rules": 24
     }
   },
   "verification_status_counts": {
-    "provisional": 30,
-    "recommendation": 33,
-    "to_verify": 8
+    "confirmed": 38,
+    "recommendation": 33
   },
   "requirement_level_counts": {
     "conditional": 34,

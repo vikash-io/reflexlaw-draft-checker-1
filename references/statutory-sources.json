@@ -1,6 +1,6 @@
 {
   "description": "Statutory provisions, notifications and RBI directions used by or referenced in LAW-23. One entry per provision.",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-20",
   "verification_status_legend": {
     "not_accessed": "Source not opened. Access was blocked or the source was not attempted.",
     "homepage_only": "Only the site homepage loaded. No provision or judgment was checked.",
@@ -11,8 +11,8 @@
     "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
     "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
-  "note": "No entry is verified. verification_status records how the source was accessed, not the legal accuracy of the rubric statement.",
-  "count": 41,
+  "note": "An official excerpt records the reviewed passage. It does not certify completeness, current applicability or professional approval.",
+  "count": 43,
   "sources": [
     {
       "id": "STAT-CPC-1908-S80",
@@ -21,22 +21,13 @@
       "act_year": "1908",
       "act_or_notification_number": null,
       "section_or_paragraph": "80(1), 80(2), 80(3)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/527445",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/527445",
-          "applicable_rubric_rule_ids": [
-            "LN-CPC-001",
-            "LN-CPC-002",
-            "LN-CPC-003"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "secondary_only",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 80(1)–(3). Written particulars, delivery and waiting period, leave for urgent suits and protection for qualifying defects. Check local amendments.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CPC-001",
         "LN-CPC-002",
@@ -46,7 +37,15 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Section 80(3) safeguard was read only in a law-report summary (advocatekhoj), not the statute. Rubric URL unresolved (India Code blocked)."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=61",
+          "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=62"
+        ],
+        "sha256": "393b8848fdfc476a21cc3abf4f0d3f510557e2dff6fc6914b1f379bea1730614"
+      }
     },
     {
       "id": "STAT-INTEREST-1978-S3",
@@ -54,21 +53,14 @@
       "act_name": "Interest Act, 1978",
       "act_year": "1978",
       "act_or_notification_number": null,
-      "section_or_paragraph": "3(1)(b), 3(3)(a)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/526600",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/526600",
-          "applicable_rubric_rule_ids": [
-            "LN-PAY-003"
-          ]
-        }
-      ],
+      "section_or_paragraph": "3(1) and 3(3)(a)",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=4",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 3(1) and (3)(a). Court discretion, written notice, interest period and contractual exclusions.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-PAY-003"
       ],
@@ -76,7 +68,15 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Earlier reproduced-text checks used a UK statute by mistake and were discarded. The Indian text is unverified."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=4",
+          "https://indiacode.gov.in/server/api/core/bitstreams/f550589d-4e64-4c53-b38a-b67c5ad9f488/content#page=5"
+        ],
+        "sha256": "acd442df5725333ae003ce8efed276c7e76a67506c517cd96acb59979813e07d"
+      }
     },
     {
       "id": "STAT-NI-1881-S138",
@@ -85,24 +85,12 @@
       "act_year": "1881",
       "act_or_notification_number": null,
       "section_or_paragraph": "138 (Explanation; provisos (a), (b), (c))",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535883",
-          "applicable_rubric_rule_ids": [
-            "LN-NI-001",
-            "S138-003",
-            "S138-004",
-            "S138-005",
-            "S138-006",
-            "S138-011"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 138, explanation and provisos (a)–(c). Enforceable liability, statutory return grounds, earlier presentation limit, written demand and payment windows.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-NI-001",
@@ -110,6 +98,7 @@
         "S138-004",
         "S138-005",
         "S138-006",
+        "S138-007",
         "S138-011"
       ],
       "document_types": [
@@ -117,7 +106,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Selected statutory text checked on India Code. See reports/LAW23_REVIEW.md for the provisions reviewed. Check current amendments and controlling decisions before reliance."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S141",
@@ -126,20 +122,13 @@
       "act_year": "1881",
       "act_or_notification_number": null,
       "section_or_paragraph": "141(1), 141(2) and provisos",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/535887",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535887",
-          "applicable_rubric_rule_ids": [
-            "S138-013"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 141(1)–(2) and provisos cover the two liability routes, exceptions and entity definitions. See also 2026 INSC 1352, paragraphs 46–48, on control at the relevant time.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-013"
       ],
@@ -147,7 +136,23 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Rubric guidance notes the provisos to s.141(1). The LLP coverage stated in the skeleton is not addressed by any source here."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28",
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501",
+        "supplement": {
+          "urls": [
+            "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=18",
+            "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=32",
+            "https://www.sci.gov.in/sci-get-pdf/?diary_no=626392026&from=latest_judgements_order&order_date=2026-12-14&type=j#page=33"
+          ],
+          "sha256": "5d9a3e80a90da394473c85edd750e2fc85ea26e16c3d08ea714d3e84b884411c"
+        }
+      }
     },
     {
       "id": "STAT-NI-1881-S142",
@@ -156,21 +161,12 @@
       "act_year": "1881",
       "act_or_notification_number": null,
       "section_or_paragraph": "142(1)(a), 142(1)(b) and proviso, 142(2) and Explanation",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/15327/1/negotiable_instruments_act%2C_1881.pdf#page=28",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535888",
-          "applicable_rubric_rule_ids": [
-            "S138-001",
-            "S138-007",
-            "S138-008"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 142(1)(a)–(b), proviso and (2) with explanation. Standing, writing, filing period, sufficient cause and branch tests.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-001",
@@ -181,7 +177,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Selected statutory text checked on India Code. See reports/LAW23_REVIEW.md for the provisions reviewed. Check current amendments and controlling decisions before reliance."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S143A",
@@ -189,21 +192,14 @@
       "act_name": "Negotiable Instruments Act, 1881",
       "act_year": "1881",
       "act_or_notification_number": null,
-      "section_or_paragraph": "143A",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/538062",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/538062",
-          "applicable_rubric_rule_ids": [
-            "S138-014"
-          ]
-        }
-      ],
+      "section_or_paragraph": "143A(1)–(4)",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 143A(1)–(4). Stage, discretion, cap, payment window and repayment with interest on acquittal.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-014"
       ],
@@ -211,7 +207,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Ceiling (20 per cent), timing and discretion stated in rubric guidance only."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S145",
@@ -220,28 +223,29 @@
       "act_year": "1881",
       "act_or_notification_number": null,
       "section_or_paragraph": "145(1), 145(2)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/535892",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535892",
-          "applicable_rubric_rule_ids": [
-            "S138-010"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 145(1)–(2). Complainant evidence by affidavit, just exceptions and examination on application.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
-        "S138-010"
+        "S138-010",
+        "S138-015"
       ],
       "document_types": [
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Wording was checked only against a reproduction (incometaxindia.gov.in) and quotations in case law. Scope of cross-examination under s.145(2) is contested."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S146",
@@ -250,20 +254,13 @@
       "act_year": "1881",
       "act_or_notification_number": null,
       "section_or_paragraph": "146",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/535893",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535893",
-          "applicable_rubric_rule_ids": [
-            "S138-009"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 146. Rebuttable presumption on production of an officially marked bank slip or memo.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-009"
       ],
@@ -271,7 +268,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Presumption text read only as reproduced in secondary sources. Source of that reproduction was not recorded."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=31"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S118-S139",
@@ -279,20 +283,30 @@
       "act_name": "Negotiable Instruments Act, 1881",
       "act_year": "1881",
       "act_or_notification_number": null,
-      "section_or_paragraph": "118, 139",
-      "official_source_url": null,
+      "section_or_paragraph": "118(a) and 139",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=25",
       "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "not_accessed",
-      "applicable_rubric_rule_ids": [],
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Sections 118(a) and 139. Rebuttable presumptions of consideration and discharge of a debt or liability.",
+      "verification_status": "official_excerpt",
+      "applicable_rubric_rule_ids": [
+        "S138-003"
+      ],
       "document_types": [
         "S138"
       ],
-      "skeleton_reference_only": true,
-      "notes": "Referenced only in the Section 138 skeleton (presumptions paragraph). No rubric rule covers it."
+      "skeleton_reference_only": false,
+      "notes": "For section 139 also see page 28. An express invocation is not scored.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=25",
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=28"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
     },
     {
       "id": "STAT-NI-1881-S143",
@@ -345,19 +359,43 @@
       "act_year": "2011",
       "act_or_notification_number": "RBI/2011-12/251 (DBOD.AML BC.No.47/14.01.001/2011-12)",
       "section_or_paragraph": "RBI/2011-12/251, 4 November 2011, operative direction under Section 35A",
-      "official_source_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf",
-      "official_url_candidates": [
-        {
-          "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=6805",
-          "applicable_rubric_rule_ids": [
-            "S138-012"
-          ]
-        }
-      ],
+      "official_source_url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf#page=1",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "Dated 4 November 2011 (rubric). Effective date for cheques dated on or after 1 April 2012 is reported, not confirmed.",
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "commencement_status": "Applies to covered instruments dated on or after 1 April 2012 under the 2011 direction.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "RBI/2011-12/251. Three-month payment restriction for covered instruments dated from 1 April 2012. Check later bank-specific directions.",
+      "verification_status": "official_excerpt",
+      "applicable_rubric_rule_ids": [
+        "S138-004",
+        "S138-012"
+      ],
+      "document_types": [
+        "S138"
+      ],
+      "skeleton_reference_only": false,
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/CVC041111.pdf#page=1"
+        ],
+        "sha256": "d083b29bc6d5e7699e7eff3339e7968ba7860227faf397e034ce674016e74424"
+      }
+    },
+    {
+      "id": "RBI-KYC-DIR-2025-REPORTED",
+      "kind": "rbi_direction",
+      "act_name": "RBI (Commercial Banks - Know Your Customer) Directions, 2025",
+      "act_year": "2025",
+      "act_or_notification_number": "DOR.AML.REC.No.88/14.01.002/2025-26",
+      "section_or_paragraph": "3 and 67",
+      "official_source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13141",
+      "official_url_candidates": null,
+      "amendment_history": "Updated 27 November 2026.",
+      "commencement_status": null,
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Commercial Banks KYC Directions, 2025, paragraphs 3 and 67, updated 27 November 2026. Scope and three-month restriction.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-012"
@@ -366,30 +404,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Bank direction checked in the 2011 circular. Check current institutional scope and any later directions."
-    },
-    {
-      "id": "RBI-KYC-DIR-2025-REPORTED",
-      "kind": "rbi_direction",
-      "act_name": "RBI (Commercial Banks - Know Your Customer) Directions, 2025",
-      "act_year": "2025",
-      "act_or_notification_number": null,
-      "section_or_paragraph": "Para 67 (as reported)",
-      "official_source_url": null,
-      "official_url_candidates": null,
-      "amendment_history": null,
-      "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "not_accessed",
-      "applicable_rubric_rule_ids": [
-        "S138-012"
-      ],
-      "document_types": [
-        "S138"
-      ],
-      "skeleton_reference_only": false,
-      "notes": "Reported as a consolidated source for the presentment provision. Not verified. Retrieve the official text before citing."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13141"
+        ],
+        "sha256": "5a218b070fc4299be6a078e60fb1f3b7d46180fc3c5d2cf1194d8fe153d7fda3"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S223",
@@ -398,20 +420,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "223(1) and first proviso",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/546323",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546323",
-          "applicable_rubric_rule_ids": [
-            "S138-015"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=88",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric BAIL-016 states BNSS commenced on that date; not separately confirmed).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 223(1). General examination on oath and provisos. See the specific Supreme Court direction for section 138.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "S138-015"
       ],
@@ -419,7 +434,14 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Text read from reproductions (Indian Kanoon) and a quotation. Sequencing with s.145 NI Act unresolved."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=88"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S395",
@@ -448,21 +470,14 @@
       "act_name": "Transfer of Property Act, 1882",
       "act_year": "1882",
       "act_or_notification_number": null,
-      "section_or_paragraph": "106(1), 106(3), 106(4)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/535285",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/535285",
-          "applicable_rubric_rule_ids": [
-            "LN-CTX-001"
-          ]
-        }
-      ],
+      "section_or_paragraph": "106(1)–(4)",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=38",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 106(1)–(4). Default periods, receipt, short notice and service.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-001"
       ],
@@ -470,7 +485,14 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "s.106(4) form requirements seen in a reproduction (Indian Kanoon, Act 3 of 2003). s.106(3) numbering not verified. State rent laws not checked."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content#page=38"
+        ],
+        "sha256": "28f73f2e4ab32913b7bd2c1d46fba41f4dd86ba845502823cc47d77cace3b623"
+      }
     },
     {
       "id": "STAT-TPA-1882-S111",
@@ -500,20 +522,13 @@
       "act_year": "2016",
       "act_or_notification_number": null,
       "section_or_paragraph": "8",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/544088",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/544088",
-          "applicable_rubric_rule_ids": [
-            "LN-CTX-002"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=27",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 8(1)–(2). Default, notice or invoice and response within ten days of receipt.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-002"
       ],
@@ -521,7 +536,15 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Official text not read. Applies to operational creditors and corporate debtors only (rubric)."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=27",
+          "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content#page=28"
+        ],
+        "sha256": "9ffe00d4207b9c0e008b58d7bd36e9fe6f5a45e20774280749d353fe364b480a"
+      }
     },
     {
       "id": "STAT-IBC-RULES-2016-R5",
@@ -530,20 +553,13 @@
       "act_year": "2016",
       "act_or_notification_number": null,
       "section_or_paragraph": "Rule 5 (and Forms 3 and 4 as cited in rubric)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/544088",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/544088",
-          "applicable_rubric_rule_ids": [
-            "LN-CTX-002"
-          ]
-        }
-      ],
+      "official_source_url": "https://ibbi.gov.in/webadmin/pdf/legalframwork/2017/Jul/Application_to_Adjudicating_Authority_Rules.pdf#page=15",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Rule 5. Form 3 or invoice with Form 4, service options and information utility filing. Check the form version at filing.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-002"
       ],
@@ -551,7 +567,14 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Same URL as s.8 in the rubric. Form numbers and the ten-day period not verified."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://ibbi.gov.in/webadmin/pdf/legalframwork/2017/Jul/Application_to_Adjudicating_Authority_Rules.pdf#page=15"
+        ],
+        "sha256": "3b87c02dfbe36d1efac1cdc444f41a9640a9939f7269df36d3404215877dee9e"
+      }
     },
     {
       "id": "STAT-MSMED-2006-S2-S15-S16",
@@ -559,21 +582,14 @@
       "act_name": "Micro, Small and Medium Enterprises Development Act, 2006",
       "act_year": "2006",
       "act_or_notification_number": null,
-      "section_or_paragraph": "2(b), 2(n), 15, 16",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/547287",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/547287",
-          "applicable_rubric_rule_ids": [
-            "LN-CTX-003"
-          ]
-        }
-      ],
-      "amendment_history": "Amended by the MSMED (Amendment) Act, 2026 (see STAT-MSMED-AMEND-2026). Secondary reports disagree on whether s.14 or s.16 is amended.",
-      "commencement_status": "Amended definitions reported in force 15 October 2026 (secondary reports).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "section_or_paragraph": "2(b), 2(n), 8, 15, 15A and 16",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=11",
+      "official_url_candidates": null,
+      "amendment_history": "Act 16 of 2026, sections 2 and 5–7. Changes to definitions, registration, section 14 and new section 15A. No rewrite of sections 2(b), 2(n), 15 or 16.",
+      "commencement_status": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Sections 2(b), 2(n), 8, 15, 15A and 16. Check supplier status and acceptance before computing payment deadlines and interest. Check invoice settlement separately.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
@@ -581,22 +597,32 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Rubric states ss.15 and 16 are unchanged; this is contradicted by secondary reports. Verify amended text before reliance."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=11",
+          "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=5",
+          "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=6",
+          "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content#page=10"
+        ],
+        "sha256": "7714f89ddfa6f51fdae3b6d6702824a3b1bdad4997c145681a7a74a7a610f5ac"
+      }
     },
     {
       "id": "STAT-MSMED-AMEND-2026",
       "kind": "statute",
       "act_name": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026",
       "act_year": "2026",
-      "act_or_notification_number": "Act No. 16 of 2026 (per secondary reports)",
-      "section_or_paragraph": "Sections 2 to 7, 11 to 17 as reported (s.6 reported as amending an interest provision; s.7 inserts s.15A)",
-      "official_source_url": null,
+      "act_or_notification_number": "16 of 2026",
+      "section_or_paragraph": "2, 5, 6, 7",
+      "official_source_url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=1",
       "official_url_candidates": null,
-      "amendment_history": "Assent reported as 13 August 2026.",
-      "commencement_status": "Notification S.O. 5575(E) dated 12 October 2026 reported to bring ss.2–7, 11 and 13–17 into force on 15 October 2026, and s.12 on 15 December 2026. One Bar & Bench article reports the Act in force on 13.08.2026 (conflict).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "secondary_only",
+      "amendment_history": "Act 16 of 2026, sections 2 and 5–7. Changes to definitions, registration, section 14 and new section 15A. No rewrite of sections 2(b), 2(n), 15 or 16.",
+      "commencement_status": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Act 16 of 2026, sections 2 and 5–7. Changes to definitions, registration, section 14 and new section 15A. No rewrite of sections 2(b), 2(n), 15 or 16.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
@@ -604,22 +630,31 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Act text not read in official form. s.15A reported to apply to CPSEs (TReDS), not private buyers."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=1",
+          "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=2",
+          "https://egazette.gov.in/WriteReadData/2026/275448.pdf#page=3"
+        ],
+        "sha256": "ddff2df33262f2396eba7d27a713bd1dfa67b2893c78384bb590c3dcbcdc5063"
+      }
     },
     {
       "id": "NOTIF-MSMED-SO-5575E",
       "kind": "notification",
       "act_name": "MSMED (Amendment) Act, 2026: commencement notification",
       "act_year": "2026",
-      "act_or_notification_number": "S.O. 5575(E) (per secondary reports)",
+      "act_or_notification_number": "S.O. 5575(E)",
       "section_or_paragraph": "Commencement provisions",
-      "official_source_url": null,
+      "official_source_url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf#page=2",
       "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "Dated 12 October 2026 (per secondary reports); brings into force on 15 October 2026 and 15 December 2026 as stated under STAT-MSMED-AMEND-2026.",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "not_accessed",
+      "commencement_status": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "S.O. 5575(E) of 12 October 2026. Sections 2–7, 11 and 13–17 commenced on 15 October 2026. Section 12 commenced on 15 December 2026.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-003"
       ],
@@ -627,7 +662,14 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "The notification was not located or read. Gazette homepage loaded (egazette.gov.in) but the notification was not found there. A different notification (S.O. 3339(E), 22 June 2026) appeared in search and was not used."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://egazette.gov.in/WriteReadData/2026/277080.pdf#page=2"
+        ],
+        "sha256": "17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260"
+      }
     },
     {
       "id": "STAT-AC-1996-S21",
@@ -636,20 +678,13 @@
       "act_year": "1996",
       "act_or_notification_number": null,
       "section_or_paragraph": "21",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/520627",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/520627",
-          "applicable_rubric_rule_ids": [
-            "LN-CTX-004"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content#page=17",
+      "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 21. Receipt of a request to refer the particular dispute starts proceedings unless the parties agree otherwise.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-CTX-004"
       ],
@@ -657,7 +692,14 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Official text not read. Commencement on receipt of the request unless parties agree otherwise (rubric)."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content#page=17"
+        ],
+        "sha256": "6fb32e5ffe2581740345d948c1e362bfbb5018ca7958932cde8ca92436485b6c"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S478",
@@ -666,27 +708,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "478 (bailable offences; Explanation; 478(2))",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/546563",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546563",
-          "applicable_rubric_rule_ids": [
-            "BAIL-020"
-          ]
-        },
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/496550",
-          "applicable_rubric_rule_ids": [
-            "BAIL-003",
-            "BAIL-014"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 478. Bailable classification, readiness to furnish bail, indigence and prior attendance default in the same case.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
         "BAIL-014",
@@ -696,7 +724,14 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Two different URLs are used in the rubric for s.478 (546563 for BAIL-020; 496550 for BAIL-003 and BAIL-014). Which is the section-level page is not verified."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S479",
@@ -705,20 +740,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "479 (one-half and one-third thresholds; exceptions)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/546564",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546564",
-          "applicable_rubric_rule_ids": [
-            "BAIL-019"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "reproduction_only",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 479(1)–(3). Custody fractions, exclusions, multiple matters, reasons for continued detention and jail superintendent duty.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-019"
       ],
@@ -726,7 +754,15 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Thresholds read from multiple secondary sources and a reproduction. Not read in official text."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161",
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S480",
@@ -735,26 +771,12 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "480(1) (including (i), (ii) and provisos), 480(3)",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546565",
-          "applicable_rubric_rule_ids": [
-            "BAIL-006",
-            "BAIL-015"
-          ]
-        },
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/496550",
-          "applicable_rubric_rule_ids": [
-            "BAIL-010"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 480(1) and (3). Check forum, restrictions, exceptions, the fourth proviso on prosecutor hearing and the conditions in clauses (a)–(c).",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
@@ -767,7 +789,15 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Selected statutory text checked on India Code. See reports/LAW23_REVIEW.md for the provisions reviewed. Check current amendments and controlling decisions before reliance."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162",
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=163"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S483",
@@ -776,32 +806,18 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "483(1) (including 483(1)(a), first and second provisos), 483(2)",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546566",
-          "applicable_rubric_rule_ids": [
-            "BAIL-007",
-            "BAIL-017",
-            "BAIL-018"
-          ]
-        },
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/496550",
-          "applicable_rubric_rule_ids": [
-            "BAIL-010"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 483(1)(a), both notice provisos and (2). Higher court discretion, prosecutor notice and informant presence.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-003",
         "BAIL-007",
         "BAIL-010",
+        "BAIL-014",
         "BAIL-017",
         "BAIL-018"
       ],
@@ -809,7 +825,14 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Selected statutory text checked on India Code. See reports/LAW23_REVIEW.md for the provisions reviewed. Check current amendments and controlling decisions before reliance."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S484",
@@ -818,20 +841,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "484(1), 484(2)",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/546567",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546567",
-          "applicable_rubric_rule_ids": [
-            "BAIL-011"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 484(1)–(2). Case circumstances, prohibition on excessive amounts and power to reduce bail.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-011"
       ],
@@ -839,7 +855,14 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Official text not read."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S485",
@@ -848,20 +871,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "485",
-      "official_source_url": "https://indiacode.gov.in/handle/123456789/546568",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546568",
-          "applicable_rubric_rule_ids": [
-            "BAIL-012"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "In force 1 July 2024 (rubric).",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Not opened as official text in this session. India Code and related official sites were blocked (fetch tool robots check unreachable; device proxy returned HTTP 403). See references/source-verification-log.md.",
-      "verification_status": "not_accessed",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 485. Execution, attendance, conditions and verification of sureties.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-012"
       ],
@@ -869,7 +885,14 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Official text not read."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNSS-2023-S486",
@@ -899,19 +922,12 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "531(2)(a) (savings); 531(3) not relied on",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf",
-      "official_url_candidates": [
-        {
-          "url": "https://indiacode.gov.in/handle/123456789/546613",
-          "applicable_rubric_rule_ids": [
-            "BAIL-016"
-          ]
-        }
-      ],
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174",
+      "official_url_candidates": null,
       "amendment_history": null,
-      "commencement_status": "Repeal and savings for pre-1 July 2024 proceedings.",
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "commencement_status": "In force from 1 July 2024 under S.O. 848(E). See NOTIF-BNSS-SO-848E for the First Schedule exception.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Section 531(2)(a). Pending proceedings continue under the saved Code.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-016"
@@ -920,7 +936,14 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Selected statutory text checked on India Code. See reports/LAW23_REVIEW.md for the provisions reviewed. Check current amendments and controlling decisions before reliance."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174"
+        ],
+        "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+      }
     },
     {
       "id": "STAT-BNS-2023-S65-S70-2",
@@ -929,13 +952,13 @@
       "act_year": "2023",
       "act_or_notification_number": null,
       "section_or_paragraph": "65, 70(2)",
-      "official_source_url": null,
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=38",
       "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Sections 65 and 70(2) identify the offences referenced by section 483 BNSS. Use section 483 for the notice and attendance requirements.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-017",
         "BAIL-018"
@@ -944,7 +967,15 @@
         "BAIL"
       ],
       "skeleton_reference_only": false,
-      "notes": "Named in rubric rule text as the offences triggering the s.483 notice and informant provisions. Not separately registered in the rubric statutory_source fields."
+      "notes": "Offence references used by BAIL-017 and BAIL-018.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=38",
+          "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=39"
+        ],
+        "sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5"
+      }
     },
     {
       "id": "STAT-BNS-2023-S356",
@@ -974,13 +1005,13 @@
       "act_year": "1872",
       "act_or_notification_number": null,
       "section_or_paragraph": "73, 74 (and 37, 39 as in skeleton)",
-      "official_source_url": null,
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content#page=29",
       "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": null,
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "No official URL recorded in the audit files. Not opened.",
-      "verification_status": "not_accessed",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Sections 73 and 74 only. Loss from breach and reasonable compensation within the stipulated ceiling.",
+      "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "LN-PAY-003"
       ],
@@ -988,7 +1019,15 @@
         "LN"
       ],
       "skeleton_reference_only": false,
-      "notes": "Referenced in LN-PAY-003 guidance and the breach-of-contract skeleton. Relevance and penalty rules not verified."
+      "notes": "Confirmation covers the listed passages only. See references/source-verification-log.md.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content#page=29",
+          "https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content#page=31"
+        ],
+        "sha256": "85a7a066098255c93001d678aeaf483f91d3080918363c03b78d40c3eeb8b386"
+      }
     },
     {
       "id": "STAT-LIMITATION-1963",
@@ -1020,12 +1059,12 @@
       "act_year": "1973",
       "act_or_notification_number": null,
       "section_or_paragraph": "436, 437 and 439 for saved bail matters",
-      "official_source_url": "https://www.indiacode.nic.in/bitstream/123456789/15381/1/ccp1973.pdf#page=230",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=152",
       "official_url_candidates": null,
       "amendment_history": null,
       "commencement_status": "Replaced by BNSS 2023 from 1 July 2024 (subject to savings in s.531).",
-      "last_checked_date": "2026-12-18",
-      "last_checked_result": "Selected text checked. See reports/LAW23_REVIEW.md for scope and limits.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Sections 436 and 437 on bail routes, read with section 439 on Sessions and High Court powers.",
       "verification_status": "official_excerpt",
       "applicable_rubric_rule_ids": [
         "BAIL-016"
@@ -1035,7 +1074,16 @@
         "S138"
       ],
       "skeleton_reference_only": false,
-      "notes": "Check the applicable version and amendments for the proceeding."
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=152",
+          "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=153",
+          "https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=155"
+        ],
+        "sha256": "70606bfb2cc8558a4e635feb7561da00b3620bd1c942531e081b7a0cfb058020"
+      }
     },
     {
       "id": "STAT-CPC-1908-O37",
@@ -1141,6 +1189,67 @@
       ],
       "skeleton_reference_only": true,
       "notes": "Referenced only in property-dispute and breach skeletons. No rubric rule covers it."
+    },
+    {
+      "id": "STAT-NI-1881-S142A",
+      "kind": "statute",
+      "act_name": "Negotiable Instruments Act, 1881",
+      "act_year": "1881",
+      "act_or_notification_number": null,
+      "section_or_paragraph": "142A(2)",
+      "official_source_url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
+      "official_url_candidates": null,
+      "amendment_history": null,
+      "commencement_status": null,
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Pending qualifying complaint and subsequent complaints against the same drawer. Read with section 142(2).",
+      "verification_status": "official_excerpt",
+      "applicable_rubric_rule_ids": [
+        "S138-008"
+      ],
+      "document_types": [
+        "S138"
+      ],
+      "skeleton_reference_only": false,
+      "notes": "Scope limited to the cited text. Check the facts and current procedural rules.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29",
+          "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=30"
+        ],
+        "sha256": "ed3e9db7f37052a1bc1cd665500910c5e123de888bce0375585e9a766bf38501"
+      }
+    },
+    {
+      "id": "NOTIF-BNSS-SO-848E",
+      "kind": "notification",
+      "act_name": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "act_year": "2023",
+      "act_or_notification_number": "S.O. 848(E)",
+      "section_or_paragraph": "S.O. 848(E) of 23 February 2024",
+      "official_source_url": "https://egazette.gov.in/WriteReadData/2024/252354.pdf#page=2",
+      "official_url_candidates": null,
+      "amendment_history": null,
+      "commencement_status": "1 July 2024 except the specified First Schedule entry.",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Commencement on 1 July 2024 subject to the specified First Schedule entry exception.",
+      "verification_status": "official_excerpt",
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "document_types": [
+        "BAIL"
+      ],
+      "skeleton_reference_only": false,
+      "notes": "Scope limited to the cited text. Check the facts and current procedural rules.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://egazette.gov.in/WriteReadData/2024/252354.pdf#page=2"
+        ],
+        "sha256": "0db8a86a0cf41fbf5ee304ee84b8b145da0bd523af510baf351d79d051ef657d"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "description": "Judgments and orders referred to in LAW-23. Unreported or unverified matters are marked identified_only and are not cited in any rubric.",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "verification_status_legend": {
     "not_accessed": "Source not opened. Access was blocked or the source was not attempted.",
     "homepage_only": "Only the site homepage loaded. No provision or judgment was checked.",
@@ -8,10 +8,11 @@
     "reproduction_only": "Read from a third-party reproduction, not the official text.",
     "secondary_only": "Described only in secondary commentary or news coverage.",
     "identified_only": "Named in audit notes; no source was located or read.",
-    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies."
+    "not_applicable": "Drafting example or template. Not a legal authority; no legal verification applies.",
+    "official_excerpt": "Selected provisions read on an official site. Current applicability and legal conclusions remain under review."
   },
-  "note": "A judgment is not treated as verified unless its official text was read. None has been read in full.",
-  "count": 5,
+  "note": "An official excerpt records the reviewed passage. It does not certify completeness, current applicability or professional approval.",
+  "count": 7,
   "cases": [
     {
       "id": "CASE-SC-2025-SANJABIJ-TARI",
@@ -20,9 +21,9 @@
       "case_number": "Criminal Appeal No. 1755 of 2010",
       "decision_date": "2025-09-25",
       "citation": "2025 INSC 1158",
-      "bench": "Manmohan J. and N.V. Anjaria J. (per audit summary)",
-      "relevant_paragraphs": "36-A, 36-B, 36-C, 36-D, 36-E, 36-F to 36-L, 38, 40 (as summarised in audit)",
-      "official_judgment_url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf",
+      "bench": "Manmohan J. and N.V. Anjaria J.",
+      "relevant_paragraphs": "36(A), (B), (D), (E) and 40",
+      "official_judgment_url": "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=12",
       "applicable_rubric_rule_ids": [
         "S138-015",
         "S138-016",
@@ -31,10 +32,21 @@
       "document_types": [
         "S138"
       ],
-      "verification_status": "summary_only",
-      "last_checked_date": "2026-12-15",
-      "last_checked_result": "Reviewed only through the sources listed in the verification log.",
-      "notes": "Paragraph headings and directions were read from a WebFetch model summary. Not verbatim. Paragraph 40 scope unclear. Official PDF to be read before citing paragraph text. The homepage of sci.gov.in loaded, but this PDF was not read verbatim."
+      "verification_status": "official_excerpt",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "2025 INSC 1158, paragraphs 36(A), (B), (D), (E) and 40, pages 12–15 and 19. Filing contacts, service, synopsis, pre-cognizance and implementation.",
+      "notes": "See the 19 December entry in references/source-verification-log.md for scope. Review applicability to the particular proceeding.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=12",
+          "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=13",
+          "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=14",
+          "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=15",
+          "https://api.sci.gov.in/supremecourt/2009/31112/31112_2009_12_1501_64549_Judgement_25-Sep-2025.pdf#page=19"
+        ],
+        "sha256": "a55d502989e781b0fb1dbecd99f6760dddbda5bde942a14d814b619fe508e4a7"
+      }
     },
     {
       "id": "CASE-HC-KER-2025-ABDUL-RAHIM",
@@ -67,7 +79,9 @@
       "bench": "Maheshwari J. and Chandurkar J. (per audit summary)",
       "relevant_paragraphs": null,
       "official_judgment_url": null,
-      "applicable_rubric_rule_ids": [],
+      "applicable_rubric_rule_ids": [
+        "BAIL-010"
+      ],
       "document_types": [
         "BAIL"
       ],
@@ -115,6 +129,62 @@
       "last_checked_date": "2026-12-15",
       "last_checked_result": "Identified only. No judgment text was located or read.",
       "notes": "Known only from a search-result snippet, not read. Not cited in any rubric. Relevance to S138-015 unconfirmed."
+    },
+    {
+      "id": "CASE-SC-2024-PRISONS-479",
+      "case_name": "In Re Inhuman Conditions in 1382 Prisons",
+      "court": "Supreme Court of India",
+      "case_number": "W.P.(C) 406/2013",
+      "decision_date": "2024-11-19",
+      "citation": null,
+      "bench": "Hrishikesh Roy and S.V.N. Bhatti JJ.",
+      "relevant_paragraphs": "5",
+      "official_judgment_url": "https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf#page=7",
+      "applicable_rubric_rule_ids": [
+        "BAIL-019"
+      ],
+      "document_types": [
+        "BAIL"
+      ],
+      "verification_status": "official_excerpt",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Paragraph 5. Section 479 extends to pending undertrials regardless of registration before commencement.",
+      "notes": "Read in the procedural context of this decision.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf#page=7"
+        ],
+        "sha256": "5e47e9e67516ba5a672dae390f0b14347329108f64edf05d719002dc00cd179d"
+      }
+    },
+    {
+      "id": "CASE-SC-2026-PARVINDER",
+      "case_name": "Parvinder Singh v. Directorate of Enforcement",
+      "court": "Supreme Court of India",
+      "case_number": "SLP (Crl.) 12055/2025",
+      "decision_date": "2026-05-19",
+      "citation": "2026 INSC 519",
+      "bench": "M.M. Sundresh and N. Kotiswar Singh JJ.",
+      "relevant_paragraphs": "28–29",
+      "official_judgment_url": "https://api.sci.gov.in/supremecourt/2025/44465/44465_2025_5_1501_71414_Judgement_19-May-2026.pdf#page=17",
+      "applicable_rubric_rule_ids": [
+        "BAIL-016"
+      ],
+      "document_types": [
+        "BAIL"
+      ],
+      "verification_status": "official_excerpt",
+      "last_checked_date": "2026-12-20",
+      "last_checked_result": "Paragraphs 28–29 discuss continuity under section 531 in a PMLA case. Assess the particular proceeding. This decision does not resolve every fresh bail application.",
+      "notes": "Read in the procedural context of this decision.",
+      "review_evidence": {
+        "access": "official_document",
+        "urls": [
+          "https://api.sci.gov.in/supremecourt/2025/44465/44465_2025_5_1501_71414_Judgement_19-May-2026.pdf#page=17"
+        ],
+        "sha256": "acf0a85257fd1de3103e4146b5aaa6dc2f0d97471c8481acf8e40008fd60394f"
+      }
     }
   ]
 }

@@ -1,25 +1,25 @@
 # Regular bail application: sources
 
-Document type: `regular_bail_application`. Rubric: `rubrics/regular_bail.json` (20 rules). Machine-readable catalogue: [../sources-json/regular-bail-application.json](../sources-json/regular-bail-application.json).
+Document type: `regular_bail_application`. Rubric: `rubrics/regular_bail.json` (24 rules). Machine-readable catalogue: [../sources-json/regular-bail-application.json](../sources-json/regular-bail-application.json).
 
-Status: no source for this document type has been verified against official text. The BNSS provisions were read only from reproductions and secondary summaries. See [../../references/source-verification-log.md](../../references/source-verification-log.md).
+The [verification log](../../references/source-verification-log.md) records the direct checks for 13 sourced rules. The catalogue also retains background materials and drafting examples.
 
-## A. Legal authorities (primary)
+## A. Primary authorities used by the rules
 
-| Source ID | Provision | Rubric rules | Status |
-|---|---|---|---|
-| STAT-BNSS-2023-S478 | BNSS, 2023, s.478 (bailable offences; Explanation; 478(2)) | BAIL-003, 014, 020 | reproduction only; two URLs used in the rubric |
-| STAT-BNSS-2023-S479 | s.479 (one-half and one-third thresholds) | BAIL-019 | reproduction and secondary sources |
-| STAT-BNSS-2023-S480 | s.480(1) (including (i), (ii) and provisos), s.480(3) | BAIL-003, 006, 010, 014, 015 | reproduction only |
-| STAT-BNSS-2023-S483 | s.483(1) (first and second provisos), s.483(1)(a), s.483(2) | BAIL-003, 007, 010, 017, 018 | reproduction only |
-| STAT-BNSS-2023-S484 | s.484 (bond amount) | BAIL-011 | not accessed officially |
-| STAT-BNSS-2023-S485 | s.485 (sureties and bonds) | BAIL-012 | not accessed officially |
-| STAT-BNSS-2023-S531 | s.531(2)(a) (savings for pre-1 July 2024 proceedings) | BAIL-016 | reproduction only |
-| STAT-BNS-2023-S65-S70-2 | BNS, 2023, ss.65 and 70(2) (offences in the notice provisions) | BAIL-017, 018 (textual) | not accessed |
-| STAT-CRPC-1973 | Code of Criminal Procedure, 1973 (repealed for post-July 2024 proceedings, subject to savings) | BAIL-016 (textual) | not accessed |
-| CASE-SC-2026-NARAYAN-UNVERIFIED | Reported April 2026 Supreme Court reading of s.480(3) scope | BAIL-010 (textual; not cited) | identified only |
-
-The BNSS commencement date (1 July 2024) is stated in the rubric and is not independently confirmed.
+| Source | Rules | Passage checked |
+| --- | --- | --- |
+| [CASE-SC-2024-PRISONS-479](https://api.sci.gov.in/supremecourt/2013/18545/18545_2013_4_10_57306_Order_19-Nov-2024.pdf#page=7) | BAIL-019 | Paragraph 5. Section 479 extends to pending undertrials regardless of registration before commencement. |
+| [CASE-SC-2026-PARVINDER](https://api.sci.gov.in/supremecourt/2025/44465/44465_2025_5_1501_71414_Judgement_19-May-2026.pdf#page=17) | BAIL-016 | Paragraphs 28–29 discuss continuity under section 531 in a PMLA case. Assess the particular proceeding. This decision does not resolve every fresh bail application. |
+| [NOTIF-BNSS-SO-848E](https://egazette.gov.in/WriteReadData/2024/252354.pdf#page=2) | BAIL-016 | Commencement on 1 July 2024 subject to the specified First Schedule entry exception. |
+| [STAT-BNS-2023-S65-S70-2](https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content#page=38) | BAIL-017, BAIL-018 | Sections 65 and 70(2) identify the offences referenced by section 483 BNSS. Use section 483 for the notice and attendance requirements. |
+| [STAT-BNSS-2023-S478](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161) | BAIL-003, BAIL-014, BAIL-020 | Section 478. Bailable classification, readiness to furnish bail, indigence and prior attendance default in the same case. |
+| [STAT-BNSS-2023-S479](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=161) | BAIL-019 | Section 479(1)–(3). Custody fractions, exclusions, multiple matters, reasons for continued detention and jail superintendent duty. |
+| [STAT-BNSS-2023-S480](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=162) | BAIL-003, BAIL-006, BAIL-010, BAIL-014, BAIL-015 | Section 480(1) and (3). Check forum, restrictions, exceptions, the fourth proviso on prosecutor hearing and the conditions in clauses (a)–(c). |
+| [STAT-BNSS-2023-S483](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164) | BAIL-003, BAIL-007, BAIL-010, BAIL-014, BAIL-017, BAIL-018 | Section 483(1)(a), both notice provisos and (2). Higher court discretion, prosecutor notice and informant presence. |
+| [STAT-BNSS-2023-S484](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164) | BAIL-011 | Section 484(1)–(2). Case circumstances, prohibition on excessive amounts and power to reduce bail. |
+| [STAT-BNSS-2023-S485](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=164) | BAIL-012 | Section 485. Execution, attendance, conditions and verification of sureties. |
+| [STAT-BNSS-2023-S531](https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content#page=174) | BAIL-016 | Section 531(2)(a). Pending proceedings continue under the saved Code. |
+| [STAT-CRPC-1973](https://indiacode.gov.in/server/api/core/bitstreams/8d43281b-ec6c-4916-abfd-ecc5cf6aea37/content#page=152) | BAIL-016 | Sections 436 and 437 on bail routes, read with section 439 on Sessions and High Court powers. |
 
 ## B. Secondary sources
 
@@ -34,14 +34,10 @@ The BNSS commencement date (1 July 2024) is stated in the rubric and is not inde
 
 Deva's repository supplies five bail samples (SMP-BAIL-01 to SMP-BAIL-05). They include an official eCourts Form No. 45 (bail bond and surety affidavit), which is a court form and not a legal authority on bail law. The others are practitioner templates and registry proformas.
 
-## D. Skeleton-only references (Deva)
+## D. Template references
 
-Section 486 BNSS (surety declaration) and Form 45 appear in Deva's skeleton only. No rubric rule covers them. See [../../reports/SKELETON_COMPARISON_REPORT.md](../../reports/SKELETON_COMPARISON_REPORT.md), section 4.1.
+See the [compatibility report](../../integration/SKELETON_COMPATIBILITY_REPORT.md) for the comparison with Deva’s templates. Template prompts do not establish legal requirements.
 
-## E. Known gaps
+## E. Review limits
 
-1. Official text of ss.478, 480, 483 and 531 has not been read. The proviso numbering for BAIL-006, 007 and 017 is unverified.
-2. Two different URLs are used in the rubric for s.478. Which is the section-level page is not confirmed.
-3. The s.480(3) threshold and clauses (a) to (c) are unverified. The reported April 2026 order is not located.
-4. The governing code for an application filed after 1 July 2024 in an earlier case is unsettled.
-5. Whether a s.483(2) hearing may proceed without the informant is unsettled.
+Review the particular pending proceeding, applicable special statutes and local authority on informant attendance. Keep the post-grant surety declaration separate from the application.
