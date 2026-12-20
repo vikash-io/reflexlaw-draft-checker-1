@@ -89,8 +89,7 @@ Every source has a unique ID (for example `STAT-NI-1881-S138`, `CASE-SC-2025-SAN
 
 ## Current limitations
 
-- The registry records 34 primary sources with official passages checked directly. The remaining entries include secondary reports and material requiring review.
-- Thirty-eight rules have passage-level source checks and 33 are drafting recommendations. See the [verification log](references/source-verification-log.md).
+- The [verification log](references/source-verification-log.md) links 38 rules to passages checked in 34 primary records. The remaining 33 rules are drafting recommendations.
 - Rules overlap 126 of the 128 required sections in the 11 templates. The greeting and office-copy statement have unscored review instructions.
 - The 11 skeleton JSON files are excluded because Deva's repository has no licence file. Permission to redistribute them has not been obtained. The local copy in the working project should be deleted if permission is refused.
 - The compatibility report lists suggested changes. No upstream changes were submitted.
