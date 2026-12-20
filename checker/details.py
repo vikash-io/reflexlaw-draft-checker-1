@@ -37,7 +37,8 @@ ACCOUNT = re.compile(
 DIRECT = re.compile(
     r"\b(?:direct(?:ly)?|over the counter|otherwise than through an account|without (?:using )?an account)\b", re.I)
 DRAWER = re.compile(r"\b(?:drawee|drawer|drawn on)\b", re.I)
-LOCAL = re.compile(r"\b(?:within|this court|this hon.?ble court|lies here|local limits|herein)\b", re.I)
+LOCAL = re.compile(r"\b(?:within (?:the )?(?:local|territorial) limits of this (?:hon.?ble )?court|"
+                   r"within|this court|this hon.?ble court|lies here|local limits|herein)\b", re.I)
 
 
 def check_venue(report):
@@ -56,9 +57,15 @@ def check_venue(report):
             continue
         if attributed(text, start, end):
             continue
-        # A venue paragraph often gives the branch first and the local link next.
-        if prior and BRANCH.search(text, *prior) and not attributed(text, *prior) and not JURISDICTION.search(text, *prior):
-            if not text[prior[1]:start].strip(" .\t") and not BRANCH.search(text, start, end):
+        # Keep the named account branch attached to a local-court statement.
+        # Across a line break, require an explicit reference back to that branch.
+        if (prior and BRANCH.search(text, *prior) and not BRANCH.search(text, start, end)
+                and not JURISDICTION.search(text, *prior) and not attributed(text, *prior)):
+            gap = text[prior[1]:start]
+            refers_back = re.match(
+                r"\s*(?:(?:the |said |this |above |aforesaid ){0,3}(?:bank )?branch|it)\b",
+                text[start:end], re.I)
+            if not gap.strip(" .\t") or (refers_back and re.fullmatch(r"[. \t]*\n[ \t]*", gap)):
                 start = prior[0]
         direct = DIRECT.search(text, start, end)
         route = ACCOUNT.search(text, start, end)

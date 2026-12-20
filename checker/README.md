@@ -10,6 +10,12 @@ check --type regular_bail --draft tests/drafts/regular_bail_2.txt --facts tests/
 
 The input can come from any drafting system. Use English, UTF-8 TXT, DOCX or text-based PDF, up to 25 MiB and 500 PDF pages. The optional facts file accepts the same formats. Exit code 0 means the report was produced, including drafts with findings. Invalid or unreadable input exits 2 with a JSON error on stderr. Do not send client material in examples or commit reports containing private text.
 
+## Version 0.5.6
+
+The checker recognises multiline names and addresses followed by the party role, linked sections with a repeated section prefix, and colon-delimited citation headers. A bare paired NI header needs a matching complaint heading for topic support. An immediately adjacent sentence can link a named account branch to the court's local limits.
+
+A cheque returned unpaid can supply the event in a notice's statement of facts. For BAIL-016 the title year in a BNSS citation alone leaves applicability unresolved. The checker looks for case timing, a reference to the older code, or transition language. Confirm the actual procedural history before relying on the result.
+
 ## Version 0.5.5
 
 The [complaint checks](complaint.py) and [notice deadline check](compliance.py) distinguish missing details from unresolved questions. An omission costs the full rule weight. A review finding costs half, and only the largest deduction for a given ID counts.

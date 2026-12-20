@@ -10,7 +10,6 @@ from .statutory import company_signals, compensation_signals, prosecutor_hearing
 PAY = r"payment|outstanding|recover|invoice|principal|repay"
 GOV = r"government|public officer|section 80\b"
 AFF = r"affidavit|verif(?:y|ication)|sworn"
-CODE = r"BNSS|Bharatiya Nagarik|Cr\.?\s*P\.?\s*C|code of criminal procedure"
 EXEC = (
     r"\bplace\b|dated at|signed at",
     r"\bdate[d]?\b",
@@ -98,7 +97,7 @@ RULES = {
         r"death|life imprisonment|repeat convict",
         r"exception|reasonable grounds|infirm|woman|child",
     ),
-    "BAIL-016": (r"CrPC|202[0-4]|531\b", CODE, r"pending|savings|531|commencement"),
+    "BAIL-016": scope.procedural_transition,
     "BAIL-017": scope.special_hearing,
     "BAIL-018": lambda text: scope.special_hearing(text, attendance=True),
     "BAIL-019": (

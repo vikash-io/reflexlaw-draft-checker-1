@@ -2,6 +2,7 @@
 import re
 
 from .details import payment_fields
+from .evidence import DATE, parse_date
 
 
 def search(text, pattern):
@@ -76,3 +77,36 @@ def special_hearing(text, attendance=False):
         if who and what and not search(clause[0], r"\b(?:without|no|never|not|absent)\b"):
             return active, [who, what]
     return active, []
+
+
+# LAW-23 BAIL-016 concerns a pending proceeding. The year printed in the
+# statute's title is not the age of the matter.
+PROCEDURE = re.compile(r"\b(?:BNSS|Bharatiya Nagarik Suraksha Sanhita|"
+                       r"Cr\.?\s*P\.?\s*C|Code of Criminal Procedure)\b", re.I)
+TRANSITION = re.compile(
+    r"\b(?:savings?|saved|commencement|repeal|(?:section|sec\.?|u/s)\s*531|"
+    r"531(?:\s*\(\w+\))*\s+(?:of (?:the )?)?BNSS)\b", re.I)
+PENDING = re.compile(
+    r"\b(?:investigation|application|appeal|trial|inquiry|proceedings?|case)\b"
+    r"[^\n.;]{0,70}\bpending\b|\bpending\b[^\n.;]{0,70}"
+    r"\b(?:investigation|application|appeal|trial|inquiry|proceedings?|case)\b", re.I)
+
+
+def procedural_transition(text):
+    provision = PROCEDURE.search(text)
+    transition = TRANSITION.search(text)
+    pending = PENDING.search(text)
+    old_code = search(text, r"\b(?:Cr\.?\s*P\.?\s*C|Code of Criminal Procedure)\b")
+    # A historical case reference warrants review, never an automatic choice
+    # of procedure. Avoid treating unrelated numbers (including FIR 531) as law.
+    earlier = search(text, r"\b(?:F\.?I\.?R\.?|case|crime|investigation|trial|appeal|inquiry|application)"
+                           r"[^\n.;]{0,50}?(?:/|in |since |from )\s*(?:19\d\d|20[01]\d|202[0-4])\b")
+    if not earlier:
+        for match in re.finditer(DATE, text):
+            day = parse_date(match[0])
+            if day and day.isoformat() < "2024-07-01" and search(
+                    text[max(0, match.start()-75):match.start()],
+                    r"\b(?:FIR|case|investigation|trial|appeal|inquiry|application|arrest)\b[^\n]*$"):
+                earlier = match
+                break
+    return transition or old_code or earlier, [provision, transition or pending]

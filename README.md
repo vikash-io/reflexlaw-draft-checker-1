@@ -1,6 +1,6 @@
 # ReflexLaw draft checker and drafting rubrics
 
-## LAW-24 quick start for version 0.5.5
+## LAW-24 quick start for version 0.5.6
 
 Use Python 3.10 or newer. Run these commands from the repository root.
 

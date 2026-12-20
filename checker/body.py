@@ -93,7 +93,8 @@ def material_facts(text):
              r"employed|leased|hired|owed|received|incurred)\b")
     detail = (r"\b(?:agreements?|invoice|transaction|contract|loan|cheque|salary|arrears|goods|"
               r"services?|client|tenant|property|amount|payment|debt|dues|statement|possession|rent|you)\b")
-    return True, together(text, event, detail) or together(text, detail, DATE)
+    dishonour = together(text, r"\bcheque\b", r"\b(?:returned unpaid|dishonou?red)\b")
+    return True, together(text, event, detail) or together(text, detail, DATE) or dishonour
 
 
 def legal_basis(text):

@@ -50,9 +50,11 @@ TOPICS = {
 for code, numbers in [("BNSS", "478 479 480 483 484 485"), ("CRPC", "436 437 439")]:
     for n in numbers.split():
         TOPICS[code, n] = r"bail|bond|surety|custody|release|detention"
-PREFIX = r"(?:\b(?:sections?|secs?\.?|u\s*/\s*s\.?|ss?\.)|§§?)\s*"
+PREFIX = r"(?:\b(?:sections?|secs?\.?|u\s*/\s*s\.?|ss?\.)|§§?)(?:\s*:)?\s*"
 NUM = r"\d+(?:-?[A-Za-z]{1,2})?(?:[ \t]*\(\s*\w+\s*\))*"
-SECTION = re.compile(PREFIX + rf"({NUM}(?:(?:\s*,\s*(?:and\s+)?|\s+(?:and|&|r/w|read with)\s+)(?!(?:18|19|20)\d\d\b){NUM})*)", re.IGNORECASE)
+JOIN = r"(?:\s*,\s*(?:and\s+)?|\s+(?:and|&|r/w|read with)\s+)"
+SECTION = re.compile(
+    PREFIX + rf"({NUM}(?:{JOIN}(?:{PREFIX})?(?!(?:18|19|20)\d\d\b){NUM})*)", re.I)
 ACT = re.compile(
     r"\b(?:" + "|".join(f"(?P<{k}>{v})" for k, v in ACTS.items()) + r")(?!\w)",
     re.IGNORECASE,
@@ -404,6 +406,13 @@ def check_citations(report, sources):
         if row.get("kind") == "statute" and sid.startswith("STAT-"):
             for num in MULTI.get(sid, re.findall(r"-S(\d+[A-Z]?)", sid)):
                 registry[sid.split("-")[1], num] = row
+    # A statute-only caption in the upstream complaint may repeat the formal
+    # heading. Require a matching heading in this document for topic support.
+    heading = re.search(
+        r"^[ \t]*(?:criminal[ \t]+)?complaint[ \t]+under[ \t]+(?:section|sec\.?)s?[ \t]+"
+        r"138[ \t]+(?:read with|r/w|and)[ \t]+(?:(?:section|sec\.?)[ \t]+)?142[ \t]+"
+        r"(?:of[ \t]+)?(?:the[ \t]+)?(?:" + ACTS["NI"] + r")\b", report.text, re.M | re.I
+    ) if report.doc_type == "sec138_complaint" else None
     for line in re.finditer(r"[^\n]+", report.text):
         context = line[0]
         acts = list(ACT.finditer(context))
@@ -472,6 +481,10 @@ def check_citations(report, sources):
                 row = registry.get((code, num))
                 rid = citation_rule(report, code, num, part[0], row)
                 local = ACT.sub(" ", local)
+                if (heading and code == "NI" and act and not context[:match.start()].strip()
+                        and re.fullmatch(r"138\s+(?:r/w|read with)\s+(?:section\s+)?142", match[1], re.I)
+                        and re.fullmatch(r"[ \t.,]*(?:1881)?[ \t.]*", context[act.end():])):
+                    local = heading[0]
                 status = classify(code, num, part[0], row, local)
                 listing, contents_url = lookup(code, num)
                 charge = CHARGES.get(re.sub(r"\s+", "", part[0])) if code == "BNS" else None

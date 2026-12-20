@@ -55,6 +55,7 @@ DENIED_NOTICE = re.compile(
     rf"|(?:without|failure to)\s+(?:sending|issuing|serving|dispatching|{ACTION})\s+{ARTICLE}{NOTICE})\b", re.I
 )
 VENUE = r"(?:(?:territorial|local|pecuniary|subject.matter)\s+){0,2}jurisdiction"
+COURT_LIMITS = r"(?:the )?(?:local|territorial) limits of this (?:hon[.'’]?ble )?court"
 DENIED_JURISDICTION = re.compile(
     rf"\b(?:(?:has no|have no|lacks?|without|no|{NEGATIVE}\s+(?:have|exercise|possess)"
     rf"|cannot\s+(?:exercise|assume|claim))\s+{VENUE}"
@@ -62,9 +63,10 @@ DENIED_JURISDICTION = re.compile(
     rf"(?:stated|pleaded|established|averred|lie|exist|vest|made out))"
     rf"|jurisdiction\s*:\s*(?:none|nil|not applicable)"
     rf"|(?P<exclusion>outside|beyond|not\s+(?:(?:fall|lie|situated|located)\s+)?(?:in|within))\s+"
-    rf"(?:(?:the|this|hon.?ble|court['’]s|limits of|local limits of)\s+){{0,5}}{VENUE})\b", re.I
+    rf"(?:{COURT_LIMITS}|(?:(?:the|this|hon.?ble|court['’]s|limits of|local limits of)\s+){{0,5}}{VENUE}))\b", re.I
 )
-JURISDICTION = re.compile(r"\bjurisdiction\b", re.I)
+JURISDICTION = re.compile(
+    rf"\b(?:jurisdiction|within {COURT_LIMITS})\b", re.I)
 VENUE_LINK = re.compile(r"\b(?:branch|account|collection|presentation|cause of action)\b", re.I)
 
 

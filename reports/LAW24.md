@@ -2,6 +2,20 @@
 
 The standalone checker reads the three LAW-23 version 1.6.3 rubrics. It covers 25 notice, 22 complaint and 24 regular bail rules with 71 sets of text cues. The [CLI guide](../checker/README.md) documents installation and interpretation.
 
+## Version 0.5.6 release checks
+
+The review compared all 11 templates against [Deva’s main revision 0c38b52](https://github.com/DEVA266/drafting-documents/tree/0c38b5267c070174eee2f6d07dac52c14ef78b1f). The [seven additional tests](../tests/test_law24_template_forms.py) use affirmative wording. They exercise linked section citations, multiline party details, a branch followed by a local venue statement, a returned cheque, and the distinction between a statute year and procedural history. The three document families were also tested with upstream wording in TXT, DOCX and text PDF.
+
+| Verification | Result |
+| --- | --- |
+| Checker suite with the upstream templates | 233 tests passed |
+| Positive LAW-23 checks and both validators | 58 passed, zero validator errors |
+| Original drafts and facts | Six drafts and two facts files unchanged |
+| [CLI format checks](LAW24-acceptance.csv) | All 18 expected findings reproduced in each format |
+| Template titles alone | No content credit across 33 runs |
+
+The installed package produced the same six JSON reports as version 0.5.5. Each result retains the original rubric IDs, severities, text spans and scores. The tests cover these examples and cannot establish accuracy on unseen drafts. See [the guide](../checker/README.md#version-056) for interpretation and manual review limits.
+
 ## Version 0.5.5 release checks
 
 The [11 new regression tests](../tests/test_law24_coverage.py) use unchanged original drafts, affirmative examples and actual section wording from [Deva's pinned revision](https://github.com/DEVA266/drafting-documents/tree/0c38b5267c070174eee2f6d07dac52c14ef78b1f). Existing timing controls now state the cheque demand explicitly. The six original drafts and two facts files are byte-identical to their original versions.
@@ -108,7 +122,7 @@ The factory-in-Pune claim, swapped parties, changes to small quantities and reve
 
 ## Verification and limits
 
-Run `python -m unittest discover -s tests -p 'test_law24*.py' -v` for 226 checker tests with the upstream fixtures available. All six seeded drafts yielded identical findings and scores in TXT, DOCX and PDF. Two raster pages tested OCR with and without a selectable footer. The suite also builds a DOCX with a table and a multipage PDF with one blank page. The installed command produced the same six JSON reports as the repository executable. Run both LAW-23 validators and the full suite as described in the root README.
+Run `python -m unittest discover -s tests -p 'test_law24*.py' -v` for 233 checker tests with the upstream fixtures available. All six seeded drafts yielded identical findings and scores in TXT, DOCX and PDF. Two raster pages tested OCR with and without a selectable footer. The suite also builds a DOCX with a table and a multipage PDF with one blank page. The installed command produced the same six JSON reports as the repository executable. Run both LAW-23 validators and the full suite as described in the root README.
 
 These fixtures demonstrate detection of the listed errors. They cannot measure real-world precision or recall. Notice 1 illustrates why the actual findings matter. The two findings on its balance deduct the same rubric weight only once. Examine the actual findings before approval. Citation relevance, applicability, factual support and legal deadline calculations require advocate review.
 

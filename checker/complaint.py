@@ -7,7 +7,7 @@ from .evidence import amounts
 from .particulars import NAME, BLANK, CONTACT
 
 COURT = re.compile(r"^[ \t]*(?:(?:in|before) the (?:hon['’]?ble )?court\b|"
-                   r"(?:court of|(?:judicial|metropolitan) magistrate)\b)[^\n]*", re.I | re.M)
+                   r"(?:court of|(?:chief )?(?:judicial|metropolitan) magistrate)\b)[^\n]*", re.I | re.M)
 HEADING = re.compile(
     r"^[ \t]*(?:(?:criminal|private|cheque dishonou?r|section 138)\s+)?complaint\b"
     r"(?=[ \t]*(?:under|u/s|for|in respect of|pursuant to|[–—:-]|$))[^\n]*", re.I | re.M)
@@ -16,7 +16,7 @@ ROLE = re.compile(
     r"(?:[ \t]+(?:no\.?[ \t]*)?\d+)?(?:[ \t]+name)?[ \t]*(?:[:–—-][ \t]*|$)"
     r"|[ \t]*(?:\.{2,}|[–—-])[ \t]*(?P<suffix>complainant|accused)[ \t]*$", re.I | re.M)
 STOP = re.compile(r"^[ \t]*(?:versus|vs\.?|paragraph|prayer|verification|signature|place|"
-                  r"the (?:complainant|accused)|cheque|facts|respectfully|memo of parties)\b", re.I | re.M)
+                  r"the (?:complainant|accused)|cheque|facts|respectfully|memo of parties|u/s|between|and|complaint case)\b", re.I | re.M)
 STANDING = re.compile(
     r"\b(?:complainant\b[^.;\n]{0,80}?\b(?:payee|holder in due course)|"
     r"(?:payee|holder in due course)\b[^.;\n]{0,65}?\bcomplainant)\b", re.I)
@@ -32,11 +32,18 @@ def _parties(text):
         start = label.end()
         end = labels[i+1].start() if i+1 < len(labels) else len(text)
         if label["suffix"]:
+            # A postfixed role closes a party block. Walk back through its
+            # address lines, stopping at the separator, the court or the prior role.
             end = label.start()
-            start = text.rfind("\n", 0, end) + 1
-            if start and not text[start:end].strip():
-                end = start - 1
-                start = text.rfind("\n", 0, end) + 1
+            lower = max(0, end - 500, labels[i-1].end() if i else 0)
+            start = end
+            while start > lower:
+                line = text.rfind("\n", lower, start - 1) + 1
+                line = max(lower, line)
+                if (STOP.match(text, line, start) or COURT.match(text, line, start)
+                        or HEADING.match(text, line, start) or ROLE.match(text, line, start)):
+                    break
+                start = line
         end = min(end, start + 500)
         for boundary in (STOP, HEADING, COURT):
             stop = boundary.search(text, start, end)
