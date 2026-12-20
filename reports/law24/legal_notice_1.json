@@ -4,22 +4,22 @@
   "partial_extraction": false,
   "document_type": "legal_notice",
   "rubric_version": "1.6.3",
-  "overall_score": 29.41,
+  "overall_score": 27.45,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 25,
-    "deducted": 10,
+    "deducted": 11.0,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 14,
-    "automated_score": 60.0,
+    "automated_score": 56.0,
     "coverage_percent": 56.0,
     "weighted_coverage_percent": 49.02,
-    "earned": 15,
+    "earned": 14.0,
     "overall_possible": 51,
     "unassessed_weight": 26,
     "unresolved_rule_ids": [
@@ -251,8 +251,8 @@
       ],
       "scored": true,
       "review_required": true,
-      "deduction": 0,
-      "outcome": "present",
+      "deduction": 1.0,
+      "outcome": "review",
       "possible": 2
     },
     {
@@ -825,6 +825,21 @@
         "line": 2,
         "location": "text"
       }
+    },
+    {
+      "rubric_id": "LN-GEN-006",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "compliance_basis_review",
+      "message": "A deadline is stated. Confirm the applicable provision, contract term or other basis.",
+      "span": {
+        "start": 337,
+        "end": 351,
+        "text": "within 15 days",
+        "line": 11,
+        "location": "text"
+      },
+      "review_only": true
     },
     {
       "rubric_id": "LN-PAY-002",

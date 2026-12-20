@@ -4,22 +4,22 @@
   "partial_extraction": false,
   "document_type": "sec138_complaint",
   "rubric_version": "1.6.3",
-  "overall_score": 42.31,
+  "overall_score": 34.62,
   "scoring": {
     "extraction_deduction": 0,
     "review_weight_fraction": 0.5,
     "possible": 38,
-    "deducted": 16.0,
+    "deducted": 20.0,
     "weights": {
       "critical": 3,
       "major": 2,
       "minor": 1
     },
     "scored_rules": 15,
-    "automated_score": 57.89,
+    "automated_score": 47.37,
     "coverage_percent": 68.18,
     "weighted_coverage_percent": 73.08,
-    "earned": 22.0,
+    "earned": 18.0,
     "overall_possible": 52,
     "unassessed_weight": 14,
     "unresolved_rule_ids": [
@@ -38,7 +38,6 @@
   "fidelity": "skipped_no_facts",
   "completeness": {
     "present": [
-      "S138-001",
       "S138-003",
       "S138-004",
       "S138-005",
@@ -50,6 +49,7 @@
       "S138-020"
     ],
     "missing": [
+      "S138-001",
       "S138-002",
       "S138-008",
       "S138-009",
@@ -68,44 +68,48 @@
     {
       "rubric_id": "S138-001",
       "severity": "critical",
-      "presence": "present",
+      "presence": "missing",
       "statutory_source": {
         "kind": "statute",
         "act": "Negotiable Instruments Act, 1881",
         "section": "142(1)(a)",
         "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content#page=29"
       },
-      "status": "present",
+      "status": "missing",
       "requirement": "mandatory",
       "description": "Identify the complainant and accused by their legal names and relevant addresses. Establish that the complaint is made in writing by the payee or holder in due course.",
       "applies_when": "Every Section 138 complaint.",
       "evidence": [
         {
-          "start": 66,
-          "end": 77,
-          "text": "Complainant",
+          "start": 79,
+          "end": 90,
+          "text": "Manu Sample",
           "line": 3,
           "location": "text"
         },
         {
-          "start": 91,
-          "end": 98,
-          "text": "Accused",
+          "start": 100,
+          "end": 111,
+          "text": "Eva Example",
           "line": 4,
           "location": "text"
         },
         {
-          "start": 131,
+          "start": 116,
           "end": 136,
-          "text": "payee",
+          "text": "complainant as payee",
           "line": 5,
           "location": "text"
         }
       ],
+      "missing_fields": [
+        "complainant address",
+        "accused address"
+      ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
-      "outcome": "present",
+      "review_required": true,
+      "deduction": 3,
+      "outcome": "failed",
       "possible": 3
     },
     {
@@ -273,6 +277,9 @@
           "location": "text",
           "event": "notice"
         }
+      ],
+      "missing_fields": [
+        "demand for the cheque amount"
       ],
       "scored": true,
       "review_required": true,
@@ -621,38 +628,38 @@
       "applies_when": "Review every draft against the applicable format and local practice.",
       "evidence": [
         {
-          "start": 7,
-          "end": 12,
-          "text": "COURT",
+          "start": 0,
+          "end": 30,
+          "text": "IN THE COURT OF THE MAGISTRATE",
           "line": 1,
           "location": "text"
         },
         {
-          "start": 31,
-          "end": 40,
-          "text": "Complaint",
-          "line": 2,
-          "location": "text"
-        },
-        {
           "start": 66,
-          "end": 77,
-          "text": "Complainant",
+          "end": 79,
+          "text": "Complainant: ",
           "line": 3,
           "location": "text"
         },
         {
           "start": 91,
-          "end": 98,
-          "text": "Accused",
+          "end": 100,
+          "text": "Accused: ",
           "line": 4,
+          "location": "text"
+        },
+        {
+          "start": 31,
+          "end": 65,
+          "text": "Complaint under Section 138 NI Act",
+          "line": 2,
           "location": "text"
         }
       ],
       "scored": true,
-      "review_required": false,
-      "deduction": 0,
-      "outcome": "present",
+      "review_required": true,
+      "deduction": 1.0,
+      "outcome": "review",
       "possible": 2
     },
     {
@@ -760,6 +767,31 @@
     }
   ],
   "findings": [
+    {
+      "rubric_id": "S138-001",
+      "severity": "critical",
+      "category": "completeness",
+      "kind": "missing",
+      "message": "Identify the complainant and accused by their legal names and relevant addresses. Establish that the complaint is made in writing by the payee or holder in due course. Missing complainant address, accused address.",
+      "span": {
+        "start": 90,
+        "end": 90,
+        "text": "",
+        "line": 3,
+        "location": "text",
+        "role": "insertion_anchor",
+        "placement": "after",
+        "relative_to": "parties"
+      },
+      "review_only": false,
+      "related_span": {
+        "start": 66,
+        "end": 90,
+        "text": "Complainant: Manu Sample",
+        "line": 3,
+        "location": "text"
+      }
+    },
     {
       "rubric_id": "S138-002",
       "severity": "major",
@@ -884,6 +916,43 @@
         "line": 16,
         "location": "text"
       }
+    },
+    {
+      "rubric_id": "S138-019",
+      "severity": "major",
+      "category": "completeness",
+      "kind": "section_order",
+      "message": "Check the caption order. Place the court first, then both parties, then the complaint heading.",
+      "span": {
+        "start": 31,
+        "end": 65,
+        "text": "Complaint under Section 138 NI Act",
+        "line": 2,
+        "location": "text"
+      },
+      "review_only": true,
+      "related_span": {
+        "start": 66,
+        "end": 79,
+        "text": "Complainant: ",
+        "line": 3,
+        "location": "text"
+      }
+    },
+    {
+      "rubric_id": "S138-005",
+      "severity": "critical",
+      "category": "completeness",
+      "kind": "demand_amount_review",
+      "message": "Confirm that the notice demanded payment of the dishonoured cheque amount.",
+      "span": {
+        "start": 322,
+        "end": 352,
+        "text": "Demand notice sent: 16/05/2026",
+        "line": 10,
+        "location": "text"
+      },
+      "review_only": true
     },
     {
       "rubric_id": "S138-005",

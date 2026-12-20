@@ -20,6 +20,7 @@ BAIL = "regular_bail"
 PRESENTED = "Presented on 10/01/2026"
 UNPAID = "The accused failed to pay within 15 days."
 PERSONAL = DISPATCH + "\nNotice received: 18/02/2026"
+NOTICE_CONTENT = "\nThe notice demanded payment of the cheque amount within 15 days of receipt."
 HAND = "The payee delivered the written demand notice to the drawer by hand on 11/02/2026."
 REQUEST = "We demand that you pay INR 40,000 within 15 days."
 CITE = "Under Section 138(b) NI Act the payee has 30 days from receipt of bank information to issue notice."
@@ -37,12 +38,12 @@ def pairs():
         (NI, COMPLAINT, UNPAID, UNPAID,
          "The accused failed to pay initially but paid the full cheque amount within 15 days.",
          "S138-006", "negated_requirement", "paid the full cheque amount within 15 days"),
-        (NI, COMPLAINT, DISPATCH, DISPATCH + "\n" + CITE,
-         DISPATCH + "\n" + CITE.replace("receipt of bank information", "the cheque date"),
+        (NI, COMPLAINT, DISPATCH, DISPATCH + NOTICE_CONTENT + "\n" + CITE,
+         DISPATCH + NOTICE_CONTENT + "\n" + CITE.replace("receipt of bank information", "the cheque date"),
          "S138-005", "incorrect_statutory_trigger", "cheque date"),
         (BAIL, APPLICATION, PRAYER, PRAYER, f"Grant regular bail in light of {DIAGNOSIS}.",
          "BAIL-004", "unsupported_claim", DIAGNOSIS),
-        (NI, COMPLAINT, PERSONAL, HAND, HAND.replace("11/02", "12/02"),
+        (NI, COMPLAINT, PERSONAL, HAND + NOTICE_CONTENT, HAND.replace("11/02", "12/02") + NOTICE_CONTENT,
          "S138-005", "notice_late", "12/02/2026"),
     ]:
         assert old in base

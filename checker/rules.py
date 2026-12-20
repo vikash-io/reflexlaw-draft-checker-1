@@ -4,7 +4,7 @@ Tuples define scope and required signals. Callables return applicability and evi
 
 from .clauses import jurisdiction_signals, nonpayment_signals, notice_signals
 from .sections import undertaking_signals
-from . import body, scope, particulars
+from . import body, scope, particulars, complaint, compliance
 from .statutory import company_signals, compensation_signals, prosecutor_hearing
 
 PAY = r"payment|outstanding|recover|invoice|principal|repay"
@@ -23,10 +23,7 @@ RULES = {
     "LN-GEN-001": particulars.notice_parties,
     "LN-GEN-003": (None, r"demand|call(?:ed)? upon|require you|hereby request"),
     "LN-GEN-005": (None, r"failing|otherwise|legal action|proceedings|suit will follow"),
-    "LN-GEN-006": (
-        r"demand|called upon",
-        r"within\s+[\w() -]+(?:days?|months?|weeks?|hours?)|no later than|on or before|on expiry",
-    ),
+    "LN-GEN-006": compliance.deadline,
     "LN-GEN-008": (AFF, AFF, r"deponent|verified|solemnly|affirm"),
     "LN-GEN-009": (r"limitation|time.barred", r"limitation|time.barred", r"\d{4}"),
     "LN-FMT-001": (
@@ -52,7 +49,7 @@ RULES = {
     "LN-CTX-002": scope.operational_notice,
     "LN-CTX-003": (r"MSME|micro enterprise|small enterprise", r"due date", r"interest"),
     "LN-CTX-004": (r"arbitrat", r"refer|invoke|appoint", r"dispute"),
-    "S138-001": (None, r"complainant", r"accused", r"payee|holder in due course"),
+    "S138-001": complaint.parties,
     "S138-002": particulars.cheque_particulars,
     "S138-005": notice_signals,
     "S138-006": nonpayment_signals,
@@ -74,7 +71,7 @@ RULES = {
     "S138-016": scope.synopsis,
     "S138-017": (AFF, r"affidavit", r"facts|documents|true"),
     "S138-018": scope.contacts,
-    "S138-019": (None, COURT, r"complaint", r"complainant", r"accused"),
+    "S138-019": complaint.caption,
     "S138-020": (None, PRAYER, r"summon|punish|convict|try\b|compensation"),
     "S138-021": (None, *EXEC),
     "S138-022": (AFF, AFF, r"true|knowledge|affirm|deponent"),

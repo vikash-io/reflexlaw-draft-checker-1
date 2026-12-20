@@ -22,6 +22,7 @@ BEFORE = "Grounds: The applicant has no criminal antecedents."
 PLEDGE = "The applicant undertakes to attend court, not to commit any similar offence and not to tamper with evidence."
 REFUSAL = ("The applicant refuses to attend court and will not undertake to avoid a similar offence "
            "or to refrain from tampering with evidence.")
+NOTICE_CONTENT = "\nThe notice demanded payment of the cheque amount within 15 days of receipt."
 LIMIT = "Section 138(b) NI Act gives the payee 30 days from receipt of bank information to issue the notice."
 TITLE = "Regular bail application under Section 483 BNSS"
 
@@ -37,7 +38,7 @@ def pairs():
         (BAIL, APPLICATION, BEFORE, BEFORE + "\n" + PROMISES + "\n" + PLEDGE,
          BEFORE + "\n" + PROMISES + "\n" + REFUSAL,
          "BAIL-010", "negated_requirement", REFUSAL[:-1]),
-        (NI, COMPLAINT, DISPATCH, DISPATCH + "\n" + LIMIT, DISPATCH + "\n" + LIMIT.replace("30", "90"),
+        (NI, COMPLAINT, DISPATCH, DISPATCH + NOTICE_CONTENT + "\n" + LIMIT, DISPATCH + NOTICE_CONTENT + "\n" + LIMIT.replace("30", "90"),
          "S138-005", "incorrect_statutory_period", "90 days"),
         (BAIL, APPLICATION, TITLE, TITLE, TITLE + " on account of confirmed kidney failure",
          "BAIL-004", "unsupported_claim", "confirmed kidney failure"),

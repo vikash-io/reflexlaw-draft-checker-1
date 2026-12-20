@@ -46,7 +46,7 @@ class Particulars(unittest.TestCase):
 
     def test_notice_endpoints(self):
         text = ("The bank informed the payee of dishonour on 01/01/2026.\n"
-                "The payee sent the written demand notice to the drawer on 31/01/2026.")
+                "The payee sent the written demand notice to the drawer on 31/01/2026, demanding the cheque amount.")
         result = self.assert_credit(NI, text, "S138-005")
         endpoints = {e["event"]: e["text"] for e in result["evidence"] if "event" in e}
         self.assertEqual(endpoints, {"bank_info": "01/01/2026", "notice": "31/01/2026"})

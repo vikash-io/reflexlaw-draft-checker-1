@@ -2,6 +2,18 @@
 
 The standalone checker reads the three LAW-23 version 1.6.3 rubrics. It covers 25 notice, 22 complaint and 24 regular bail rules with 71 sets of text cues. The [CLI guide](../checker/README.md) documents installation and interpretation.
 
+## Version 0.5.5 release checks
+
+The [11 new regression tests](../tests/test_law24_coverage.py) use unchanged original drafts, affirmative examples and actual section wording from [Deva's pinned revision](https://github.com/DEVA266/drafting-documents/tree/0c38b5267c070174eee2f6d07dac52c14ef78b1f). Existing timing controls now state the cheque demand explicitly. The six original drafts and two facts files are byte-identical to their original versions.
+
+| Original example | v0.5.4 | v0.5.5 | Evidence behind the change |
+| --- | ---: | ---: | --- |
+| Notice 1 with facts | 29.41 | 27.45 | The 15-day period earns formatting credit. Its basis needs review. |
+| Complaint 1 | 50.96 | 43.27 | Both addresses are missing and the heading precedes the parties. The notice amount needs confirmation. The late notice already incurred the full timing rule deduction. |
+| Complaint 2 | 42.31 | 34.62 | The same address and order issues apply. The timing and amount reviews share one deduction. |
+
+The other three scores are unchanged. The package passed 226 checker tests, 58 positive LAW-23 checks and both validators. Each of the three formats reproduced the 18 original expected rule and finding pairs. The [format matrix](LAW24-acceptance.csv) covers two drafts per type. The 33 runs of the 11 upstream heading sets earned no content credit. See [the checker guide](../checker/README.md#version-055) for how to interpret human review flags.
+
 ## Version 0.5.4 facts comparison
 
 Reworded sentences no longer count as unsupported when every content word appears in the facts. See the [checker guide](../checker/README.md#version-054) and the [regression tests](../tests/test_law24_support.py). All six seeded reports keep their findings and scores. The Bail 2 report now names the unsupported words (aircraft, private, purchased) in its message.
@@ -63,10 +75,10 @@ The six hand-written drafts are independent of any generation system. Each link 
 
 | Draft | Expected issues caught | Findings | Automated | Coverage | Overall |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [Notice 1](../tests/drafts/legal_notice_1.txt) with [facts](../tests/drafts/notice_facts.txt) | The stated balance differs from both the ledger calculation and the source. | 6 | 60.00 | 56.00% | [29.41](law24/legal_notice_1.json) |
+| [Notice 1](../tests/drafts/legal_notice_1.txt) with [facts](../tests/drafts/notice_facts.txt) | The stated balance differs from both the ledger calculation and the source. | 7 | 56.00 | 56.00% | [27.45](law24/legal_notice_1.json) |
 | [Notice 2](../tests/drafts/legal_notice_2.txt) | Invalid February date, changed recipient, out-of-range section, missing demand. | 12 | 14.29 | 48.00% | [5.88](law24/legal_notice_2.json) |
-| [Complaint 1](../tests/drafts/sec138_complaint_1.txt) | Changed cheque number, late notice and premature filing. | 7 | 66.25 | 72.73% | [50.96](law24/sec138_complaint_1.json) |
-| [Complaint 2](../tests/drafts/sec138_complaint_2.txt) | Late presentation warning, late filing and missing jurisdiction. | 9 | 57.89 | 68.18% | [42.31](law24/sec138_complaint_2.json) |
+| [Complaint 1](../tests/drafts/sec138_complaint_1.txt) | Changed cheque number, late notice and premature filing. | 10 | 56.25 | 72.73% | [43.27](law24/sec138_complaint_1.json) |
+| [Complaint 2](../tests/drafts/sec138_complaint_2.txt) | Late presentation warning, late filing and missing jurisdiction. | 12 | 47.37 | 68.18% | [34.62](law24/sec138_complaint_2.json) |
 | [Bail 1](../tests/drafts/regular_bail_1.txt) | Changed FIR number and custody before arrest. | 6 | 66.00 | 50.00% | [28.95](law24/regular_bail_1.json) |
 | [Bail 2](../tests/drafts/regular_bail_2.txt) with [facts](../tests/drafts/bail_facts.txt) | Unsupported purchase, changed applicant, mismatched citation and missing prayer. | 12 | 32.00 | 50.00% | [14.04](law24/regular_bail_2.json) |
 
@@ -96,7 +108,7 @@ The factory-in-Pune claim, swapped parties, changes to small quantities and reve
 
 ## Verification and limits
 
-Run `python -m unittest discover -s tests -p 'test_law24*.py' -v` for 207 checker tests with the upstream fixtures available. All six seeded drafts yielded identical findings and scores in TXT, DOCX and PDF. Two raster pages tested OCR with and without a selectable footer. The suite also builds a DOCX with a table and a multipage PDF with one blank page. The installed command produced the same six JSON reports as the repository executable. Run both LAW-23 validators and the full suite as described in the root README.
+Run `python -m unittest discover -s tests -p 'test_law24*.py' -v` for 226 checker tests with the upstream fixtures available. All six seeded drafts yielded identical findings and scores in TXT, DOCX and PDF. Two raster pages tested OCR with and without a selectable footer. The suite also builds a DOCX with a table and a multipage PDF with one blank page. The installed command produced the same six JSON reports as the repository executable. Run both LAW-23 validators and the full suite as described in the root README.
 
 These fixtures demonstrate detection of the listed errors. They cannot measure real-world precision or recall. Notice 1 illustrates why the actual findings matter. The two findings on its balance deduct the same rubric weight only once. Examine the actual findings before approval. Citation relevance, applicability, factual support and legal deadline calculations require advocate review.
 

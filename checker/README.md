@@ -10,6 +10,19 @@ check --type regular_bail --draft tests/drafts/regular_bail_2.txt --facts tests/
 
 The input can come from any drafting system. Use English, UTF-8 TXT, DOCX or text-based PDF, up to 25 MiB and 500 PDF pages. The optional facts file accepts the same formats. Exit code 0 means the report was produced, including drafts with findings. Invalid or unreadable input exits 2 with a JSON error on stderr. Do not send client material in examples or commit reports containing private text.
 
+## Version 0.5.5
+
+The [complaint checks](complaint.py) and [notice deadline check](compliance.py) distinguish missing details from unresolved questions. An omission costs the full rule weight. A review finding costs half, and only the largest deduction for a given ID counts.
+
+| Rule | What to look for in the report |
+| --- | --- |
+| S138-001 | Each labelled complainant and accused needs a name and postal address. The checker also looks for a statement identifying the complainant as payee or holder in due course. See `missing_fields` for individual omissions. |
+| S138-019 | The court should precede the party labels and the complaint heading should follow them. A reversal produces a `section_order` review with the two affected spans. |
+| S138-005 | The dispatch statement or the next sentence referring to that notice should demand the cheque amount explicitly or identify the corresponding sum. `demand_amount_review` requests confirmation. A single clear numerical discrepancy produces `demand_amount_conflict`. Timing is checked separately. |
+| LN-GEN-006 | A request needs a supported deadline. The checker looks for contract language, matching contract terms for the same type of obligation in supplied facts, or a receipt-linked Section 138 payment demand. A deadline without that evidence produces `compliance_basis_review`. LN-FMT-002 separately checks whether a period is stated. |
+
+These checks recognise English wording. Confirm nonstandard addresses, multiple instruments, mixed charges, unusual deadlines and the actual terms of any cited agreement manually. A textual match cannot verify the agreement itself or establish that a deadline is legally appropriate.
+
 ## Version 0.5.4
 
 The [facts comparison](support.py) accepts reworded sentences. A draft sentence is supported when each content word it asserts appears in the facts file. Function words, drafting and legal framing (court, jurisdiction, legally enforceable debt, issued, memo and similar), dates, amounts, identifiers and statutory durations need no support. The value checks compare dates, amounts and identifiers separately.

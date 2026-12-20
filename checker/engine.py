@@ -11,7 +11,7 @@ from .citations import check_citations
 from .evidence import compare
 from .details import check_venue
 from .rules import RULES
-from . import body
+from . import body, complaint, compliance
 from .particulars import bail_route
 from .scope import cheque_demand
 from .validation import EXECUTION, validate_content
@@ -356,7 +356,12 @@ def evaluate(kind, text, facts=None, locations=None, warnings=None):
     report = Report(DOCUMENT_TYPES.get(kind, kind), text, locations)
     report.completeness()
     validate_content(report)
-    check_venue(report)
+    if report.doc_type == "sec138_complaint":
+        complaint.check_order(report)
+        complaint.check_notice_amount(report)
+        check_venue(report)
+    elif report.doc_type == "legal_notice":
+        compliance.check_basis(report, facts)
     body.check_role(report)
     check_citations(report, data("references", "statutory-sources.json")["sources"])
     bail_route(report)
