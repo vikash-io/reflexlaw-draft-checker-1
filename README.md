@@ -1,6 +1,6 @@
 # ReflexLaw draft checker and drafting rubrics
 
-## LAW-24 quick start for version 0.5.6
+## LAW-24 quick start for version 0.5.8
 
 Use Python 3.10 or newer. Run these commands from the repository root.
 
@@ -12,7 +12,7 @@ check --type legal_notice --draft tests/drafts/legal_notice_1.txt --facts tests/
 python -m unittest discover -s tests
 ```
 
-The [checker guide](checker/README.md) explains the evidence, score and limits. See the [acceptance results](reports/LAW24.md) for six fictional drafts and their reports. The [format checks](reports/LAW24-acceptance.csv) cover their TXT, DOCX and PDF versions. The [heading comparison](reports/LAW24-heading-review.csv) records how the checker treats the upstream template titles.
+The [checker guide](checker/README.md) explains the evidence, score and limits. See the [v0.5.6 acceptance results](reports/LAW24.md) for six fictional drafts and their reports. The [format checks](reports/LAW24-acceptance.csv) cover their TXT, DOCX and PDF versions. The [heading comparison](reports/LAW24-heading-review.csv) records how the checker treats the upstream template titles.
 
 ## LAW-23 drafting rubrics
 

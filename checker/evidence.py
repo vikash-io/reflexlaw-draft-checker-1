@@ -110,6 +110,26 @@ def requested_balance(prefix, suffix):
 
 
 def amount_role(prefix, suffix=""):
+    before, after = context(prefix, suffix)
+    if re.search(r"\b(?:(?:outstanding|remaining|unpaid) principal|salary arrears|outstanding salary|net dues)(?: of| is| total| totalling)?\s*$", before, re.I):
+        return "balance"
+    if re.search(r"\b(?:payments?|credits?|receipts?)\s+(?:in )?total(?:led|ing|ling| of)?\s*[:=]?\s*$"
+                 r"|\btotal (?:payments?|credits?)(?: of)?\s*[:=]?\s*$", before, re.I):
+        return "paid_total"
+    if re.search(r"\b(?:(?:advance|instal+ment|credits?|payments?) of|(?:first|second|part) payment)\s*$",
+                 before, re.I) and not re.search(r"\b(?:demand|require|request|seek)\b", before, re.I):
+        return "paid"
+    if re.search(r"\b(?:paid|received|credited)\s+"
+                 r"(?:(?:only|the|an?|agreed|advance|partial|of|both|two|payments?|credits)[ ,:]+)+$",
+                 before, re.I):
+        return "paid"
+    if re.search(r"\b(?:paid|credited|received|payments? of|credits? of)\b.{0,70}?" + MONEY +
+                 rf"(?:\s+on\s+{DATE})?\s*(?:,|and|plus)\s*$", before, re.I):
+        return "paid"
+    if re.search(r"\bleaving\s*$", before, re.I) and re.match(r"\s+(?:due|unpaid|outstanding)\b", after, re.I):
+        return "shortfall"
+    if re.search(rf"\bfor {MONTH}\b.{{0,20}}\bfull\s*$", before, re.I) and re.match(r"\s+remains due\b", after, re.I):
+        return "shortfall"
     label = AMOUNT_ROLE.search(prefix)
     if label:
         key = label["label"].lower()
@@ -119,6 +139,15 @@ def amount_role(prefix, suffix=""):
             return "paid"
         if key != "amount":
             return key
+    # Distinct economic roles may appear in the same sentence or ledger.
+    if re.match(r"\s*(?:each\b|per\s+(?:item|piece|unit)\b)", after, re.I):
+        return "unit_price"
+    if re.search(r"\b(?:monthly (?:take-home )?(?:salary|pay|wage)|salary per month)(?: is| of)?\s*$", before, re.I):
+        return "monthly_pay"
+    if (re.search(r"\b(?:paid|received|credited)\s+(?:(?:an?|the|agreed|partial|first|second)\s+)*$", before, re.I)
+            or re.match(r"\s*(?:advance|instal+ment|part[- ]payment)\b", after, re.I)
+            or re.search(rf"\b(?:paid|received|credited)\s+{MONEY}(?:\s+on\s+{DATE})?\s*(?:,|and|plus)\s*$", before, re.I)):
+        return "paid"
     if requested_balance(prefix, suffix):
         return "balance"
     return "amount"
@@ -207,7 +236,7 @@ def notice_event(prefix, suffix, fallback):
 
 def fields(text):
     for m in re.finditer(
-        r"(?im)^[ \t]*(?:place(?: of (?:issue|filing))?|location|city)[ \t]*[:\-][ \t]*([^\n;]{1,100})",
+        r"(?im)^[ \t]*(?:place(?: of (?:issue|filing))?|location|city)[ \t]*[:\-][ \t]*([^\n;]{1,100}?)(?=\.\s|[;\n]|$)",
         text,
     ):
         yield "place", " ".join(m[1].strip(" .").casefold().split()), m.span(1)
@@ -225,8 +254,71 @@ def fields(text):
     yield from amounts(text)
 
 
+# Use the governing verb for an event date. "Deposited the cheque on"
+# gives presentation, while "deposited the cheque dated" gives its date.
+PRESENTED = re.compile(
+    r"\b(?:presented|deposited)\s+(?:(?:the|said|above|a|this)\s+)*(?:it|cheque)"
+    r"(?:\s+(?:no\.?|number)\s*[\w/-]+)?"
+    r"(?:\s+(?:via|through|at|with|for)\s+[^;!?\n]{1,145}?)?\s+on\s*$", re.I
+)
+BANK_RECEIPT = re.compile(
+    r"\b(?:received (?:the )?bank(?:'s)? (?:dishonou?r )?(?:information|intimation|email|notification)"
+    r"|(?:first )?(?:information|intimation|notification) from (?:her|his|the|their) bank "
+    r"(?:was |came )?(?:an? )?(?:email|message|letter) received"
+    r"|bank (?:informed|notified|advised) (?!the (?:drawer|accused))[\w'-]+(?: [\w'-]+)?)\s+on\s*$", re.I
+)
+RETURNED = re.compile(r"\bbank returned (?:it|the cheque)(?: unpaid)?(?: for [^.;\n]{1,55})? on\s*$", re.I)
+SAME_DAY = re.compile(
+    r"^\s*(?:for\s+[^.;\n]{1,60}?)?\s*(?:and\s+(?:informed|notified)\s+[\w'-]+"
+    r"|\.\s+[\w'-]+ received (?:the )?bank (?:information|intimation|notification))"
+    r"\s+(?:on )?(?:that|the same) day\b", re.I
+)
+RECEIVED = re.compile(
+    r"^\s*(?:(?:[\w'-]+(?: [\w'-]+)?|both) received it|delivery to [\w'-]+(?: [\w'-]+)? (?:is|was) confirmed) on\s*$", re.I
+)
+
+
+def narrative_event(prefix, key, previous):
+    before, _ = context(prefix, "")
+    if re.search(r"\b(?:never|did not|has not|was not|denies|denied)\b", before, re.I) or OBJECTION.search(before):
+        return key
+    if re.search(r"\b(?:last (?:date|day)|deadline|time limit) (?:for filing|to file)"
+                 r"(?: the complaint)?(?: is| was| falls on)?\s*[:\-]?\s*$", before, re.I):
+        return "filing_deadline"
+    if key == "date":
+        if re.search(r"\b(?:judicial custody|remanded)(?: at [^.;\n]{1,80})? (?:since|from|on)\s*$", before, re.I):
+            return "custody"
+        if re.search(r"\bproposed application on\s*$", before, re.I):
+            return "filing"
+        if re.search(r"\b(?:it|cheque) was returned(?: unpaid)? on\s*$", before, re.I):
+            return "memo"
+        if re.search(r"\b(?:first )?bank (?:information|intimation) (?:was |came )?(?:the |an? )?(?:email )?received on\s*$"
+                     r"|\breceived (?:the )?bank information of dishonou?r on\s*$", before, re.I):
+            return "bank_info"
+        if re.search(r"\b(?:payment (?:period|window)|(?:15|fifteen)[ -]days?(?: (?:period|for payment))?)"
+                     r"(?: (?:expired|ended|elapsed|expires|ends))?(?: on)?\s*[:\-]?\s*$", before, re.I):
+            return "payment_expiry"
+        if re.search(r"\b(?:(?:unadjusted|ordinary|filing|limitation) )+(?:deadline|last date)"
+                     r"(?: (?:is|was|falls on))?\s*[:\-]?\s*$", before, re.I):
+            return "filing_deadline"
+    if key in {"date", "cheque"} and PRESENTED.search(before):
+        return "presentation"
+    if (key == "date" and BANK_RECEIPT.search(before)
+            and (previous == "memo" or re.search(r"\b(?:dishonou?r|return(?:ed)?|bank information)\b", prefix, re.I))):
+        return "bank_info"
+    if key == "date" and RETURNED.search(before):
+        return "memo"
+    if key == "date" and re.search(r"\b(?:proposes? to file|proposed filing|filed the complaint) on\s*$", before, re.I):
+        return "filing"
+    # Do not attach a pronoun to an unrelated earlier date.
+    if key == "date" and previous == "notice" and RECEIVED.fullmatch(before):
+        return "service"
+    return key
+
+
 def date_fields(text):
     """Yield calendar events independently of money, people and identifiers."""
+    last, previous = 0, None
     for m in re.finditer(DATE, text):
         prefix = text[max(0, m.start() - 90) : m.start()]
         key = next(
@@ -238,7 +330,25 @@ def date_fields(text):
             "date",
         )
         key = notice_event(text[max(0, m.start()-320):m.start()], text[m.end():m.end()+240], key)
+        gap = text[max(last, m.start()-300):m.start()]
+        adjacent = re.match(
+            r"^(?:,\s*with (?:a )?copy to [\w'-]+(?: [\w'-]+)?)?\s*\.\s*[^.;\n]*$", gap, re.I
+        )
+        # A copy recipient or a reminder to retain postal proof does not
+        # introduce another transaction. Never skip an intervening event.
+        if previous == "notice" and re.fullmatch(
+            r"(?:,\s*(?:(?:with a copy to|copying) [\w' -]+|the \w+ day after (?:first )?bank information))?"
+            r"\.\s*(?:(?:preserve|retain|keep) (?:the |all )?(?:email|postal|dispatch|proof|receipt|and| )+\.\s*)?"
+            r"[^.;\n]*", gap, re.I
+        ):
+            adjacent = True
+        prior = previous if adjacent or (previous == "memo" and m.start() - last <= 220) else None
+        suffix = text[m.end():m.end()+200]
+        key = narrative_event(text[max(0, m.start()-300):m.start()], key, prior)
+        last, previous = m.end(), key
         day = parse_date(m[0])
+        if key == "memo" and day and SAME_DAY.match(suffix):
+            yield "bank_info", day, m.span()
         if key == "personal_delivery":
             # Keep both timing checks tied to the same original date span.
             if day is not None:
@@ -309,8 +419,63 @@ def scoped_key(key, span, bindings):
     return key
 
 
+def payment_date(text, span):
+    match = re.match(rf"(?:\s+(?:was|were)\s+(?:made|received|paid|credited))?\s+on\s+({DATE})", text[span[1]:span[1]+45], re.I)
+    return parse_date(match[1]) if match else None
+
+
+def payment_support(facts, source, known):
+    """Derive only a single identifiable ledger. Never deduplicate by amount alone."""
+    paid = [(value, span) for key, value, span in source if key == "paid"]
+    dated = defaultdict(set)
+    for value, span in paid:
+        day = payment_date(facts, span)
+        if day:
+            dated[day].add(value)
+    if not paid or len(known["invoice_id"]) > 1 or known["cheque_id"]:
+        return dated
+    if re.search(r"\b(?:disputed|reversed|refunded|not paid|not received|chargeback)\b", facts, re.I):
+        return dated
+    if len(known["monthly_pay"]) == 1:
+        # Anchor each salary shortfall to an explicit pay month, including zero receipts.
+        salary = next(iter(known["monthly_pay"]))
+        periods = {}
+        for m in re.finditer(rf"\bfor ({MONTH})\b([^.;\n]+)", facts, re.I):
+            row = m[2]
+            amounts_paid = [v for v, (a, _) in paid if m.start(2) <= a < m.end(2)]
+            if re.search(r"\b(?:received nothing|received no pay|no payment)\b", row, re.I):
+                amounts_paid.append(Decimal(0))
+            month = m[1].lower()[:3]
+            if len(amounts_paid) != 1 or month in periods or amounts_paid[0] > salary:
+                return dated
+            periods[month] = salary - amounts_paid[0]
+        if periods and not known["balance"]:
+            for period, value in periods.items():
+                known["shortfall", period].add(value)
+            known["shortfall"].update(periods.values())
+            known["balance"].add(sum(periods.values()))
+        return dated
+    # An undated repeated amount may be a re-statement, not a second credit.
+    if len({(payment_date(facts, span), v) for v, span in paid}) != len(paid):
+        return dated
+    if len(paid) > 1 and any(not payment_date(facts, span) for _, span in paid) and not re.search(
+        r"\b(?:two|both|multiple|separate) (?:payments|credits|instal+ments)\b", facts, re.I
+    ):
+        return dated
+    total = sum(v for v, _ in paid)
+    if known["paid_total"] and known["paid_total"] != {total}:
+        return dated
+    known["paid_total"].add(total)
+    base = known["principal"] or known["loan amount"]
+    if not base and re.search(r"\b(?:invoice|agreement|contract|fee|price|debt|bill)\b", facts, re.I):
+        base = known["amount"]
+    if len(base) == 1 and not known["balance"] and next(iter(base)) >= total:
+        known["balance"].add(next(iter(base)) - total)
+    return dated
+
+
 def compare(report, facts):
-    text = report.text
+    text = report.prose
     known = defaultdict(set)
     source_spans = defaultdict(dict)
     items = sorted(fields(text), key=lambda item: item[2][0])
@@ -332,6 +497,18 @@ def compare(report, facts):
             for field in (key, scoped_key(key, span, source_bindings)):
                 known[field].add(value)
                 source_spans[field][value] = span
+        dated_payments = payment_support(facts, source, known)
+        # Derive these events from a unique source receipt, never the draft
+        # or a mere dispatch. An explicitly supplied date takes precedence.
+        if (report.doc_type == "sec138_complaint" and len(known["service"]) == 1
+                and len(known["cheque_id"]) <= 1):
+            service = next(iter(known["service"]))
+            if service and service.year < 9999:
+                accrual = service + timedelta(days=16)
+                for key, day in (("payment_expiry", accrual - timedelta(days=1)),
+                                 ("accrual", accrual), ("filing_deadline", month_after(accrual, 1))):
+                    if not known[key]:
+                        known[key].add(day)
     seen = defaultdict(dict)
     groups = defaultdict(lambda: defaultdict(dict))
     for key, value, span in items:
@@ -343,7 +520,7 @@ def compare(report, facts):
         bucket = groups[group] if group and len(described) > 1 else seen
         slot = "amount" if group and key == "cheque amount" else key
         previous = bucket[slot]
-        if previous and value not in previous and key not in {"date", "paid"}:
+        if previous and value not in previous and key not in {"date", "paid", "shortfall"}:
             # Independent, described cheques can legitimately differ.
             separate = (
                 key == "cheque_id"
@@ -370,21 +547,28 @@ def compare(report, facts):
         previous[value] = span
         if facts:
             field = scoped_key(key, span, bindings)
+            if key == "shortfall":
+                before, _ = context(text[max(0, span[0]-200):span[0]], "")
+                period = re.search(rf"\bfor ({MONTH})\b", before, re.I)
+                if period:
+                    field = (key, period[1][:3].lower())
             if not known[field]:
                 field = key
             pool = known[field]
-            if not pool and isinstance(value, Decimal):
+            if key == "paid":
+                pool = dated_payments.get(payment_date(text, span), pool)
+            if not pool and isinstance(value, Decimal) and key not in {"paid_total", "shortfall"}:
                 pool = {
                     x
                     for values in known.values()
                     for x in values
                     if isinstance(x, Decimal)
                 }
-            if not pool and (key in EVENTS or key == "date"):
+            if not pool and (key in EVENTS or key == "date") and key not in {"service", "accrual"}:
                 pool = known["date"]
             # Compare complete values only. A short identifier cannot be
             # substantiated by its occurrence inside a different number.
-            literal = not pool and re.search(
+            literal = not pool and key not in {"payment_expiry", "filing_deadline", "accrual", "service"} and re.search(
                 r"(?<!\w)" + re.escape(text[slice(*span)]) + r"(?!\w)", facts, re.I
             )
             if value not in pool and (pool or not literal):
@@ -603,6 +787,7 @@ def review_claims(report, facts):
     split = r"(?:[!?;\n]|(?<!\bNo)(?<!\bRs)(?<!\bMr)(?<!\bMs)\.(?=\s|$))+"
 
     def normalize(sentence):
+        sentence = re.sub(r"(?<=[A-Za-z])-[ \t]+(?=[A-Za-z])", "-", sentence)
         sentence = re.sub(
             r"^(?:facts|grounds|background|allegations|subject|sub|re)\s*[:–-]\s*",
             "",
@@ -628,7 +813,7 @@ def review_claims(report, facts):
     sources = {normalize(s) for s in re.split(split, facts, flags=re.IGNORECASE)}
     from .support import Facts
 
-    support = Facts(facts, report.text)
+    support = Facts(facts, report.prose)
     request_label = re.compile(
         r"^\s*(?:prayer|demand|consequences|legal basis|relief sought)\s*[:–-]", re.I
     )
@@ -641,12 +826,15 @@ def review_claims(report, facts):
     )
     subject_label = re.compile(r"^\s*(?:subject|sub|re)\s*[:–-]", re.IGNORECASE)
     start = 0
-    for boundary in re.finditer(split + r"|\Z", report.text, re.IGNORECASE):
+    for boundary in re.finditer(split + r"|\Z", report.prose, re.IGNORECASE):
         origin = start
-        sentence = report.text[start : boundary.start()]
+        sentence = report.prose[start : boundary.start()]
         span = (start + len(sentence) - len(sentence.lstrip()), boundary.start())
         start = boundary.end()
         words = normalize(sentence)
+        # Empty PAGE and NUMPAGES fields in Word often extract as "Page  of".
+        if re.fullmatch(r"\s*page\s+(?:\d+\s+)?of(?:\s+\d+)?\s*", sentence, re.I):
+            continue
         if not words or words in sources:
             continue
         # A subject is a potential claim, even when it ends in a typed
@@ -656,6 +844,8 @@ def review_claims(report, facts):
                 r"(?:regular )?bail application|application for (?:regular )?bail|legal notice|recovery of (?:invoice dues|dues|debt|outstanding amounts)|cheque dishonour|complaint under section 138(?: ni act)?",
                 " ".join(words),
             ):
+                continue
+            if not support.gaps(subject_label.sub("", sentence)):
                 continue
             report.flag(
                 report.link("claim"),
@@ -669,7 +859,7 @@ def review_claims(report, facts):
         if title:
             offset = title_claim(sentence, title, grounds)
             claim = sentence[offset:].rstrip()
-            if claim and normalize(claim) not in sources:
+            if claim and normalize(claim) not in sources and support.gaps(claim):
                 report.flag(
                     report.link("claim"), "unsupported_claim",
                     (origin + offset, origin + offset + len(claim)),

@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
+from .prose import reflow
 from .engine import DOCUMENT_TYPES, evaluate
 
 
@@ -128,7 +129,8 @@ def main():
         text, locations, warnings = read_document(args.draft)
         facts = None
         if args.facts:
-            facts, _, issues = read_document(args.facts)
+            facts, fact_locations, issues = read_document(args.facts)
+            facts = reflow(facts, fact_locations)
             warnings.extend("Facts: " + issue for issue in issues)
         result = evaluate(args.type, text, facts, locations, warnings)
         print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -9,6 +9,7 @@ from .anchors import Anchors, PARAGRAPH
 from .statutory import check_compensation, invalid_form
 from .citations import check_citations
 from .evidence import compare
+from .prose import reflow
 from .details import check_venue
 from .rules import RULES
 from . import body, complaint, compliance
@@ -42,6 +43,8 @@ LINKS = {
         "service": "S138-006",
         "filing": "S138-007",
         "accrual": "S138-007",
+        "payment_expiry": "S138-007",
+        "filing_deadline": "S138-007",
         "presentation": "S138-004",
     },
     "regular_bail": {
@@ -67,8 +70,9 @@ def data(folder, name):
 
 
 class Report:
-    def __init__(self, kind, text, locations):
+    def __init__(self, kind, text, locations, facts=None):
         self.doc_type, self.text, self.locations = kind, text, locations
+        self.prose = reflow(text, locations, facts)
         self.statutory_demand = kind == "legal_notice" and cheque_demand(text)
         self.lines = [0] + [m.end() for m in re.finditer("\n", text)]
         self.doc = data("rubrics", kind + ".json")
@@ -104,6 +108,10 @@ class Report:
             "balance",
             "amount",
             "loan amount",
+            "paid_total",
+            "shortfall",
+            "unit_price",
+            "monthly_pay",
             "cheque amount",
         }:
             key = "money"
@@ -353,7 +361,7 @@ DOCUMENT_TYPES = {
 
 
 def evaluate(kind, text, facts=None, locations=None, warnings=None):
-    report = Report(DOCUMENT_TYPES.get(kind, kind), text, locations)
+    report = Report(DOCUMENT_TYPES.get(kind, kind), text, locations, facts)
     report.completeness()
     validate_content(report)
     if report.doc_type == "sec138_complaint":

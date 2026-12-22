@@ -165,6 +165,39 @@ CHARGES = {
 }
 
 
+# A charge recorded in the case history may be explained in the following
+# allegation. Never borrow a topic from another citation or a defence denial.
+ALLEGATION = re.compile(
+    r"^\s*(?:[^.;\n]{0,25}\b(?:private complaint|complaint case)\b"
+    r"(?:\s*(?:,|and|with)\s*(?:there is |involving )?no FIR)?\.\s*)?"
+    r"(?:the\s+)?(?:police|prosecution|complainant|informant)\s+"
+    r"(?:alleges?|says?|claims?|states?)\s+(?:that\s+)?([^.;\n]{1,360})", re.I
+)
+CHARGE_FACTS = {
+    "303(2)": r"\b(?:took|removed|carried away)\b.{1,150}\bwithout (?:\w+ )?(?:consent|permission)\b",
+    "309(4)": r"\b(?:took|seized|snatched)\b.{1,120}\b(?:by force|at knifepoint|at gunpoint)\b",
+    "318(4)": r"\binduced\b.{1,90}\b(?:transfer|deliver|pay)\b.{1,110}\bnever intended\b",
+}
+
+
+def charge_support(part, topic, local, following):
+    if re.search(rf"\b(?:{topic})\b", local, re.I):
+        return True
+    if not re.search(r"\b(?:FIR|police station|charge[ds]?|section recorded|allegation|offen[cs]e|booked)\b", local, re.I):
+        return False
+    if re.search(r"\b(?:not|no|never|denied|precedent|judgment|instead)\b", local, re.I):
+        return False
+    # Permit one intervening sentence about the procedure in a complaint case.
+    match = ALLEGATION.match(following)
+    if not match or ACT.search(match[1]) or SECTION.search(match[1]):
+        return False
+    claim = match[1]
+    if re.search(r"\b(?:not|didn't|denied|neither|no|never(?! intended))\b", claim, re.I):
+        return False
+    return bool(re.search(rf"\b(?:{topic})\b", claim, re.I)
+                or (part in CHARGE_FACTS and re.search(CHARGE_FACTS[part], claim, re.I)))
+
+
 def citation_rule(report, code, number, part, row):
     if code == "BNS" and report.doc_type == "regular_bail":
         return "BAIL-001"
@@ -413,7 +446,7 @@ def check_citations(report, sources):
         r"138[ \t]+(?:read with|r/w|and)[ \t]+(?:(?:section|sec\.?)[ \t]+)?142[ \t]+"
         r"(?:of[ \t]+)?(?:the[ \t]+)?(?:" + ACTS["NI"] + r")\b", report.text, re.M | re.I
     ) if report.doc_type == "sec138_complaint" else None
-    for line in re.finditer(r"[^\n]+", report.text):
+    for line in re.finditer(r"[^\n]+", report.prose):
         context = line[0]
         acts = list(ACT.finditer(context))
         covered = set()
@@ -421,7 +454,7 @@ def check_citations(report, sources):
         # Keep original bounds so the finding still identifies the exact draft text.
         explicit = list(SECTION.finditer(context))
         matches = list(explicit)
-        for candidate in re.finditer(rf"(?<![\w./-])({NUM})(?![\w./-])", context):
+        for candidate in re.finditer(rf"(?<![\w./-])({NUM})(?![\w/(-]|\.(?=\w))", context):
             if any(m.start() <= candidate.start() < m.end() for m in explicit):
                 continue
             if re.fullmatch(r"(?:18|19|20)\d\d", candidate[0]):
@@ -496,7 +529,16 @@ def check_citations(report, sources):
                         "schedule_url": f'{section_index()["BNSS"]["url"]}#page={schedule_page}',
                     }
                     contents_url = f'{section_index()["BNS"]["url"]}#page={page}'
-                    if not row and re.search(rf"\b(?:{topic})\b", local, re.I):
+                    boundary = end + len(clause.rstrip("."))
+                    following_text = ""
+                    if context[boundary:boundary+1] == ".":
+                        # Preserve the paragraph boundary for other citations, but
+                        # allow an allegation immediately after a line-ending charge.
+                        pos = line.start() + boundary + 1
+                        following_text = report.prose[pos:pos+500]
+                        if re.match(r"^[ \t]*\n[ \t]*\n", following_text):
+                            following_text = ""
+                    if not row and charge_support(re.sub(r"\s+", "", part[0]), topic, local, following_text):
                         status = "matched"
                     elif not row:
                         status = "citation_review"

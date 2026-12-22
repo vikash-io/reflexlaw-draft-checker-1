@@ -10,6 +10,16 @@ check --type regular_bail --draft tests/drafts/regular_bail_2.txt --facts tests/
 
 The input can come from any drafting system. Use English, UTF-8 TXT, DOCX or text-based PDF, up to 25 MiB and 500 PDF pages. The optional facts file accepts the same formats. Exit code 0 means the report was produced, including drafts with findings. Invalid or unreadable input exits 2 with a JSON error on stderr. Do not send client material in examples or commit reports containing private text.
 
+## Version 0.5.8
+
+The fidelity check separates receipts, credit totals, salary shortfalls and outstanding balances. Dated credits are checked against their own dates. Calculations require an identifiable ledger. The Section 138 date comparison uses an unambiguous source service date for payment expiry, accrual and the ordinary filing boundary. A printed notice or dispatch alone cannot establish service. The chronology check still flags potential late filings.
+
+The checker uses contextual vocabulary to compare legal phrasing, captions, unsigned signature blocks and supported paraphrases. It still checks unknown words, role order and negation. These English rules can miss changes in meaning or flag valid new wording. Review source evidence, calculations and filing conditions before drawing conclusions.
+
+## Version 0.5.7
+
+The checker retains original evidence offsets while resolving likely line breaks inside a sentence. It distinguishes unit prices, salary, advances and receipts, and separates cheque issue, presentation, bank information, dispatch and service. A same-day statement needs explicit wording. An indexed BNS subsection at the end of a sentence can use the immediately linked prosecution allegation for topic evidence. An unexplained charge still needs review.
+
 ## Version 0.5.6
 
 The checker recognises multiline names and addresses followed by the party role, linked sections with a repeated section prefix, and colon-delimited citation headers. A bare paired NI header needs a matching complaint heading for topic support. An immediately adjacent sentence can link a named account branch to the court's local limits.

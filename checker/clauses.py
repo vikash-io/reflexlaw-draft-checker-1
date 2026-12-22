@@ -98,7 +98,7 @@ def denials(text, pattern):
             yield match
 
 
-NOTICE_WORD = re.compile(r"\b(?:notice|written\s+demand(?!\s+notice))\b", re.I)
+NOTICE_WORD = re.compile(r"\b(?:notice|written\s+(?:(?:registered|statutory|payment)\s+)?demand(?!\s+notice))\b", re.I)
 HAND_DELIVERY = re.compile(
     r"\b(?:by\s+hand|in\s+person|personally|hand[- ]deliver(?:ed|y)|handed\s+(?:over\s+)?to)\b", re.I
 )
